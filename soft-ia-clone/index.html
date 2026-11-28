@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft-IA | Tu negocio, sin que nadie tenga que digitar</title>
+<meta name="description" content="Soft-IA construye el software que tu negocio necesita — y te lo entrega migrado, parametrizado y funcionando. Ventas por WhatsApp, contabilidad, pauta, cartera y plataformas a la medida. Diagnóstico gratis antes de venderte nada.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soft-IA | Tu negocio, sin que nadie tenga que digitar">
+<meta property="og:description" content="Ventas por WhatsApp, contabilidad, pauta, cartera y plataformas a la medida — te lo entregamos funcionando, no una licencia para que la configures tú.">
+<meta property="og:image" content="assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soft-IA | Tu negocio, sin que nadie tenga que digitar">
+<meta name="twitter:description" content="Diagnóstico gratis antes de venderte nada. Si sale limpio, te lo decimos.">
+<meta name="twitter:image" content="assets/og-home.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+
+  :root{
+    --black:#070B12; --grafito:#1A1F2B; --grafito2:#212739;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16); --line-cyan:rgba(0,240,255,.22);
+    --ink:#F5F8FF; --muted:#93A0BF; --dim:#5A6684;
+    --cyan:#00F0FF; --orange:#FF8C1A; --blue:#0067FF;
+    --grad-tech:linear-gradient(135deg,#00F0FF,#0067FF);
+    --grad-contrast:linear-gradient(135deg,#FFB03B,#FF6A00);
+    --font:'Archivo',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);background:var(--black);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;
+  }
+
+  .fx-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.09;
+    background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(1100px 700px at 50% 0%, #000 10%, transparent 75%);
+  }
+  .fx-nodes{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(1.5px 1.5px at 20% 30%, rgba(0,240,255,.9), transparent),
+      radial-gradient(1.5px 1.5px at 78% 18%, rgba(0,240,255,.7), transparent),
+      radial-gradient(1.5px 1.5px at 60% 60%, rgba(255,140,26,.7), transparent),
+      radial-gradient(1.5px 1.5px at 12% 75%, rgba(0,240,255,.6), transparent),
+      radial-gradient(1.5px 1.5px at 90% 85%, rgba(255,140,26,.55), transparent),
+      radial-gradient(1.5px 1.5px at 40% 92%, rgba(0,240,255,.5), transparent);
+    background-size:100% 100%;
+  }
+  .fx-duality{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(900px 620px at -6% -8%, rgba(0,240,255,.16), transparent 60%),
+      radial-gradient(700px 560px at 108% 8%, rgba(0,103,255,.13), transparent 58%),
+      radial-gradient(900px 700px at 106% 108%, rgba(255,106,0,.13), transparent 55%);
+  }
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  h1,h2,h3,.disp{font-family:var(--font);letter-spacing:-.01em;font-weight:900;font-stretch:120%;line-height:1.06}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);font-family:monospace,var(--font)}
+  .grad-tech{background:var(--grad-tech);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  a{text-decoration:none;color:inherit}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font);font-weight:700;border-radius:11px;padding:14px 26px;font-size:14.5px;transition:.2s;cursor:pointer;border:1px solid transparent;letter-spacing:.01em}
+  .btn-main{background:var(--grad-contrast);color:#1a0900;box-shadow:0 0 0 1px rgba(255,140,26,.4), 0 14px 34px -12px rgba(255,106,0,.55)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,140,26,.6), 0 18px 38px -10px rgba(255,106,0,.7)}
+  .btn-ghost{background:rgba(255,255,255,.03);color:#fff;border:1px solid var(--line2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+  section{padding:104px 0;position:relative}
+  .center{text-align:center;max-width:760px;margin:0 auto}
+  h2{font-size:clamp(28px,4vw,42px)}
+  .lead{font-size:clamp(16px,2vw,18.5px);color:var(--muted);font-weight:400}
+  .hud-line{width:1px;height:34px;background:linear-gradient(180deg,var(--cyan),transparent);margin:0 auto 22px}
+  svg.ic{width:1em;height:1em;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);background:rgba(7,11,18,.78);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:9px}
+  .logo img{height:26px;width:auto;display:block}
+  .nav-links{display:flex;gap:30px;font-size:13.5px;color:var(--muted);font-weight:600}
+  .nav-links a{transition:.2s}
+  .nav-links a:hover{color:#fff}
+  @media(max-width:900px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:96px 0 60px;text-align:center;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(620px 440px at 4% -6%, rgba(0,240,255,.18), transparent 60%),
+      radial-gradient(680px 480px at 98% 100%, rgba(255,106,0,.19), transparent 58%)}
+  .badge{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);background:rgba(0,240,255,.06);border:1px solid var(--line-cyan);padding:9px 18px;border-radius:999px}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .hero h1{font-size:clamp(34px,5.6vw,60px);margin-top:26px}
+  .hero p{margin:22px auto 0;max-width:660px;font-size:clamp(16.5px,2.1vw,19px);color:var(--muted)}
+  .hero-cta{margin-top:34px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:60px auto 0;max-width:900px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .stat{padding:24px 16px;background:var(--black)}
+  .stat b{font-family:var(--font);font-weight:900;font-stretch:120%;font-size:clamp(22px,3.2vw,32px);display:block;color:#fff}
+  .stat b.orange{background:var(--grad-contrast);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat span{font-size:11.5px;color:var(--dim);margin-top:6px;display:block}
+
+  /* diagnóstico gratis */
+  .diag{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,140,26,.05),transparent 60%)}
+  .diag-card{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center;background:var(--grafito);border:1px solid rgba(255,140,26,.28);border-radius:22px;padding:44px 46px;position:relative;overflow:hidden}
+  .diag-card::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 100% 0%, rgba(255,140,26,.12), transparent 60%);pointer-events:none}
+  .diag-steps{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}
+  .diag-step{display:flex;gap:14px;align-items:flex-start}
+  .diag-step .n{flex:0 0 30px;height:30px;width:30px;border-radius:9px;background:rgba(255,140,26,.1);border:1px solid rgba(255,140,26,.35);color:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px}
+  .diag-step b{display:block;font-size:14.5px;font-weight:700}
+  .diag-step span{font-size:13.5px;color:var(--muted)}
+  .diag-promise{position:relative;z-index:1}
+  .diag-promise .eyebrow{color:var(--orange)}
+  .diag-promise h2{margin-top:12px;font-size:clamp(24px,3.2vw,34px)}
+  .diag-promise p{margin-top:14px;color:var(--muted);font-size:15.5px}
+  .diag-promise .btn-main{margin-top:24px}
+  @media(max-width:860px){.diag-card{grid-template-columns:1fr;padding:32px 26px}}
+
+  /* productos (linkean afuera) */
+  .prods{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:52px}.prods .prod{flex:1 1 200px;max-width:280px}
+  .prod{display:block;padding:28px 24px;background:#04080f;border:1px solid var(--line);border-radius:16px;transition:.2s;position:relative}
+  .prod:hover{border-color:rgba(0,240,255,.32);transform:translateY(-3px)}
+  .prod img{width:100%;max-width:220px;display:block;margin-bottom:14px}
+  .prod p{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .prod .tag{display:inline-block;margin-top:15px;font-size:12px;font-weight:700;color:var(--cyan)}
+
+  /* prueba social */
+  .traj{background:linear-gradient(180deg,transparent,rgba(0,103,255,.045),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:52px}
+  .proof{padding:28px 24px;background:var(--grafito);border:1px solid var(--line);border-radius:16px}
+  .proof b{display:block;font-family:var(--font);font-weight:900;font-size:15px;margin-bottom:10px}
+  .proof .metric{font-size:clamp(26px,3.6vw,36px);font-weight:900;font-stretch:120%;display:block;background:var(--grad-tech);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+  .proof p{font-size:13px;color:var(--muted);line-height:1.55}
+
+  /* diferenciador */
+  .diff-list{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .diff{padding:30px 22px;background:var(--black);text-align:center}
+  .diff .n{font-family:monospace,var(--font);color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.06em}
+  .diff h3{font-size:15px;margin:10px 0 6px;font-weight:800}
+  .diff p{font-size:12.5px;color:var(--dim)}
+  @media(max-width:860px){.diff-list{grid-template-columns:repeat(2,1fr)}}
+
+  /* equipo */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:52px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .member{padding:28px 22px;text-align:center;background:var(--black);transition:.2s}
+  .member:hover{background:var(--grafito)}
+  .member .ph{width:74px;height:74px;border-radius:50%;margin:0 auto 15px;background:var(--grad-tech);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:23px;font-weight:800;color:#04141a;position:relative}
+  .member .ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .member b{font-family:var(--font);font-size:15px;display:block;font-weight:800}
+  .member span{font-size:12.5px;color:var(--dim)}
+  @media(max-width:860px){.team{grid-template-columns:repeat(2,1fr)}}
+
+  /* cta */
+  .cta{border-top:1px solid var(--line);position:relative;overflow:hidden;text-align:center}
+  .cta::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(700px 420px at 0% 0%, rgba(0,240,255,.14), transparent 60%),
+      radial-gradient(700px 460px at 100% 100%, rgba(255,106,0,.14), transparent 58%);
+    z-index:0}
+  .cta .wrap{position:relative;z-index:1}
+  .cta h2{color:#fff}
+  .cta p{color:var(--muted);font-size:17.5px;max-width:560px;margin:16px auto 30px}
+  footer{background:#04070d;padding:50px 0;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+  footer .logo{justify-content:center;margin-bottom:14px}
+
+  @media(max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    section{padding:72px 0}
+  }
+.logo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;max-width:1000px;margin-left:auto;margin-right:auto}.logo-wall .c{background:#fff;border-radius:12px;height:72px;display:flex;align-items:center;justify-content:center;padding:12px 16px;opacity:.94;transition:.2s}.logo-wall .c:hover{opacity:1;transform:translateY(-2px)}.logo-wall .c img{max-height:100%;max-width:100%;object-fit:contain}@media(max-width:640px){.logo-wall{grid-template-columns:repeat(2,1fr)}}
+
+  .nav-r{display:flex;align-items:center;gap:10px}
+  .nav-toggle{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+  .nav-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:.25s}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:900px){
+    .nav-toggle{display:flex}
+    .nav .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;padding:10px 20px 18px;background:#070b12;border-bottom:1px solid var(--line);max-height:calc(100dvh - 66px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .nav .nav-links.open a{padding:13px 4px;font-size:16px;color:#fff;border-bottom:1px solid var(--line)}
+    .nav .nav-links.open a:last-child{border-bottom:0}
+  }
+
+  /* Desplegable Productos */
+  .nav-dd{position:relative;display:flex;align-items:center}
+  .dd-btn{background:none;border:0;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;padding:0}
+  .dd-btn i{font-style:normal;font-size:11px;transition:transform .2s}
+  .dd-btn:hover,.nav-dd.open .dd-btn{color:#fff}
+  .nav-dd.open .dd-btn i{transform:rotate(180deg)}
+  .dd-panel{display:none;position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:330px;padding:8px;background:rgba(10,15,24,.98);border:1px solid var(--line2);border-radius:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);z-index:50}
+  .dd-panel::before{content:"";position:absolute;top:-18px;left:0;right:0;height:18px}
+  .nav-dd.open .dd-panel{display:block}
+  @media(hover:hover){.nav-dd:hover .dd-panel{display:block}.nav-dd:hover .dd-btn{color:#fff}}
+  .nav-links .dd-item{display:block;padding:10px 12px;border-radius:10px;color:#fff}
+  .nav-links .dd-item:hover{background:rgba(0,240,255,.07)}
+  .dd-item b{display:block;font-size:14px;font-weight:700;color:#fff}
+  .dd-item span{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+  .nav-links .dd-all{display:block;margin-top:4px;padding:10px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--cyan)}
+  @media(max-width:900px){
+    .nav .nav-links.open .nav-dd{display:block}
+    .nav .nav-links.open .dd-btn{width:100%;justify-content:space-between;padding:13px 4px;font-size:16px;color:#fff;border-bottom:1px solid var(--line)}
+    .nav .nav-links.open .dd-panel{display:none;position:static;transform:none;width:auto;padding:4px 0 8px 12px;background:none;border:0;box-shadow:none}
+    .nav .nav-links.open .nav-dd.open .dd-panel{display:block}
+    .nav .nav-links.open .dd-panel::before{display:none}
+    .nav .nav-links.open .dd-item{padding:10px 4px;border-bottom:0}
+    .nav .nav-links.open .dd-item b{font-size:15px}
+    .nav .nav-links.open .dd-all{border-top:0;padding:8px 4px 4px}
+  }
+
+  /* ecosistema */
+  .eco{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(0,240,255,.035),transparent 70%)}
+  .eco-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;position:relative}
+  .eco-node{position:relative;padding:26px 22px 24px;background:var(--grafito);border:1px solid var(--line);border-radius:16px}
+  .eco-node:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--black);border:1px solid var(--line-cyan);color:var(--cyan);font-size:12px;display:flex;align-items:center;justify-content:center;z-index:2}
+  .eco-node .k{font-family:monospace,var(--font);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  .eco-node h3{font-size:17px;margin:10px 0 8px;font-weight:800}
+  .eco-node p{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .eco-node .by{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line2);padding:5px 10px;border-radius:999px}
+  .eco-loop{margin:22px auto 0;max-width:820px;display:flex;gap:14px;align-items:center;justify-content:center;padding:16px 22px;border:1px dashed rgba(255,140,26,.4);border-radius:14px;background:rgba(255,140,26,.05);font-size:14px;color:var(--muted);text-align:left}
+  .eco-loop b{color:var(--orange);font-size:20px;line-height:1}
+  .eco-loop strong{color:#fff}
+  @media(max-width:900px){.eco-flow{grid-template-columns:1fr 1fr}.eco-node:nth-child(2)::after{display:none}}
+  @media(max-width:600px){.eco-flow{grid-template-columns:1fr;gap:22px}.eco-node:not(:last-child)::after{display:flex;content:"↓";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}}
+  /* cómo trabajamos */
+  .how{border-top:1px solid var(--line)}
+  .how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:st}
+  .how-step{position:relative;padding:0 22px 0 0}
+  .how-step .dot{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:rgba(0,240,255,.07);border:1px solid var(--line-cyan);color:var(--cyan);position:relative;z-index:1}
+  .how-step:first-child .dot{background:rgba(255,140,26,.1);border-color:rgba(255,140,26,.4);color:var(--orange)}
+  .how-step:not(:last-child)::before{content:"";position:absolute;top:22px;left:52px;right:8px;height:1px;background:linear-gradient(90deg,var(--line-cyan),var(--line))}
+  .how-step h3{font-size:17px;margin:18px 0 8px;font-weight:800}
+  .how-step p{font-size:13.5px;color:var(--muted);line-height:1.6}
+  .how-step .out{display:block;margin-top:12px;font-size:12px;color:var(--ink);font-weight:600}
+  .how-step .out::before{content:"Recibes: ";color:var(--dim);font-weight:500}
+  @media(max-width:860px){.how-steps{grid-template-columns:1fr;gap:28px}.how-step{padding:0 0 0 62px}.how-step .dot{position:absolute;left:0;top:0}.how-step h3{margin-top:10px}.how-step:not(:last-child)::before{top:52px;bottom:-24px;left:22px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,var(--line-cyan),var(--line))}}
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  .faq-list{max-width:820px;margin:48px auto 0;display:flex;flex-direction:column;gap:10px}
+  .faq-list details{background:var(--grafito);border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
+  .faq-list details[open]{border-color:var(--line-cyan)}
+  .faq-list summary{list-style:none;cursor:pointer;padding:19px 56px 19px 22px;font-weight:700;font-size:15.5px;position:relative}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--cyan);font-weight:600}
+  .faq-list details[open] summary::after{content:"−"}
+  .faq-list details p{padding:0 22px 20px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.prod-txt b{display:flex;align-items:center;align-items:center;min-height:34px;margin-bottom:14px;font-size:21px;font-weight:900;font-stretch:120%;letter-spacing:-.01em;background:var(--grad-tech);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(min-width:1000px){.prods .prod{flex:1 1 300px;max-width:330px}}@media(min-width:660px) and (max-width:999px){.prods .prod{flex:1 1 260px;max-width:340px}}.prod-txt{display:flex;flex-direction:column}.prod-txt b{margin-top:2px}
+/*prods-6*/
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo empezar con un solo producto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cada producto funciona por sí solo. Cuando decides sumar otro, se conecta con lo que ya tienes y la información fluye sin volver a cargarla."}}, {"@type": "Question", "name": "¿Qué pasa con la información que ya tengo?", "acceptedAnswer": {"@type": "Answer", "text": "Nosotros la migramos: productos, clientes, saldos e historial. Tu operación sigue corriendo mientras tanto, y hacemos el cambio cuando los números cuadran."}}, {"@type": "Question", "name": "¿Cómo se conecta mi WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Trabajamos con la API oficial de WhatsApp de Meta. En el diagnóstico revisamos tu número y te recomendamos la mejor forma de conectarlo para tu negocio."}}, {"@type": "Question", "name": "¿Sirve para mi tipo de negocio?", "acceptedAnswer": {"@type": "Answer", "text": "Ya operamos en más de 9 rubros: retail, educación, servicios, viajes, talleres y más. Y si tu negocio necesita algo propio, te lo construimos a la medida."}}, {"@type": "Question", "name": "¿La facturación electrónica cumple con la DIAN?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Soft-IA Contable emite factura electrónica y nómina electrónica ante la DIAN, conectadas con tus ventas e inventario."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de los productos que uses y del tamaño de tu operación. Después del diagnóstico gratis recibes una propuesta con valores claros, y tú decides."}}]}</script>
+<style id="lee-css">.lee{max-width:1160px;margin:0 auto;padding:46px 24px;border-top:1px solid rgba(255,255,255,.08)}.lee h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#00F0FF;font-family:monospace,sans-serif;font-weight:700;margin-bottom:18px}.lee ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0}.lee a{display:block;padding:14px 16px;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#F5F8FF;text-decoration:none;font-size:14.5px;line-height:1.4;transition:.2s;background:rgba(255,255,255,.02)}.lee a:hover{border-color:rgba(0,240,255,.32);transform:translateY(-2px)}.lee .mas{margin-top:14px;font-size:13.5px}.lee .mas a{display:inline;border:0;padding:0;color:#00F0FF;background:none}</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070B12">
+</head>
+<body>
+<div class="fx-grid"></div>
+<div class="fx-nodes"></div>
+<div class="fx-duality"></div>
+<div class="grain"></div>
+
+<nav class="nav"><div class="wrap">
+  <a href="#" class="logo"><img src="assets/softia-nav.png?v=20260914" alt="Soft-IA"></a>
+  <div class="nav-links" id="navlinks"><div class="nav-dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-prod">Productos <i aria-hidden="true">▾</i></button><div class="dd-panel" id="dd-prod"><a href="https://soft-ia.cloud/retail/" class="dd-item"><b>soft retAIl</b><span>Ventas, inventario y despacho con IA</span></a><a href="https://contable.soft-ia.cloud/" class="dd-item"><b>Soft-IA Contable</b><span>Contabilidad, DIAN y nómina</span></a><a href="https://soft-ia.cloud/trafficker/" class="dd-item"><b>Soft-IA Trafficker</b><span>Pauta en Meta Ads con IA</span></a><a href="https://soft-ia.cloud/crm/" class="dd-item"><b>Soft-IA CRM</b><span>WhatsApp con IA, seguimiento y recompra</span></a><a href="https://soft-ia.cloud/app-agenda/" class="dd-item"><b>Soft-IA Agenda</b><span>Citas y reservas por WhatsApp</span></a><a href="https://soft-ia.cloud/pos/" class="dd-item"><b>Soft-IA POS</b><span>Punto de venta y cierre de caja</span></a><a href="#productos" class="dd-all">Ver todos los productos →</a></div></div><a href="#clientes">Clientes</a><a href="nosotros/">Nosotros</a><div class="nav-dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-lab">Laboratorio <i aria-hidden="true">▾</i></button><div class="dd-panel" id="dd-lab"><a href="https://soft-ia.cloud/lab-ia/" class="dd-item"><b>Laboratorio de IA · Básico</b><span>La ruta para empezar con IA en tu negocio</span></a><a href="https://soft-ia.cloud/lab-ia/optimizacion/" class="dd-item"><b>Laboratorio de IA · Avanzado</b><span>Ruta Optimización, para quien ya arrancó</span></a></div></div><a href="https://soft-ia.cloud/partners/">Aliados</a><a href="https://soft-ia.cloud/proyectos/">A la medida</a><a href="https://soft-ia.cloud/blog/">Blog</a></div>
+  <div class="nav-r"><button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button><a href="#contacto" class="btn btn-ghost" style="padding:9px 19px;font-size:13.5px">Hablemos</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <span class="badge"><span class="dot"></span>Software + IA para negocios colombianos</span>
+  <h1>Construimos el <span class="grad-tech">sistema operativo</span> de tu negocio</h1>
+  <p>Convertimos tareas manuales en procesos funcionales: ventas, contabilidad, operación, logística y finanzas conectados en un mismo sistema. Menos errores, menos reprocesos y la información al día para decidir.</p>
+  <div class="hero-cta">
+    <a href="#productos" class="btn btn-main">Ver productos ↓</a>
+    <a href="https://wa.me/573218809084?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Soft-IA%20y%20quiero%20mi%20diagn%C3%B3stico%20gratis." class="btn btn-ghost">Diagnóstico gratis</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>+50</b><span>empresas activas</span></div>
+    <div class="stat"><b class="orange">+$600M</b><span>/mes en pauta gestionada</span></div>
+    <div class="stat"><b>+200K</b><span>contactos/mes en CRM</span></div>
+    <div class="stat"><b>+100K</b><span>contactos en cartera</span></div>
+  </div>
+</div></header>
+
+<!-- PRODUCTOS -->
+<section id="productos"><div class="wrap">
+  <div class="center"><span class="eyebrow">Nuestros productos</span><h2 style="margin-top:14px">Soluciones adaptadas a los <span class="grad-tech">diferentes procesos de tu operación</span></h2></div>
+  <div class="prods">
+    <a href="https://soft-ia.cloud/retail/" class="prod prod-lockup"><img src="nosotros/img/logo-retail.png?v=20260914" alt="soft retAIl" loading="lazy"><p>Catálogo, pedidos e inventario en un solo sistema: el agente de IA vende por WhatsApp y la bodega se descuenta sola.</p><span class="tag">Ver soft retAIl →</span></a>
+    <a href="https://contable.soft-ia.cloud/" class="prod prod-lockup"><img src="nosotros/img/logo-contable.png?v=20260914" alt="Soft-IA Contable" loading="lazy"><p>Facturación DIAN, nómina, conciliación bancaria e inventario — conectado, sin digitación.</p><span class="tag">Ver Soft-IA Contable →</span></a>
+    <a href="https://soft-ia.cloud/trafficker/" class="prod prod-lockup"><img src="nosotros/img/trafficker-logo.png?v=20260914" alt="Soft-IA Trafficker" loading="lazy"><p>IA que optimiza tu pauta en Meta Ads sola: escala lo que funciona, apaga lo que no.</p><span class="tag">Ver Soft-IA Trafficker →</span></a>
+    <a href="https://soft-ia.cloud/crm/" class="prod prod-lockup"><img src="nosotros/img/logo-crm.png?v=20260914" alt="Soft-IA CRM" loading="lazy"><p>Atiende tu WhatsApp con IA, hace seguimiento a cada conversación y devuelve al cliente el día que le toca.</p><span class="tag">Ver Soft-IA CRM →</span></a>
+    <a href="https://soft-ia.cloud/app-agenda/" class="prod prod-lockup"><img src="nosotros/img/logo-agenda.png?v=20260914" alt="Soft-IA Agenda" loading="lazy"><p>Citas y reservas por especialista y servicio, conectadas al WhatsApp de tu negocio.</p><span class="tag">Ver Soft-IA Agenda →</span></a>
+    <a href="https://soft-ia.cloud/pos/" class="prod prod-lockup"><img src="nosotros/img/logo-pos.png?v=20260929" alt="Soft-IA POS" loading="lazy"><p>Punto de venta que cobra, factura ante la DIAN, descuenta inventario y cierra la caja contabilizada.</p><span class="tag">Ver Soft-IA POS →</span></a>
+  </div>
+</div></section>
+
+<!-- ECOSISTEMA -->
+<section class="eco" id="ecosistema"><div class="wrap">
+  <div class="center"><span class="eyebrow">Un solo sistema</span><h2 style="margin-top:14px">Tus productos hablan entre sí. <span class="grad-tech">Tu equipo deja de copiar y pegar</span></h2><p class="lead" style="margin-top:16px">Cada producto funciona solo. Juntos, la información fluye de punta a punta: desde el anuncio que trae al cliente hasta la factura electrónica.</p></div>
+  <div class="eco-flow">
+    <div class="eco-node"><span class="k">01 · Atraes</span><h3>El anuncio trae al cliente</h3><p>La pauta en Meta Ads lleva a tus clientes directo a tu WhatsApp.</p><span class="by">Soft-IA Trafficker</span></div>
+    <div class="eco-node"><span class="k">02 · Conversas</span><h3>La IA atiende y vende</h3><p>Responde, muestra el catálogo, agenda la cita y arma el pedido a cualquier hora.</p><span class="by">soft retAIl · Agenda</span></div>
+    <div class="eco-node"><span class="k">03 · Operas</span><h3>Pedido, caja y seguimiento</h3><p>Cada conversación, pedido y pago queda en un solo lugar, por local y por asesor.</p><span class="by">Soft-IA CRM</span></div>
+    <div class="eco-node"><span class="k">04 · Facturas</span><h3>Contabilidad al día</h3><p>La venta se factura ante la DIAN y el inventario se actualiza solo.</p><span class="by">Soft-IA Contable</span></div>
+  </div>
+  <div class="eco-loop"><b>↺</b><span><strong>El ciclo se cierra:</strong> las ventas reales vuelven a la pauta, y la IA invierte más en los anuncios que de verdad venden.</span></div>
+</div></section>
+
+<!-- ASESORÍA Y PERSONALIZACIÓN -->
+<section class="diag"><div class="wrap">
+  <div class="diag-card" style="border-color:rgba(255,140,26,.28)">
+    <div class="diag-promise">
+      <span class="eyebrow" style="color:var(--orange)">¿Tu negocio no es ninguno de estos?</span>
+      <h2 style="margin-top:12px;font-size:clamp(24px,3.2vw,34px)">Te lo construimos <span class="grad-tech">a la medida</span></h2>
+      <p style="margin-top:14px;color:var(--muted);font-size:15.5px">No vendemos solo los productos de arriba. Ya construimos software a medida completo para negocios que no encajaban en ningún molde — y se los entregamos migrados, parametrizados y conectados, no una licencia para que la configuren solos.</p>
+      <a href="https://wa.me/573218809084?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Soft-IA%20y%20necesito%20una%20soluci%C3%B3n%20a%20la%20medida." class="btn btn-main" style="margin-top:22px">Cuéntanos tu caso →</a>
+    </div>
+    <div class="diag-steps">
+      <div class="diag-step"><div class="n">✓</div><div><b>Cotizador para agencias de viaje</b><span>Catálogo de servicios, proveedores, reservas y cotización en PDF.</span></div></div>
+      <div class="diag-step"><div class="n">✓</div><div><b>Gestión para taller de buses</b><span>Réplica moderna de un sistema Access de los 2000: órdenes de servicio, repuestos, fotos por Cloudflare R2.</span></div></div>
+      <div class="diag-step"><div class="n">✓</div><div><b>Venta y despacho de kits de curso</b><span>Cruce de matrícula (Q10) con envío automático por WhatsApp (GHL) en el momento exacto.</span></div></div>
+      <div class="diag-step"><div class="n">✓</div><div><b>Recuperación de cartera</b><span>Dashboard dedicado para cobranza de pagos estudiantiles, aparte del módulo de cartera de Contable.</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CLIENTES -->
+<section id="clientes"><div class="wrap">
+  <div class="center"><span class="eyebrow">Empresas que confían</span><h2 style="margin-top:14px">Ya operan con <span class="grad-tech">Soft-IA</span></h2></div>
+  <div class="logo-wall"><span class="c"><img src="nosotros/img/clients/amoblarthe-chip.png?v=20260914" alt="Amoblarthe" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/distritec-chip.png?v=20260914" alt="Distritec" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/efigas-chip.png?v=20260914" alt="Efigas" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/eleganza-chip.png?v=20260914" alt="Eleganza Academia" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/la-ofrenda-chip.png?v=20260914" alt="La Ofrenda" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/mobil-autos-chip.png?v=20260914" alt="Mobil Autos" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/moontra-chip.png?v=20260914" alt="Moontra" loading="lazy"></span><span class="c"><img src="nosotros/img/clients/okla-chip.png?v=20260914" alt="Okla" loading="lazy"></span></div>
+</div></section>
+
+<!-- POR QUÉ SOFT-IA -->
+<section><div class="wrap">
+  <div class="center"><span class="eyebrow">Por qué Soft-IA</span><h2 style="margin-top:14px">Construido para que tu negocio <span class="grad-tech">avance con confianza</span></h2></div>
+  <div class="diff-list">
+    <div class="diff"><div class="n">00</div><h3>Empiezas con un diagnóstico gratis</h3><p>Revisamos tu operación primero y te mostramos exactamente dónde está la oportunidad, antes de cualquier decisión.</p></div>
+    <div class="diff"><div class="n">01</div><h3>Un solo equipo, todo conectado</h3><p>WhatsApp, contabilidad, pauta y CRM trabajando juntos, coordinados por el mismo equipo que los construyó.</p></div>
+    <div class="diff"><div class="n">02</div><h3>Experiencia en 9+ rubros</h3><p>Retail, educación, contabilidad, viajes, talleres — con esa trayectoria llegamos a tu negocio ya sabiendo qué funciona.</p></div>
+    <div class="diff"><div class="n">03</div><h3>Migración en paralelo</h3><p>Tu operación sigue corriendo mientras conectamos todo, hasta que los números cuadren y el cambio sea transparente.</p></div>
+  </div>
+</div></section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section class="how" id="como-trabajamos"><div class="wrap">
+  <div class="center"><span class="eyebrow">Cómo trabajamos</span><h2 style="margin-top:14px">De tu operación actual a tu sistema <span class="grad-tech">en cuatro pasos</span></h2><p class="lead" style="margin-top:16px">Nosotros hacemos el trabajo pesado. Tu equipo recibe el sistema listo para usar.</p></div>
+  <div class="how-steps">
+    <div class="how-step"><div class="dot">01</div><h3>Diagnóstico</h3><p>Conversamos con tu equipo, revisamos cómo vendes, cobras y facturas hoy, y encontramos dónde está la oportunidad.</p><span class="out">un mapa de tu operación y una propuesta clara</span></div>
+    <div class="how-step"><div class="dot">02</div><h3>Migración</h3><p>Traemos tus productos, clientes, saldos e historial al sistema nuevo mientras tu negocio sigue vendiendo.</p><span class="out">tus datos cargados y validados</span></div>
+    <div class="how-step"><div class="dot">03</div><h3>Puesta en marcha</h3><p>Configuramos el agente de IA con tu catálogo y tu tono, conectamos WhatsApp y DIAN, y capacitamos a tu equipo.</p><span class="out">el sistema funcionando con tu equipo</span></div>
+    <div class="how-step"><div class="dot">04</div><h3>Acompañamiento</h3><p>Medimos resultados, afinamos el agente con conversaciones reales y sumamos productos cuando tu negocio crece.</p><span class="out">mejoras continuas sobre datos reales</span></div>
+  </div>
+</div></section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section class="faq" id="preguntas"><div class="wrap">
+  <div class="center"><span class="eyebrow">Preguntas frecuentes</span><h2 style="margin-top:14px">Lo que nos preguntan <span class="grad-tech">antes de empezar</span></h2></div>
+  <div class="faq-list">
+    <details><summary>¿Puedo empezar con un solo producto?</summary><p>Sí. Cada producto funciona por sí solo. Cuando decides sumar otro, se conecta con lo que ya tienes y la información fluye sin volver a cargarla.</p></details>
+    <details><summary>¿Qué pasa con la información que ya tengo?</summary><p>Nosotros la migramos: productos, clientes, saldos e historial. Tu operación sigue corriendo mientras tanto, y hacemos el cambio cuando los números cuadran.</p></details>
+    <details><summary>¿Cómo se conecta mi WhatsApp?</summary><p>Trabajamos con la API oficial de WhatsApp de Meta. En el diagnóstico revisamos tu número y te recomendamos la mejor forma de conectarlo para tu negocio.</p></details>
+    <details><summary>¿Sirve para mi tipo de negocio?</summary><p>Ya operamos en más de 9 rubros: retail, educación, servicios, viajes, talleres y más. Y si tu negocio necesita algo propio, te lo construimos a la medida.</p></details>
+    <details><summary>¿La facturación electrónica cumple con la DIAN?</summary><p>Sí. Soft-IA Contable emite factura electrónica y nómina electrónica ante la DIAN, conectadas con tus ventas e inventario.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Depende de los productos que uses y del tamaño de tu operación. Después del diagnóstico gratis recibes una propuesta con valores claros, y tú decides.</p></details>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section class="cta" id="contacto"><div class="wrap">
+  <h2>Empecemos por el diagnóstico</h2>
+  <p>Sin compromiso, sin propuesta comercial disfrazada. Te decimos qué encontramos en tu operación — y tú decides si seguimos.</p>
+  <div class="hero-cta" style="margin-top:0">
+    <a href="https://wa.me/573218809084?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Soft-IA%20y%20quiero%20mi%20diagn%C3%B3stico%20gratis." class="btn btn-main">Agenda por WhatsApp</a>
+    <a href="mailto:contacto@soft-ia.cloud?subject=Diagn%C3%B3stico%20gratis%20Soft-IA" class="btn btn-ghost">contacto@soft-ia.cloud</a>
+  </div>
+</div></section>
+
+
+<section class="lee"><h3>Del blog</h3><ul><li><a href="https://soft-ia.cloud/blog/pasarela-pagos-whatsapp-wompi-mercadopago/">Cobrar por WhatsApp con Wompi o MercadoPago →</a></li><li><a href="https://soft-ia.cloud/blog/pos-factura-electronica-dian-pymes/">POS con factura electrónica DIAN →</a></li><li><a href="https://soft-ia.cloud/blog/vender-instagram-whatsapp-un-catalogo/">Vender en Instagram y WhatsApp con un solo catálogo →</a></li><li><a href="https://soft-ia.cloud/blog/software-contable-ia-todo-en-uno/">Software contable con IA: qué automatiza hoy →</a></li><li><a href="https://soft-ia.cloud/blog/optimizar-pauta-meta-ads-ia-colombia/">Optimizar la pauta de Meta Ads con IA →</a></li><li><a href="https://soft-ia.cloud/blog/software-confeccion-textil-produccion-ventas/">Software para confección y textil en Colombia →</a></li></ul><p class="mas"><a href="https://soft-ia.cloud/blog/">Ver todo el blog →</a></p></section>
+<footer><div class="wrap">
+  <div class="logo">
+    <img src="assets/softia-nav.png?v=20260914" alt="Soft-IA" style="height:30px">
+  </div>
+  <p>Infinito Potencial. Inteligencia Real.</p>
+  <p style="margin-top:10px;color:var(--dim)">© 2026 Soft-IA SAS · <a href="https://soft-ia.cloud" style="color:var(--cyan)">soft-ia.cloud</a> · <a href="nosotros/" style="color:var(--cyan)">Nosotros</a> · <a href="https://soft-ia.cloud/partners/" style="color:var(--cyan)">Aliados</a> · <a href="https://soft-ia.cloud/proyectos/" style="color:var(--cyan)">A la medida</a> · <a href="https://soft-ia.cloud/blog/" style="color:var(--cyan)">Blog</a></p>
+</div></footer>
+
+<script>
+(function(){var b=document.querySelector('.nav-toggle'),l=document.getElementById('navlinks');if(!b||!l)return;
+function set(o){l.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
+b.addEventListener('click',function(){set(!l.classList.contains('open'));});
+l.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.charAt(0)==='#'){set(false);}else{setTimeout(function(){set(false);},400);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
+<script>
+(function(){var dds=[].slice.call(document.querySelectorAll('.nav-dd'));if(!dds.length)return;dds.forEach(function(d){var b=d.querySelector('.dd-btn');
+function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));}
+b.addEventListener('click',function(e){e.stopPropagation();dds.forEach(function(o){if(o!==d)o.classList.remove('open');});set(!d.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!d.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});});})();
+</script>
+</body>
+</html>
