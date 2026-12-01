@@ -9,8 +9,8 @@ SRC='/home/user/https-gitbuh.com-NVIDIA-SkillSpector/portada_ebook/Guia_Producto
 OUT='/home/user/https-gitbuh.com-NVIDIA-SkillSpector/portada_ebook/Guia_Producto_Digital_con_IA_con_enlaces.pdf'
 FD='/home/user/https-gitbuh.com-NVIDIA-SkillSpector/videos_ebook/codigo/fuentes/'
 pdfmetrics.registerFont(TTFont('LatoB',FD+'Lato-Bold.ttf'))
-URL={10:'https://www.youtube.com/watch?v=DRIvjaEL3kA',16:'https://www.youtube.com/watch?v=YmI7HV5pie8',23:'https://www.youtube.com/watch?v=MQEcxg8R2WA',29:'https://www.youtube.com/watch?v=9yLA9joG0Ic',36:'https://www.youtube.com/watch?v=obSCt7R7ilg'}
-DY={10:0,16:0,23:0,29:-21,36:-21}
+URL={3:'https://www.youtube.com/watch?v=UqtRQyg6QYk',10:'https://www.youtube.com/watch?v=DRIvjaEL3kA',16:'https://www.youtube.com/watch?v=YmI7HV5pie8',23:'https://www.youtube.com/watch?v=MQEcxg8R2WA',29:'https://www.youtube.com/watch?v=9yLA9joG0Ic',36:'https://www.youtube.com/watch?v=obSCt7R7ilg'}
+DY={3:-64,10:0,16:0,23:0,29:-21,36:-21}
 H=841.8898
 # color de fondo de la tarjeta (muestreado)
 subprocess.run(['pdftoppm','-r','72','-f','10','-l','10','-png',SRC,'/tmp/_p10'],check=True)
