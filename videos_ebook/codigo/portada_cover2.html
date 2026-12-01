@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Portada Premium</title>
+<style>
+@import url(fonts2.css);
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:827px;height:1170px;background:#03050a;overflow:hidden}
+.page{position:relative;width:827px;height:1170px;overflow:hidden;background:#03050a;font-family:'Rajdhani',sans-serif;color:#fff}
+.math{position:absolute;inset:0;background:url(math_x4.png) center/cover;opacity:.38;mix-blend-mode:screen;
+ -webkit-mask-image:radial-gradient(ellipse 40% 24% at 50% 30%,transparent 0%,transparent 50%,#000 100%);mask-image:radial-gradient(ellipse 40% 24% at 50% 30%,transparent 0%,transparent 50%,#000 100%)}
+.tunnel{position:absolute;left:0;top:-70px;width:827px;height:1240px;background:url(tunnel_x4.png) center top/cover;mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(#000 0%,#000 45%,transparent 70%);mask-image:linear-gradient(#000 0%,#000 45%,transparent 70%)}
+.shade{position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(3,5,10,.7) 0%,rgba(3,5,10,0) 16%,rgba(3,5,10,0) 36%,rgba(3,5,10,.8) 50%,rgba(3,5,10,.96) 64%,#03050a 78%),
+ radial-gradient(ellipse at 50% 26%,rgba(50,110,255,.22),transparent 52%)}
+/* marco dorado */
+.frame{position:absolute;inset:22px;border:1px solid rgba(224,185,74,.55);pointer-events:none}
+.frame:before,.frame:after{content:"";position:absolute;width:26px;height:26px;border:3px solid #e0b94a}
+.frame:before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.frame:after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.top{position:absolute;top:56px;left:0;right:0;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:14px;font-family:'Syncopate';font-weight:700;font-size:11.5px;letter-spacing:.34em;color:#e8c15a;text-transform:uppercase}
+.pill i{display:block;width:54px;height:1px;background:linear-gradient(90deg,transparent,#e8c15a)}
+.pill i:last-child{background:linear-gradient(90deg,#e8c15a,transparent)}
+.seal{position:absolute;right:58px;top:104px;width:104px;height:104px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffe7a0,#e0b94a 45%,#8f6c14 100%);box-shadow:0 0 28px rgba(232,193,90,.5),inset 0 0 0 3px rgba(255,255,255,.25);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1200;transform:rotate(8deg)}
+.seal:after{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(26,18,0,.55);border-radius:50%}
+.seal b{font-family:'Unbounded';font-weight:900;font-size:36px;line-height:1}
+.seal span{font-family:'Syncopate';font-weight:700;font-size:9.5px;letter-spacing:.2em;margin-top:3px}
+.title{position:absolute;left:0;right:0;top:506px;text-align:center}
+.t1{font-family:'Syncopate';font-weight:700;font-size:25px;letter-spacing:.62em;margin-right:-.62em;color:#dfe6ff;text-shadow:0 0 18px rgba(80,140,255,.8)}
+.t2,.t3{font-family:'Unbounded';font-weight:900;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;display:block}
+.t2{font-size:84px;margin-top:10px;background:linear-gradient(180deg,#ffffff 0%,#dfe5f2 38%,#8f9ab3 58%,#f4f7ff 78%,#aab4cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.t3{font-size:84px;background:linear-gradient(180deg,#fff3c4 0%,#f0cf6a 30%,#b8892a 56%,#ffe79a 76%,#a77a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(232,170,40,.45)) drop-shadow(0 4px 12px rgba(0,0,0,.8))}
+.t4{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:14px}
+.t4 i{display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,#3d6bff)}
+.t4 i:last-child{background:linear-gradient(90deg,#3d6bff,transparent)}
+.t4 span{font-family:'Unbounded';font-weight:900;font-size:50px;letter-spacing:.14em;margin-right:-.14em;color:#fff;text-shadow:0 0 10px #4f86ff,0 0 26px #2f5bff,0 0 56px #2f5bff}
+.sub{position:absolute;left:0;right:0;top:806px;text-align:center}
+.sub p{font-weight:600;font-size:22px;letter-spacing:.06em;line-height:1.28;color:#eef1fa;text-transform:uppercase}
+.sub p em{font-style:normal;color:#e8c15a}
+.steps{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.step{display:flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid rgba(232,193,90,.5);background:rgba(10,14,28,.7);font-weight:700;font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:#f4e6b8}
+.step b{font-family:'Unbounded';font-weight:800;font-size:10.5px;color:#e8c15a}
+.bottom{position:absolute;left:0;right:0;bottom:52px;text-align:center}
+.by{font-weight:600;font-size:12px;letter-spacing:.42em;color:#9aa3bd;margin-right:-.42em;text-transform:uppercase}
+.author{font-family:'Syncopate';font-weight:700;font-size:26px;letter-spacing:.26em;margin-right:-.26em;margin-top:4px;background:linear-gradient(180deg,#fff3c4,#e0b94a 55%,#a77a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:96px;height:85px;margin:10px auto 0;background:url(logo_hd.png) center/contain no-repeat}
+.handles{margin-top:4px;font-weight:600;font-size:14px;letter-spacing:.12em;color:#b7bfd6}
+.handles span{margin:0 14px}
+</style></head><body><div class="page">
+<div class="math"></div><div class="tunnel"></div><div class="shade"></div><div class="frame"></div>
+<div class="top"><div class="pill"><i></i>Guía práctica · 2026<i></i></div></div>
+<div class="seal"><b>5</b><span>PASOS</span></div>
+<div class="title">
+ <div class="t1">TU PRIMER</div>
+ <span class="t2">Producto</span>
+ <span class="t3">Digital</span>
+ <div class="t4"><i></i><span>CON IA</span><i></i></div>
+</div>
+<div class="sub">
+ <p>De la <em>idea</em> a la <em>primera venta</em><br>en cinco pasos</p>
+ <div class="steps"><div class="step"><b>01</b>Elige</div><div class="step"><b>02</b>Crea</div><div class="step"><b>03</b>Diseña</div><div class="step"><b>04</b>Publica</div><div class="step"><b>05</b>Muestra</div></div>
+</div>
+<div class="bottom">
+ <div class="by">Por</div><div class="author">ADOLFO MILANO</div>
+ <div class="logo"></div>
+ <div class="handles"><span>Instagram @ad0milano</span>·<span>TikTok @adomilano</span></div>
+</div>
+</div></body></html>
