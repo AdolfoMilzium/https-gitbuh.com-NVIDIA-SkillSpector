@@ -1,0 +1,392 @@
+<title>Cliente Ideal Milzium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Concepto: dossier de investigación con la identidad del ebook (azul noche + dorado). Navegación fija por secciones, lectura en una sola columna ancha, bloques por rol. */
+:root{
+  --bg:#f2f4f9; --panel:#ffffff; --panel2:#e9edf5; --fg:#141a2b; --muted:#5a6580; --line:#d3d9e6;
+  --gold:#8f6b0f; --goldSoft:#f3e7c3; --blue:#2447d6; --blueSoft:#dfe6fb;
+  --good:#0b7a68; --goodSoft:#d5f0ea; --bad:#b2402f; --badSoft:#f8dcd6; --warn:#8f6b0f; --warnSoft:#f3e7c3;
+  --display:'Unbounded','Trebuchet MS',sans-serif; --body:'Lato','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#080b13; --panel:#10151f; --panel2:#171e2c; --fg:#eef1f8; --muted:#97a2bb; --line:#27304a;
+  --gold:#e0b94a; --goldSoft:#2a2410; --blue:#7d9bff; --blueSoft:#16214a;
+  --good:#3dd6be; --goodSoft:#0d2b27; --bad:#ff8272; --badSoft:#33171a; --warn:#e0b94a; --warnSoft:#2a2410; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#080b13; --panel:#10151f; --panel2:#171e2c; --fg:#eef1f8; --muted:#97a2bb; --line:#27304a;
+  --gold:#e0b94a; --goldSoft:#2a2410; --blue:#7d9bff; --blueSoft:#16214a;
+  --good:#3dd6be; --goodSoft:#0d2b27; --bad:#ff8272; --badSoft:#33171a; --warn:#e0b94a; --warnSoft:#2a2410; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.25rem,2.6vw,1.65rem);font-weight:800}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--gold)}
+.muted{color:var(--muted)}
+
+/* cabecera */
+.hero{padding-block:44px 28px;display:grid;gap:18px}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero .lead{max-width:62ch;color:var(--muted);font-size:1.06rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:.82rem;font-weight:700}
+.pill.warn{background:var(--warnSoft);border-color:var(--gold);color:var(--warn)}
+.banner{border:1px solid var(--gold);background:var(--warnSoft);border-radius:12px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.banner b{color:var(--warn)}
+
+/* navegación */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.nav .row{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{color:var(--fg);background:var(--panel2);outline:none}
+.nav a.on{color:var(--gold);background:var(--panel2)}
+
+section{padding-block:44px 8px;scroll-margin-top:64px}
+section>header{display:grid;gap:8px;margin-bottom:22px}
+section>header p{color:var(--muted);max-width:64ch}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:1.1rem;display:grid;gap:6px}
+.tag{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:10px}
+.t-good{background:var(--goodSoft);color:var(--good)} .t-bad{background:var(--badSoft);color:var(--bad)}
+.t-warn{background:var(--warnSoft);color:var(--warn)} .t-blue{background:var(--blueSoft);color:var(--blue)}
+
+.quote{border-left:4px solid var(--gold);background:var(--panel);padding:16px 20px;border-radius:0 12px 12px 0;font-family:var(--display);font-size:clamp(1rem,2.2vw,1.2rem);font-weight:600;line-height:1.45;margin-top:18px}
+.quote small{display:block;font-family:var(--body);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+
+/* perfiles */
+.prof{position:relative;display:flex;flex-direction:column;gap:8px}
+.prof.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.prof .badge{position:absolute;top:-11px;right:14px;background:var(--gold);color:var(--bg);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.prof dl{margin:0;display:grid;gap:8px}
+.prof dt{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--muted)}
+.prof dd{margin:0}
+.persona{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--panel2);border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold)}
+
+/* escalera de aspiraciones */
+.ladder{display:grid;gap:0;counter-reset:l}
+.rung{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 18px;border:1px solid var(--line);border-top:0;background:var(--panel)}
+.rung:first-child{border-top:1px solid var(--line);border-radius:12px 12px 0 0}
+.rung:last-child{border-radius:0 0 12px 12px}
+.rung b{font-family:var(--display);font-size:.86rem;color:var(--gold)}
+.rung:nth-child(1){padding-left:18px}.rung:nth-child(2){padding-left:30px}.rung:nth-child(3){padding-left:42px}
+.rung:nth-child(4){padding-left:54px}.rung:nth-child(5){padding-left:66px}.rung:nth-child(6){padding-left:78px}
+
+/* objeciones */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:inherit;font-weight:700;font-size:.86rem;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.obj{display:flex;flex-direction:column;gap:10px}
+.obj .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.obj .n{font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.obj blockquote{margin:0;font-weight:900;font-size:1.04rem;line-height:1.35}
+.obj .row{display:grid;gap:2px}
+.obj .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--muted)}
+.obj .where{margin-top:auto;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.obj.hot{border-color:var(--bad)}
+.count{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+
+/* tablas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:900;background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+td.bad{color:var(--bad)} td.good{color:var(--good);font-weight:700}
+
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.w{padding:5px 12px;border-radius:8px;font-weight:700;font-size:.9rem}
+.phrase{font-size:1.02rem;padding:10px 0;border-bottom:1px solid var(--line)}
+.phrase:last-child{border-bottom:0}
+
+/* ángulos */
+.angle{display:flex;flex-direction:column;gap:10px}
+.angle .hook{font-weight:700;font-size:1.02rem;line-height:1.4}
+.btn{font:inherit;font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;align-self:flex-start}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* validación */
+.days{display:grid;gap:12px}
+.day{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
+.day .d{font-family:var(--display);font-weight:800;color:var(--gold);font-size:.9rem;padding-top:16px}
+.check{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold)}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.survey{counter-reset:q;display:grid;gap:8px;padding:0;margin:0 0 14px;list-style:none}
+.survey li{counter-increment:q;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.survey li::before{content:counter(q);font-family:var(--display);font-weight:800;color:var(--gold)}
+
+footer{padding-block:48px 56px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);margin-top:48px}
+@media (max-width:640px){
+  .rung{grid-template-columns:1fr;gap:2px}
+  .rung:nth-child(n){padding-left:18px}
+  .day{grid-template-columns:1fr;gap:0}.day .d{padding-top:0}
+  .persona{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Milzium · Investigación de mercado</p>
+  <h1>Cliente ideal de <span>Tu primer producto digital con IA</span></h1>
+  <p class="lead">Dolores, deseos, aspiraciones y objeciones de la persona a la que le hablas, con la respuesta que ya tiene tu ebook para cada una y el plan para confirmarlo con datos reales.</p>
+  <div class="meta"><span class="pill">61 páginas + 6 videos</span><span class="pill">Latinoamérica</span><span class="pill">Instagram @ad0milano · TikTok @adomilano</span></div>
+  <div class="banner"><span aria-hidden="true">⚠️</span><p><b>Borrador con hipótesis.</b> Salió de lo que promete tu ebook, sin datos de tu audiencia real. Cada punto marcado como hipótesis se confirma o se corrige con la validación de la última sección.</p></div>
+</header>
+
+<nav class="nav" aria-label="Secciones"><div class="row" id="nav">
+  <a href="#partida">Punto de partida</a><a href="#perfiles">Perfiles</a><a href="#dolores">Dolores</a><a href="#deseos">Deseos y aspiraciones</a><a href="#objeciones">Objeciones</a><a href="#creencias">Creencias</a><a href="#lenguaje">Lenguaje</a><a href="#angulos">Ángulos</a><a href="#validar">Validación</a>
+</div></nav>
+
+<main>
+<section id="partida">
+  <header><p class="eyebrow">0 · Punto de partida</p><h2>Lo que sé y lo que todavía no sé</h2><p>El análisis se apoya en tu ebook y tus videos. Lo que falta condiciona todo lo demás.</p></header>
+  <div class="grid g2">
+    <div class="card"><span class="tag t-good">Lo que sí sé</span>
+      <ul>
+        <li>Promesa: método de 5 pasos y 30 días para sacar un primer producto digital con IA.</li>
+        <li>Posicionamiento honesto: "no es una fórmula para ganar dinero rápido".</li>
+        <li>Contexto: Latinoamérica, Hotmart y Shopify, Instagram y TikTok.</li>
+        <li>Caso guía "Marcela": convierte un conocimiento práctico (presupuesto personal) en producto.</li>
+      </ul></div>
+    <div class="card"><span class="tag t-bad">Lo que no sé todavía</span>
+      <ul>
+        <li>Precio del ebook.</li>
+        <li>País principal de tu audiencia.</li>
+        <li>Edad y ocupación de quienes ya te siguen.</li>
+        <li>Si hay compradores previos y qué dijeron.</li>
+        <li>Qué comentan y preguntan en tus videos.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="perfiles">
+  <header><p class="eyebrow">1 · A quién le vendes</p><h2>Tres perfiles probables, uno prioritario</h2><p>Hablarle a uno solo hace que el mensaje se sienta escrito para esa persona.</p></header>
+  <div class="grid g3" style="padding-top:12px">
+    <article class="card prof rec"><span class="badge">Prioridad</span><span class="tag t-warn">Perfil A</span><h3>El profesional con experiencia sin monetizar</h3>
+      <dl><div><dt>Quién es (hipótesis)</dt><dd>25 a 45 años. Empleado/a o freelancer: contador, diseñadora, docente, nutricionista, abogado, técnico. Sabe hacer algo bien y usa IA a veces.</dd></div>
+      <div><dt>Por qué compra</dt><dd>Tiene el conocimiento y le falta el método para empaquetarlo. Encaja con el Paso 1.</dd></div>
+      <div><dt>Riesgo</dt><dd>Poco tiempo.</dd></div></dl></article>
+    <article class="card prof"><span class="tag t-blue">Perfil B</span><h3>El emprendedor o creador con audiencia pequeña</h3>
+      <dl><div><dt>Quién es (hipótesis)</dt><dd>22 a 40 años. Publica en Instagram o TikTok con 500 a 10 000 seguidores y quiere un producto propio.</dd></div>
+      <div><dt>Por qué compra</dt><dd>Ya tiene dónde mostrarlo, que es el Paso 5.</dd></div>
+      <div><dt>Riesgo</dt><dd>Puede buscar viralizar más que validar.</dd></div></dl></article>
+    <article class="card prof"><span class="tag t-bad">Perfil C</span><h3>El que busca un ingreso extra</h3>
+      <dl><div><dt>Quién es (hipótesis)</dt><dd>20 a 50 años, con presión económica, empleado/a o sin empleo.</dd></div>
+      <div><dt>Por qué compra</dt><dd>Necesidad económica real.</dd></div>
+      <div><dt>Riesgo alto</dt><dd>Es el más sensible a la promesa de dinero fácil y a la frustración. Tu marca honesta no es lo que busca.</dd></div></dl></article>
+  </div>
+  <div class="card persona">
+    <div class="avatar" aria-hidden="true">L</div>
+    <div><p class="eyebrow">Persona guía · hipótesis</p><h3>Laura, 34 años, contadora independiente en Medellín</h3>
+    <p style="margin-top:8px">Cada semana le hacen las mismas 10 preguntas sobre declaración de renta y facturación, y las responde gratis por WhatsApp. Ve gente en Instagram vendiendo guías y plantillas y piensa: <i>"yo sé más que ellos, pero no sé cómo empezar"</i>. Ya probó ChatGPT para algo, pero no lo ve como negocio. Le da miedo hacer el ridículo y gastar plata en un curso más.</p></div>
+  </div>
+</section>
+
+<section id="dolores">
+  <header><p class="eyebrow">2 · Dolores</p><h2>Lo que le duele hoy</h2><p>Los dolores prácticos son los que dice en voz alta. Los emocionales son los que realmente deciden la compra.</p></header>
+  <div class="grid g2">
+    <div class="card"><span class="tag t-blue">Funcionales</span><ul>
+      <li>Sabe cosas valiosas pero no sabe empaquetarlas.</li><li>No sabe por dónde empezar: ebook, curso, plantilla, plataforma, precio.</li><li>Cree que escribir un ebook le tomaría meses.</li><li>Se frena ante portada, maquetación, pagos y entrega automática.</li><li>No sabe si a alguien le interesa lo que hace.</li><li>No sabe qué grabar ni cómo vender sin "ser vendedor".</li></ul></div>
+    <div class="card"><span class="tag t-bad">Emocionales</span><ul>
+      <li>Miedo al ridículo y síndrome del impostor: "¿quién soy yo para vender esto?".</li><li>Frustración por cursos anteriores que no terminó o que prometían demasiado.</li><li>Desconfianza hacia "los gurús" y cansancio de promesas de dinero rápido.</li><li>Sensación de estancamiento: otros avanzan y él o ella sigue igual.</li><li>Agotamiento de depender de un solo ingreso.</li></ul></div>
+    <div class="card"><span class="tag t-warn">Financieros</span><ul>
+      <li>Un ingreso único que no alcanza o da inseguridad.</li><li>Miedo a perder plata en herramientas, cursos o publicidad.</li><li>Falta de claridad sobre comisiones, impuestos y cómo cobrar desde su país.</li></ul></div>
+    <div class="card"><span class="tag t-good">Sociales</span><ul>
+      <li>Miedo al juicio de familia y colegas: "¿ahora vendes ebooks?".</li><li>Ver a otros con resultados y sentirse atrasado/a.</li></ul></div>
+  </div>
+  <div class="quote"><small>Dolor central · hipótesis</small>"Tengo conocimiento y poco tiempo, y no sé cómo convertirlo en algo propio que se venda, sin arriesgar plata ni caer en otra estafa de internet."</div>
+</section>
+
+<section id="deseos">
+  <header><p class="eyebrow">3 y 4 · Deseos y aspiraciones</p><h2>Lo que quiere conseguir y quién quiere llegar a ser</h2></header>
+  <div class="grid g2">
+    <div class="card"><span class="tag t-blue">Lo que dice querer</span><ul>
+      <li>"Quiero crear mi primer producto digital."</li><li>"Quiero un ingreso extra."</li><li>"Quiero aprender a usar la IA para algo útil."</li></ul></div>
+    <div class="card"><span class="tag t-good">Lo que busca debajo</span><ul>
+      <li>Un camino claro y corto que le diga qué hacer cada semana.</li><li>Terminar algo y publicarlo, sin sentirse perdido.</li><li>Que la IA haga el trabajo pesado sin quitarle su voz.</li><li>Una primera señal de que funciona: una venta, un comentario, una conversación real.</li><li>Un negocio que no dependa de su tiempo hora a hora.</li><li>Seguridad de no tirar plata ni tiempo.</li><li>Pertenecer a gente que lo hace bien y con ética.</li></ul></div>
+  </div>
+  <h3 style="margin:28px 0 12px">Escalera de aspiraciones</h3>
+  <div class="ladder">
+    <div class="rung"><b>Resultado</b><span>Tener su primer producto publicado y vendible, con página y entrega automática.</span></div>
+    <div class="rung"><b>Ingreso</b><span>Un ingreso complementario que crezca con constancia, sin prometer cifras.</span></div>
+    <div class="rung"><b>Identidad</b><span>Pasar de "alguien que sabe cosas" a creador/a de su propio producto.</span></div>
+    <div class="rung"><b>Libertad</b><span>Más control sobre su tiempo y menos dependencia de un solo empleador o cliente.</span></div>
+    <div class="rung"><b>Reconocimiento</b><span>Ser referente en su tema: que lo busquen en vez de perseguir clientes.</span></div>
+    <div class="rung"><b>Legado</b><span>Un segundo y un tercer producto. "El primero abre el camino al segundo" (tu frase del caso Marcela).</span></div>
+  </div>
+  <div class="quote"><small>Aspiración central · hipótesis</small>"Ser alguien que construye algo propio con su conocimiento, de forma honesta y sostenible."</div>
+</section>
+
+<section id="objeciones">
+  <header><p class="eyebrow">5 · Objeciones</p><h2>Por qué no compraría y cómo responderlo</h2><p>Cada tarjeta dice lo que la persona expresa, lo que teme de verdad, la respuesta honesta y dónde ya la respondes en tu ebook o tus videos.</p></header>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar objeciones por tipo">
+    <button class="chip" data-f="todas" aria-pressed="true">Todas (12)</button>
+    <button class="chip" data-f="confianza" aria-pressed="false">Confianza</button>
+    <button class="chip" data-f="capacidad" aria-pressed="false">Capacidad</button>
+    <button class="chip" data-f="mercado" aria-pressed="false">Mercado</button>
+    <button class="chip" data-f="riesgo" aria-pressed="false">Riesgo, tiempo y dinero</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid g3" id="objs"></div>
+</section>
+
+<section id="creencias">
+  <header><p class="eyebrow">6 y 7 · Creencias y anti-cliente</p><h2>Lo que cree hoy y lo que debe creer para comprar</h2></header>
+  <div class="tw"><table>
+    <thead><tr><th>Creencia limitante hoy</th><th>Creencia que instala tu marca</th></tr></thead>
+    <tbody>
+      <tr><td class="bad">"Crear un producto toma meses."</td><td class="good">Con IA, lo que tomaba semanas se avanza en días.</td></tr>
+      <tr><td class="bad">"Necesito ser experto/a o tener miles de seguidores."</td><td class="good">Necesito un problema real y estar un paso adelante.</td></tr>
+      <tr><td class="bad">"Vender digital es estafa o suerte."</td><td class="good">Se construye con pruebas pequeñas y ajustes semanales.</td></tr>
+      <tr><td class="bad">"La IA hace todo y todo es genérico."</td><td class="good">La IA acelera; mi criterio y mi experiencia lo hacen mío.</td></tr>
+      <tr><td class="bad">"Si no vende pronto, no sirve."</td><td class="good">Medir 30 días y ajustar una variable a la vez.</td></tr>
+    </tbody></table></div>
+  <div class="card" style="margin-top:14px"><span class="tag t-bad">Anti-cliente: a quién no atraer</span><ul>
+    <li>Quien busca dinero rápido o garantizado.</li><li>Quien quiere publicar contenido genérico en masa con IA.</li><li>Quien no está dispuesto a hablar con 5 personas antes de producir.</li></ul>
+    <p class="muted" style="margin-top:10px">Declararlo en público filtra compradores frustrados, reduce reembolsos y refuerza la confianza.</p></div>
+</section>
+
+<section id="lenguaje">
+  <header><p class="eyebrow">8 · Lenguaje del cliente</p><h2>Cómo lo diría y qué palabras usar</h2><p>Son frases tipo, no citas reales. Se reemplazan por el lenguaje literal de tus comentarios y mensajes durante la validación.</p></header>
+  <div class="grid g2">
+    <div class="card"><span class="tag t-blue">Frases tipo · hipótesis</span>
+      <div class="phrase">"Sé hacer esto, pero no sé cómo venderlo."</div><div class="phrase">"No quiero otro curso que prometa y no cumpla."</div><div class="phrase">"¿Funciona si no tengo seguidores?"</div><div class="phrase">"Quiero algo mío, no depender de un solo ingreso."</div><div class="phrase">"¿Por dónde empiezo?"</div><div class="phrase">"No quiero perder plata en algo que no sé si funciona."</div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><span class="tag t-good">Palabras que sí resuenan</span><div class="words">
+        <span class="w t-good">primer producto</span><span class="w t-good">paso a paso</span><span class="w t-good">sin perder tu voz</span><span class="w t-good">compra de prueba</span><span class="w t-good">30 días</span><span class="w t-good">proceso</span><span class="w t-good">validar</span><span class="w t-good">ordenado</span><span class="w t-good">simple</span><span class="w t-good">honesto</span></div></div>
+      <div class="card"><span class="tag t-bad">Palabras a evitar</span><div class="words">
+        <span class="w t-bad">ganar dinero rápido</span><span class="w t-bad">ingresos pasivos garantizados</span><span class="w t-bad">fórmula</span><span class="w t-bad">secreto</span><span class="w t-bad">resultados garantizados</span><span class="w t-bad">hazte rico</span></div>
+        <p class="muted" style="margin-top:10px;font-size:.88rem">Van contra las políticas de Meta y Hotmart sobre promesas de ingresos, y contra tu propia marca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="angulos">
+  <header><p class="eyebrow">9 · Ángulos de mensaje</p><h2>Siete ganchos que salen de este análisis</h2><p>Ninguno promete ingresos. Cópialos y adáptalos para reels, anuncios o la página de ventas.</p></header>
+  <div class="grid g3" id="angles"></div>
+</section>
+
+<section id="validar">
+  <header><p class="eyebrow">10 · Plan de validación</p><h2>Siete días, costo cero</h2><p>Meta: confirmar o corregir este mapa con datos reales. Marca cada paso a medida que avances; tu progreso se guarda en este navegador.</p></header>
+  <div class="progress"><div class="bar" aria-hidden="true"><i id="barfill"></i></div><span id="progtxt" class="muted" style="font-weight:700">0 de 5</span></div>
+  <div class="days">
+    <div class="day"><span class="d">Días 1 y 2</span><label class="card check"><input type="checkbox" id="c1"><span><b>Mina de datos.</b> Copia todos los comentarios y mensajes de tus videos y reels. Busca preguntas repetidas, miedos y palabras literales, y guarda las frases textuales.</span></label></div>
+    <div class="day"><span class="d">Días 2 a 4</span><label class="card check"><input type="checkbox" id="c2"><span><b>Encuesta de 8 preguntas</b> en historias o por mensaje directo (abajo).</span></label></div>
+    <div class="day"><span class="d">Días 4 a 6</span><label class="card check"><input type="checkbox" id="c3"><span><b>5 conversaciones de 15 minutos</b> con gente del perfil A. Pregunta por la última vez que intentaron algo así, no por si les gustaría.</span></label></div>
+    <div class="day"><span class="d">Día 7</span><label class="card check"><input type="checkbox" id="c4"><span><b>Tabla de resultados.</b> Por cada dolor y objeción, cuenta cuántas personas lo mencionan y con qué palabras. Prioriza los 3 más repetidos.</span></label></div>
+    <div class="day"><span class="d">Decisión</span><label class="card check"><input type="checkbox" id="c5"><span><b>Ajusta</b> el titular de la página de ventas, el primer video de anuncio y el FAQ con el lenguaje literal que recogiste.</span></label></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>Encuesta de 8 preguntas</h3>
+      <ol class="survey" id="survey" style="margin-top:12px">
+        <li>¿A qué te dedicas hoy?</li><li>¿Qué sabes hacer que otros te piden?</li><li>¿Has intentado vender algo digital? ¿Qué pasó?</li><li>¿Qué te frena para empezar?</li><li>¿Qué te preocupa más: tiempo, plata, técnica o que nadie compre?</li><li>¿Cuánto has pagado por cursos o guías antes?</li><li>Si hoy tuvieras tu primer producto publicado, ¿qué cambiaría en tu vida?</li><li>¿Qué tendría que tener esta guía para que la compraras sin dudar?</li>
+      </ol><button class="btn primary" data-copy="survey">Copiar las 8 preguntas</button></div>
+    <div class="card"><h3>Datos que necesito de ti</h3><p class="muted" style="margin:6px 0 12px">Con estas respuestas el mapa pasa de hipótesis a datos.</p>
+      <div class="grid" style="gap:10px">
+        <label class="check"><input type="checkbox" id="d1"><span>Precio del ebook, o el rango que estás pensando.</span></label>
+        <label class="check"><input type="checkbox" id="d2"><span>País principal de tu audiencia (y secundarios).</span></label>
+        <label class="check"><input type="checkbox" id="d3"><span>Quiénes te siguen hoy: edad, ocupación y qué comentan.</span></label>
+        <label class="check"><input type="checkbox" id="d4"><span>Si hay compradores previos y qué dijeron al comprar.</span></label>
+        <label class="check"><input type="checkbox" id="d5"><span>Qué ofreces después del ebook: comunidad, curso, asesoría.</span></label>
+        <label class="check"><input type="checkbox" id="d6"><span>Plataforma de venta y si la página ya está creada.</span></label>
+      </div></div>
+  </div>
+</section>
+</main>
+
+<footer>Documento de trabajo · Milzium · Adolfo Milano. Todo lo marcado como hipótesis debe validarse antes de usarse en anuncios o en la página de ventas. Los textos de ejemplo no contienen promesas de ingresos.</footer>
+</div>
+
+<script>
+(function(){
+  var OBJ=[
+   {n:1,c:'mercado',q:'Ya hay miles de ebooks, ya existe todo.',f:'Competir y perder.',r:'Que haya productos parecidos es buena señal: hay demanda. Te diferencias por público, enfoque y experiencia.',w:'FAQ pág. 48 · Video 1'},
+   {n:2,c:'capacidad',q:'No soy experto/a.',f:'Sentirse impostor.',r:'No necesitas ser el mayor experto. Solo estar un paso adelante de quien ayudas.',w:'Paso 1 pág. 11 · cierre del video 0'},
+   {n:3,c:'mercado',q:'No tengo audiencia.',f:'No tener a quién venderle.',r:'Puedes empezar con una audiencia pequeña y enfocada. Crecerla es parte del Paso 5.',w:'FAQ pág. 48'},
+   {n:4,c:'confianza',hot:1,q:'¿Esto es otro curso de "gana dinero rápido"?',f:'Ser estafado/a otra vez.',r:'Dilo de frente: "No es una fórmula de dinero rápido ni una promesa de ingresos". Es tu mayor ventaja competitiva.',w:'Pág. 3 · Qué esperar y qué no'},
+   {n:5,c:'confianza',q:'Si lo hace la IA, ¿vale algo? ¿Es legal?',f:'Contenido genérico o problemas legales.',r:'La IA redacta; tú aportas ejemplos, voz y verificación. Sí se puede, cumpliendo las políticas de cada plataforma.',w:'Principio 3 · FAQ'},
+   {n:6,c:'riesgo',q:'¿Y si no vendo nada?',f:'Perder tiempo y plata.',r:'Plan de 30 días con puntos de revisión y un orden de ajustes. Con ninguna venta, el dato también es información.',w:'Pág. 46 · FAQ'},
+   {n:7,c:'riesgo',q:'No tengo tiempo.',f:'Otra obligación más.',r:'El plan va por semanas, con un sistema semanal sencillo. Importa el orden, no la velocidad.',w:'Plan de 30 días'},
+   {n:8,c:'capacidad',q:'No sé nada de tecnología.',f:'Atascarse en lo técnico.',r:'Herramientas gratuitas, pasos concretos y videos cortos de apoyo.',w:'Videos 2 a 4'},
+   {n:9,c:'riesgo',q:'¿Cuánto cuesta empezar?',f:'Invertir y perder.',r:'Puede empezar con planes gratuitos; la inversión principal es el tiempo. No invertir antes de validar.',w:'FAQ · pág. 5'},
+   {n:10,c:'riesgo',q:'¿Cómo cobro desde mi país? ¿Y los impuestos?',f:'Complicaciones.',r:'Pasos de plataformas, métodos de pago y la nota de impuestos. Verificar siempre con un profesional.',w:'Paso 4'},
+   {n:11,c:'capacidad',q:'Ya compré otros cursos y no los terminé.',f:'Repetir el fracaso.',r:'Producto corto, un paso por semana y una lista de verificación al final de cada paso.',w:'Estructura de la guía'},
+   {n:12,c:'mercado',q:'Eso lo encuentro gratis en YouTube.',f:'Pagar por lo que ya existe.',r:'No pagan por información. Pagan por orden, atajo y ahorro de errores: los 12 errores comunes, el plan y la biblioteca de prompts.',w:'Biblioteca de prompts'}
+  ];
+  var ANG=[
+   ['Claridad','No sabes por dónde empezar tu producto digital. Aquí va el orden exacto.'],
+   ['Anti-gurú (confianza)','Esta guía no te promete dinero rápido. Te da un proceso.'],
+   ['Conocimiento que ya tienes','Lo que ya sabes resolver es tu primer producto.'],
+   ['Tiempo con IA','Lo que antes tomaba semanas de redacción hoy se avanza en días.'],
+   ['Miedo a perder','Antes de gastar en nada, valida con 5 conversaciones.'],
+   ['Identidad','De "alguien que sabe" a creador de tu propio producto.'],
+   ['Error evitable','Los 12 errores que matan tu primer producto digital.']
+  ];
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  var objs=document.getElementById('objs'), count=document.getElementById('count');
+  function renderObjs(f){
+    var list=OBJ.filter(function(o){return f==='todas'||o.c===f});
+    objs.innerHTML=list.map(function(o){return '<article class="card obj'+(o.hot?' hot':'')+'"><div class="top"><span class="n">Objeción '+o.n+'</span>'+(o.hot?'<span class="tag t-bad" style="margin:0">La que más pesa</span>':'')+'</div>'
+      +'<blockquote>"'+esc(o.q)+'"</blockquote>'
+      +'<div class="row"><span class="lab">Lo que teme de verdad</span><span>'+esc(o.f)+'</span></div>'
+      +'<div class="row"><span class="lab">Cómo responderla</span><span>'+esc(o.r)+'</span></div>'
+      +'<div class="where">Ya la respondes en: '+esc(o.w)+'</div></article>'}).join('');
+    count.textContent='Mostrando '+list.length+' de '+OBJ.length+' objeciones';
+  }
+  renderObjs('todas');
+  document.getElementById('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    document.querySelectorAll('#chips .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+    renderObjs(b.getAttribute('data-f'));
+  });
+  document.getElementById('angles').innerHTML=ANG.map(function(a,i){return '<article class="card angle"><span class="tag t-warn" style="align-self:flex-start;margin:0">'+esc(a[0])+'</span><p class="hook">"'+esc(a[1])+'"</p><button class="btn" data-text="'+esc(a[1])+'">Copiar</button></article>'}).join('');
+
+  /* copiar */
+  function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);return ok}
+  function copy(t,btn){
+    var old=btn.textContent, done=function(ok){btn.textContent=ok?'Copiado':'Selecciona y copia';setTimeout(function(){btn.textContent=old},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(fallback(t))})}else{done(fallback(t))}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-text],[data-copy]'); if(!b) return;
+    if(b.hasAttribute('data-text')) copy(b.getAttribute('data-text'),b);
+    else {var items=[].map.call(document.querySelectorAll('#survey li'),function(li,i){return (i+1)+'. '+li.textContent}); copy(items.join('\n'),b)}
+  });
+
+  /* checklist guardada en este navegador */
+  var KEY='cliente-ideal-checks', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.check input');
+  var steps=['c1','c2','c3','c4','c5'];
+  function progress(){var n=steps.filter(function(id){return document.getElementById(id).checked}).length;
+    document.getElementById('barfill').style.width=(n/5*100)+'%';document.getElementById('progtxt').textContent=n+' de 5'}
+  boxes.forEach(function(b){b.checked=!!saved[b.id];b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}progress()})});
+  progress();
+
+  /* sección activa en la navegación */
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
