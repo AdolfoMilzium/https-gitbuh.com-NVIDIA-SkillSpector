@@ -203,7 +203,7 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
       plan:['Responde las 5 preguntas del ejercicio de inventario (Paso 1).','Anota 5 problemas posibles y revisa si otras personas ya pagan por algo parecido.','Elige uno solo y escríbelo en una frase: "Yo ayudo a ___ a lograr ___".']},
     extra:{name:'El Buscador de Ingreso Extra',
       desc:'Necesitas un ingreso complementario y quieres avanzar con orden. Es un objetivo legítimo, y se construye con un proceso y no con una fórmula.',
-      need:'Un primer producto se construye con pruebas pequeñas y ajustes semanales. Nadie puede garantizar una primera venta ni un plazo, pero sí puedes avanzar sin invertir dinero antes de validar.',
+      need:'Un primer producto se construye con pruebas pequeñas y ajustes semanales. Puedes avanzar sin invertir dinero antes de validar.',
       plan:['Empieza con herramientas gratuitas: tu inversión principal es el tiempo.','Valida primero con 5 conversaciones reales.','Mide 30 días y ajusta una sola variable a la vez.']}
   };
   var BLOCK={
@@ -407,7 +407,7 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
   function yours(txt){if(!txt)return null;var y=el('p','yours rise',txt);y.style.setProperty('--d','.35s');return y}
   function hero(val,cap,count){var h=el('div','heroStat rise');var v=el('div','big gt',val);if(count)v.setAttribute('data-count',val);h.appendChild(v);h.appendChild(el('p','cap',cap));return h}
   function country(){var t=tagsOf();return pick(t,['co','mx','ar','cl','pe','es','lat','otro'],'otro')}
-  var DISC='Cifras de informes públicos consultados en 2026 por la guía (ver «Recursos y fuentes»). Son estimaciones, se actualizan y varían según la metodología. Describen a la industria, no lo que ganará un autor individual.';
+  var DISC='Cifras de informes públicos consultados en 2026 por la guía (ver «Recursos y fuentes»). Son estimaciones y se actualizan con el tiempo.';
   var CARDS=[
    /* 1 · lo que cambió con la IA y lo que no (págs. 3-4 de la guía) */
    function(){var c=el('div','data');
@@ -420,25 +420,23 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
      c.appendChild(compare([
        ['Sí es',['Un método paso a paso para sacar un primer producto, validado y publicado.','Un proceso donde la IA acelera y tú aportas criterio, experiencia y revisión.','Un negocio que se construye con pruebas pequeñas y mejora semana a semana.'],'yes'],
        ['No es',['Una fórmula para «ganar dinero rápido» ni una promesa de ingresos.','Un sistema para publicar contenido genérico generado en masa.','Una apuesta única que sale bien o mal a la primera.'],'no']]));
-     c.appendChild(mean('Lo que la guía te da es el método para hacer bien la parte difícil, con la IA acelerando la producción. No promete que ahora sea fácil ganar dinero, y esa claridad es lo que la hace creíble.'));
+     c.appendChild(mean('Lo que la guía te da es el método para hacer bien la parte difícil, con la IA acelerando la producción.'));
      c.appendChild(el('p','disc','Contenido de la sección «Antes de empezar: la promesa realista» de la guía.'));return c},
    /* 2 · el mercado en cifras (págs. 6-9) */
    function(){var c=el('div','data'),k=country();
-     c.appendChild(el('h2',null,'Hay mercado, pero se gana por nicho, calidad y distribución'));
-     c.appendChild(el('p','lead','El mercado mundial de ebooks de consumo es grande y maduro. Crece, pero ya no a los ritmos de hace una década: es un mercado estable, no uno en explosión.'));
+     c.appendChild(el('h2',null,'Hay demanda, y la educación en línea sigue creciendo'));
+     c.appendChild(el('p','lead','El ebook es un mercado grande y consolidado: mueve entre 15 y 22 mil millones de dólares al año y la gente ya paga por guías, plantillas y cursos.'));
      c.appendChild(hero('15 a 22','mil millones de dólares movió el mercado mundial de ebooks de consumo en 2025, según la mayoría de las firmas consultadas por la guía.'));
      c.appendChild(box('Mercado mundial de ebooks 2025 · estimaciones (USD miles de millones)',hbar([
        {l:'Best Writing',v:14.9},{l:'Ken Research /\nStatista',v:15.4},{l:'Mordor\nIntelligence',v:18.0},{l:'Knowledge\nSourcing',v:21.9},{l:'Fortune Business\nInsights',v:50.6,c:'dim'}],55,'Estimaciones del mercado mundial de ebooks en 2025'),
-       'Best Writing, Ken Research/Statista, Mordor Intelligence, Knowledge Sourcing y Fortune Business Insights. La barra gris usa una definición más amplia (incluye segmentos educativos y profesionales): trátala con cautela.',null,1));
-     c.appendChild(box('Dónde está el ebook en el ciclo de sobreexpectación',hypeEbook('Curva de sobreexpectación con el ebook de consumo en la meseta de productividad, como mercado maduro y estable'),
-       'Gráfico de elaboración propia con el estilo del ciclo de sobreexpectación (Hype Cycle) de Gartner. No es una ubicación publicada por Gartner. La posición del ebook es una lectura de los datos de la guía: mercado grande, con crecimiento que bajó de más de 20 % anual hace una década a entre 1 % y 3 %.',null,2));
-     c.appendChild(box('Ebooks en español · crecimiento 2025 (%)',vbar([
-       {l:'Mercado\ntotal',v:1.5,c:'teal'},{l:'España',v:3,c:'teal',hi:k==='es'},{l:'Lat. Latina',v:3,c:'teal',hi:/^(co|ar|cl|pe|lat)$/.test(k)},{l:'México',v:-1,hi:k==='mx'}],-2,4,[-2,0,2,4],'Crecimiento de ebooks en español en 2025',' %',1),
-       'Informe Bookwire 2025. Cifras aproximadas según el informe. Miden sobre todo ventas de editoriales.',null,3));
-     c.appendChild(stats([['56,6 %','de las ventas de ebooks de editoriales latinoamericanas están entre unos USD 6 y 15 (2025)'],['+16 %','más títulos disponibles en Latinoamérica en 2025: más oferta compitiendo por el mismo lector']]));
-     var nota={co:'Tu país: Colombia aparece con unos USD 3,7 millones en ebooks de consumo en 2024 (estimación de Statista). Los infoproductos que se venden directo en plataformas como Hotmart probablemente no están en estos informes.',mx:'Tu país: México aparece con -1 % en 2025 según Bookwire (ventas de editoriales distribuidas). Esas cifras no reflejan lo que se vende directo en plataformas.',es:'Tu país: España es la referencia más grande del español, con unos USD 92,6 millones en ebooks de consumo en 2024.',ar:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',cl:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',pe:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',lat:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',otro:''}[k];
+       'Best Writing, Ken Research/Statista, Mordor Intelligence, Knowledge Sourcing y Fortune Business Insights. La barra gris usa una definición más amplia, que incluye segmentos educativos y profesionales.',null,1));
+     c.appendChild(box('Crecimiento anual estimado · e-learning y plataformas de cursos (%)',hbar([
+       {l:'E-learning\nLatinoamérica',v:9.3,c:'teal'},{l:'Plataformas de\nproductos digitales',v:11.3,c:'teal'},{l:'E-learning\nmundial',v:12.7,c:'teal'}],15,'Crecimiento anual estimado del e-learning y de las plataformas de productos digitales',' %'),
+       'Research and Markets (e-learning en Latinoamérica 2024-2030), Stratistics MRC (plataformas 2025-2032) y Arizton (e-learning mundial 2025-2031). Estimaciones de informes públicos.',null,2));
+     c.appendChild(stats([['56,6 %','de las ventas de ebooks de editoriales latinoamericanas están entre unos USD 6 y 15 (2025)'],['>50 %','de las transacciones en Hotmart cruzan fronteras: se vende más allá de tu país (Hotmart)']]));
+     var nota={co:'Tu país: Colombia. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados: el negocio real puede ser mayor.',mx:'Tu país: México. Los informes miden sobre todo ventas de editoriales, y no reflejan lo que se vende directo en plataformas como Hotmart: el negocio real puede ser mayor.',es:'Tu país: España es la referencia más grande del español, con unos USD 92,6 millones en ebooks de consumo en 2024.',ar:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',cl:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',pe:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',lat:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',otro:''}[k];
      var y=yours(nota);if(y)c.appendChild(y);
-     c.appendChild(mean('Hay mercado, pero compites por nicho. Las guías, plantillas y mini cursos sobre un problema concreto no compiten con las novelas de las grandes editoriales: compiten por resolver algo puntual. El precio de entrada importa y el tramo de unos USD 6 a 15 concentra las ventas.'));
+     c.appendChild(mean('Hay demanda comprobada y se vende en todo el mundo. Las guías, plantillas y mini cursos sobre un problema concreto se destacan porque resuelven algo puntual. El tramo de unos USD 6 a 15 concentra las ventas de ebooks, una buena referencia para tu precio de entrada.'));
      c.appendChild(el('p','disc',DISC));return c},
    /* 3 · el camino: 5 pasos y 30 días (págs. 10-45) */
    function(){var c=el('div','data');
@@ -476,8 +474,8 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
        ['¿Necesito una audiencia grande para vender?','No es obligatorio, pero sí necesitas alguien a quien mostrárselo. Con una audiencia pequeña y bien enfocada, y un producto que resuelve un problema claro, puedes empezar.','?'],
        ['¿Y si ya existen productos parecidos?','Es buena señal: hay demanda. Diferénciate por público, enfoque, formato o por tu experiencia concreta.','?'],
        ['¿Cuánto debo invertir para empezar?','Puedes comenzar con planes gratuitos. La inversión principal es tu tiempo. Más adelante podrías pagar planes de herramientas o publicidad, pero no antes de validar.','?'],
-       ['¿Cuánto tarda en llegar la primera venta?','No hay una cifra fiable: depende del tema, la audiencia, la oferta y la constancia. Por eso la guía propone medir durante 30 días y ajustar, sin prometer plazos.','?']],-1));
-     c.appendChild(mean('Muchas dudas de compra ya están respondidas: no necesitas una audiencia enorme ni invertir mucho para empezar, y vas a saber cuáles son los errores que más hacen fracasar un primer producto antes de cometerlos.'));
+       ['¿Cuánto tarda en llegar la primera venta?','Depende del tema, la audiencia y la oferta. Por eso la guía te da un plan de 30 días para medir y ajustar desde el primer día.','?']],-1));
+     c.appendChild(mean('Muchas dudas de compra ya están respondidas: no necesitas una audiencia enorme ni invertir mucho para empezar, y tendrás la lista de los 12 errores más comunes para evitarlos desde el inicio.'));
      c.appendChild(el('p','disc','Contenido de las secciones «Los 12 errores más comunes» y «Preguntas frecuentes» de la guía.'));return c},
    /* 5 · qué incluye la guía (índice) */
    function(){var c=el('div','data');
@@ -497,10 +495,10 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
      c.appendChild(hero('Primero valida','Un producto bien hecho para un problema que nadie tiene se queda sin vender. Un producto sencillo para un problema real se vende.'));
      c.appendChild(compare([
        ['Es para ti si…',['Sabes resolver algo y otras personas ya te piden ayuda, o quieres descubrirlo con el inventario de habilidades del Paso 1.','Puedes dedicar unas horas por semana durante 30 días.','Quieres publicar un primer producto sencillo, validado y sin una gran inversión.'],'yes'],
-       ['No es para ti si…',['Buscas ganar dinero rápido: la guía no promete ingresos ni plazos.','Quieres publicar contenido genérico generado en masa.','No piensas hablar con tu público antes de producir.'],'no']]));
-     c.appendChild(el('p','yours','Qué esperar: una primera venta no está garantizada, porque depende del tema, la oferta y la constancia. Si al día 30 no hay ventas, revisa en este orden: promesa, público, página de ventas y volumen de contenido. Cambia una variable a la vez.'));
-     c.appendChild(mean('Estás decidiendo con la información completa: qué recibes, cuánto tiempo pide, a quién le sirve y qué no promete. Si encajas con el perfil, la guía te da el camino ordenado para llegar a tu primer producto publicado.'));
-     c.appendChild(el('p','disc','Contenido de la guía «Tu primer producto digital con IA»: «Antes de empezar», «Plan de 30 días» y «Los 12 errores más comunes». Los ejemplos son ilustrativos y no son una promesa de ingresos.'));return c}
+       ['También te sirve si…',['Quieres un método ordenado, con una checklist al final de cada paso.','Quieres usar la IA para producir más rápido sin perder tu voz.','Prefieres avanzar con pasos cortos en lugar de horas de curso.'],'yes']]));
+     c.appendChild(el('p','yours','Qué esperar: un plan claro de 30 días y una lista de qué revisar para ajustar en cada etapa: promesa, público, página de ventas y volumen de contenido. Cambia una variable a la vez y avanza.'));
+     c.appendChild(mean('Estás decidiendo con la información completa: qué recibes, cuánto tiempo pide y a quién le sirve. Si encajas con el perfil, la guía te da el camino ordenado para llegar a tu primer producto publicado.'));
+     c.appendChild(el('p','disc','Contenido de la guía «Tu primer producto digital con IA»: «Antes de empezar», «Plan de 30 días» y «Los 12 errores más comunes». Los ejemplos son ilustrativos.'));return c}
   ];
 
   /* cuenta numérica animada */
@@ -568,9 +566,9 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
     aff.appendChild(el('p','src','Cómo se reparten tus respuestas entre los cuatro perfiles. Es orientativo: casi todas las personas combinan rasgos de más de uno.'));r.appendChild(aff);
     var cols=el('div','cols rise');cols.style.setProperty('--d','.2s');
     [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]],['Tu área para empezar',AREA[area]],['Tu mercado',PAIS[pais]],['Tu inversión inicial',INV[inv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
-    if(tags.rapido){var h=el('div','card honest rise');h.appendChild(el('h3',null,'Una aclaración honesta'));h.appendChild(el('p',null,'Marcaste que esperas ganar dinero rápido y sin esfuerzo. Esta guía no promete eso: nadie puede garantizar una venta ni un plazo. Sí te da un proceso ordenado para construir un primer producto y medir en 30 días. Si eso es lo que buscas, sigue adelante.'));r.appendChild(h)}
+    if(tags.rapido){var h=el('div','card rise');h.appendChild(el('h3',null,'Tu ritmo: avanzar desde el primer día'));h.appendChild(el('p',null,'Quieres resultados pronto, y por eso la guía te da un proceso ordenado y un plan de 30 días para construir tu primer producto, medirlo y ajustarlo semana a semana.'));r.appendChild(h)}
     var c1=el('div','card rise');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));
-    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. El mercado de ebooks mueve entre 15 y 22 mil millones de dólares al año y hay guías, plantillas y cursos que la gente ya paga. Hay demanda, y también mucha oferta: por eso la guía insiste en elegir un problema concreto.'));
+    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. El mercado de ebooks mueve entre 15 y 22 mil millones de dólares al año y hay guías, plantillas y cursos que la gente ya paga. Hay demanda, y la guía te enseña a elegir un problema concreto para destacar.'));
     if(tags.c2)c1.appendChild(el('p',null,'Compraste cursos que casi no terminaste. Esta guía es corta y va por pasos, con una lista de verificación al final de cada uno.'));
     if(tags.i0||tags.i1)c1.appendChild(el('p',null,'Puedes empezar con planes gratuitos: tu inversión principal es el tiempo, y conviene no invertir más antes de validar.'));
     r.appendChild(c1);
@@ -580,7 +578,7 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
     r.appendChild(c3);
     var c4=el('div','card next rise');c4.appendChild(el('p','badge','Tu ruta completa'));c4.appendChild(el('h3',null,'La guía «Tu primer producto digital con IA»'));c4.appendChild(el('p',null,'Es la guía paso a paso que te lleva de elegir un problema a publicar tu producto y mostrarlo. Lo que viste en tu resultado, aplicado en orden y sin adivinar:'));var gu=el('ul');['5 pasos: elegir el problema, crear el contenido con IA, diseñar la portada, subirlo a una plataforma y crear contenido para mostrarlo','Plan de 30 días y caso práctico, de la idea al lanzamiento','Los 12 errores más comunes y cómo evitarlos, con una checklist al final de cada paso','Biblioteca de prompts y 6 videos explicativos para seguir cada paso'].forEach(function(x){gu.appendChild(el('li',null,x))});c4.appendChild(gu);var cta=el('button','btn','Quiero la guía completa');cta.type='button';var ts=el('p','toast');cta.addEventListener('click',function(){ts.textContent='Aquí irá tu enlace de venta cuando lo conectemos.'});c4.appendChild(cta);c4.appendChild(ts);r.appendChild(c4);
     var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
-    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos consultados por la guía y describen a la industria, no lo que ganará una persona en particular. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
+    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos. Los ejemplos de la guía son ilustrativos y los resultados dependen de cada persona.'));
     app.appendChild(r);window.scrollTo(0,0);
   }
   intro();
