@@ -274,6 +274,14 @@ svg text{font-family:var(--body)}
       s.appendChild(delay(S('rect',{x:0,y:y+24,width:Math.max(6,340*r.p/100),height:18,rx:9,'class':'bx f-'+(r.c||'gold')+(r.glow?' glow':'')}),i));
       text(s,340*r.p/100+8,y+38,fmt(r.p,r.d==null?0:r.d)+' %','tv')});
     return s}
+  function pairbar(rows,max,label){
+    var W=380,rh=56,H=rows.length*rh+8,x0=112,len=170,s=svg(W,H,label);
+    s.appendChild(S('line',{x1:x0,y1:2,x2:x0,y2:H-4,'class':'ax'}));
+    rows.forEach(function(r,i){var y=6+i*rh;lines(s,x0-8,y+20,r.l,'tl','end');
+      [[r.a,'gold',0],[r.b,'teal',1]].forEach(function(p){var o=p[0],yy=y+p[2]*22,w=Math.max(4,o.v/max*len);
+        s.appendChild(delay(S('rect',{x:x0,y:yy,width:w,height:17,rx:8.5,'class':'bx f-'+p[1]}),i*2+p[2]));
+        text(s,x0+w+6,yy+13,fmt(o.v,o.d==null?0:o.d)+' · '+o.t,'tv')})});
+    return s}
   function lineChart(series,xmin,xmax,ymax,xt,label){
     var W=380,H=230,px0=38,px1=352,py0=16,py1=186,s=svg(W,H,label);
     function X(v){return px0+(v-xmin)/(xmax-xmin)*(px1-px0)}function Y(v){return py1-v/ymax*(py1-py0)}
@@ -324,85 +332,81 @@ svg text{font-family:var(--body)}
   var DISC='Cifras de informes públicos consultados en 2026. Son estimaciones y varían según la metodología. Describen la industria, no lo que ganará un autor individual.';
 
   var CARDS=[
+   /* 1 · economía de creadores */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'El mercado mundial del ebook mueve entre 15 y 22 mil millones de dólares'));
-     c.appendChild(el('p','lead','Es un mercado grande y maduro. Las firmas no coinciden en el número exacto porque cada una define distinto qué cuenta como "ebook".'));
-     c.appendChild(hero('15 a 22','mil millones de dólares: lo que mueve el mercado mundial de ebooks en 2025, según 4 de las 5 firmas consultadas.'));
-     c.appendChild(box('Mercado mundial de ebooks 2025 · estimaciones (USD miles de millones)',hbar([
-       {l:'Best Writing',v:14.9},{l:'Ken Research /\nStatista',v:15.4},{l:'Mordor\nIntelligence',v:18.0},{l:'Knowledge\nSourcing',v:21.9},{l:'Fortune Business\nInsights',v:50.6,c:'dim'}],55,'Estimaciones del mercado mundial de ebooks en 2025'),
-       'Best Writing, Ken Research/Statista, Mordor Intelligence, Knowledge Sourcing y Fortune Business Insights. La barra gris usa una definición más amplia (incluye segmentos educativos y profesionales) y proyecta un crecimiento cercano al 17 % anual: trátala con cautela.',null,1));
-     c.appendChild(mean('Hay mercado, pero compites por nicho. A esta escala no se compite contra todos: se gana resolviendo un problema concreto para un público concreto.'));
-     c.appendChild(el('p','disc',DISC));return c},
+     c.appendChild(el('h2',null,'La economía de los creadores casi se duplica en cuatro años'));
+     c.appendChild(el('p','lead','Cada vez más personas convierten lo que saben en productos digitales: ebooks, cursos, plantillas y comunidades. Goldman Sachs estima que esta economía pasa de unos 250 a unos 480 mil millones de dólares entre 2023 y 2027.'));
+     c.appendChild(hero('~480 mil M','dólares: tamaño que Goldman Sachs proyecta para la economía global de creadores en 2027, casi el doble de 2023.'));
+     c.appendChild(box('Economía global de creadores (USD miles de millones)',vbar([
+       {l:'2023',v:250,c:'gold'},{l:'2027\n(proyección)',v:480,c:'teal'}],0,500,[0,250,500],'Economía global de creadores en 2023 y proyección para 2027'),
+       'Goldman Sachs Research (pronóstico de 2023): cerca de USD 250 mil millones en 2023, con un crecimiento anual compuesto cercano a 14 % hasta 2027. Otras firmas miden con definiciones distintas y dan cifras diferentes.',null,1));
+     c.appendChild(stats([['50 M','creadores en el mundo, con un crecimiento esperado de 10 % a 20 % anual durante cinco años (Goldman Sachs)'],['~14 %','crecimiento anual estimado de la economía de creadores entre 2022 y 2027 (Goldman Sachs)']]));
+     c.appendChild(mean('El conocimiento empaquetado en productos digitales ya es una economía de cientos de miles de millones de dólares, y se proyecta que casi se duplique. Entrar hoy es entrar a un mercado que todavía se está expandiendo.'));
+     c.appendChild(el('p','disc','Proyección de una firma de inversión. Que el mercado crezca no garantiza resultados individuales: según Goldman Sachs, alrededor del 4 % de los creadores gana más de USD 100.000 al año. La diferencia la marcan el nicho, la promesa y la constancia.'));return c},
+   /* 2 · curva de Gartner + gasto en IA */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'Las curvas: el mercado ya no crece como antes y la IA salió del pico de expectativas'));
-     c.appendChild(el('p','lead','El mercado del ebook pasó de crecer a más de 20 % anual a un ritmo de 1 a 3 %. Y según la curva de Gartner, la IA generativa ya dejó atrás su pico de expectativas.'));
-     c.appendChild(hero('20 % → 1 a 3 %','crecimiento anual del mercado mundial de ebooks: hace una década frente a los años recientes.'));
-     c.appendChild(box('Crecimiento anual del mercado mundial de ebooks',curve('Curva de crecimiento anual del mercado de ebooks'),
-       'Best Writing (compilación) para la década y el período reciente; Statista/Ken Research (2,5 %) y Mordor (4,6 %) para la proyección 2026-2031. La altura de los puntos es aproximada para mostrar la forma de la curva.',null,1));
-     c.appendChild(box('Proyección de ingresos mundiales (USD miles de millones)',lineChart([
-       {n:'Mordor',c:'teal',pos:'top',pts:[[2025,18.0],[2026,18.9],[2031,23.6]]},
-       {n:'Statista/Ken',c:'gold',pos:'bot',pts:[[2025,15.4],[2026,15.7],[2031,17.7]]}],2024.5,2031.5,25,[2025,2026,2031],'Proyección de ingresos 2025, 2026 y 2031 según dos fuentes'),
-       'Statista / Ken Research y Mordor Intelligence.',[['gold','Statista / Ken Research'],['teal','Mordor Intelligence']],2));
+     c.appendChild(el('h2',null,'La IA pasó el hype y entra en la etapa de uso productivo'));
+     c.appendChild(el('p','lead','La curva de Gartner mide el ciclo de expectativas de una tecnología. La IA generativa ya dejó atrás su pico de expectativas, y aun así el gasto mundial en IA se proyecta en máximos históricos.'));
+     c.appendChild(hero('+49,5 %','crecimiento proyectado del gasto mundial en IA en 2026, de USD 1,79 a 2,67 billones (Gartner, septiembre de 2026).'));
      c.appendChild(box('La curva de Gartner: dónde está hoy la IA',hype('Ciclo de sobreexpectación de Gartner con la IA generativa en el valle y los agentes de IA cerca del pico'),
-       'Gartner, ciclo de sobreexpectación (Hype Cycle). IA generativa en el valle de la desilusión: Hype Cycle de IA Generativa 2025 y Gartner Insights (junio de 2025). Agentes de IA cerca del pico: Hype Cycle de IA 2025, según cobertura de prensa especializada. La forma de la curva es esquemática; no pude confirmar las posiciones exactas de la edición 2026.',null,3));
-     c.appendChild(mean('No es un mercado en explosión: es uno estable donde se gana por nicho, calidad y distribución. Y en el valle de la desilusión deja de ganar la novedad y gana el método: usar la IA con criterio, ejemplos propios y verificación. Es la tesis de la guía.'));
-     c.appendChild(el('p','disc',DISC));return c},
+       'Gartner, ciclo de sobreexpectación (Hype Cycle). IA generativa en el valle de la desilusión: Hype Cycle de IA Generativa 2025 y Gartner Insights (junio de 2025). Agentes de IA cerca del pico: Hype Cycle de IA 2025, según prensa especializada. La forma de la curva es esquemática y no pude confirmar las posiciones exactas de la edición 2026.',null,1));
+     c.appendChild(box('Gasto mundial en IA (billones de USD)',vbar([
+       {l:'2025',v:1.79,c:'gold'},{l:'2026\n(proyección)',v:2.67,c:'teal'}],0,3,[0,1,2,3],'Gasto mundial en IA en 2025 y proyección para 2026','',2),
+       'Gartner, pronóstico de gasto mundial en IA (16 de septiembre de 2026). Las cifras se revisan entre ediciones. Gartner también indica que el gasto en IA generativa sigue creciendo mientras la tecnología está en el valle de la desilusión.',null,2));
+     c.appendChild(stats([['USD 644 mil M','gasto en IA generativa estimado por Gartner para 2025, un 76,4 % más que en 2024 (pronóstico de marzo de 2025)']]));
+     c.appendChild(mean('La curva de Gartner mide tecnologías, no tu negocio. Lo que muestra para la IA es que pasó la etapa de la novedad y entra en la de la adopción útil. Ahí gana quien la usa con método: criterio propio, ejemplos reales y verificación. La IA ya redujo el costo y el tiempo de producir; lo que falta es saber qué crear.'));
+     c.appendChild(el('p','disc','Gartner es una fuente independiente sobre tecnología. No evalúa el negocio de los productos digitales ni garantiza resultados para una persona en particular.'));return c},
+   /* 3 · demanda de aprender */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'Los creadores independientes ya son una parte muy visible del mercado'));
-     c.appendChild(el('p','lead','Una parte creciente de las ventas ocurre fuera de las editoriales tradicionales. Eso abre la puerta, y también sube la competencia.'));
-     c.appendChild(hero('85 %','de los libros de Kindle Unlimited son autopublicados, según una compilación de Best Writing.',true));
-     c.appendChild(stats([['USD 3.600 M','mercado de autopublicación en EE. UU. (2025)'],['USD 64,3 M','fondo global mensual de Kindle Select (abril 2026)']]));
-     c.appendChild(box('Autopublicación, en porcentajes',pbar([
-       {l:'El ebook dentro del segmento de autopublicación (EE. UU.)',p:66,c:'gold'},{l:'Libros de Kindle Unlimited que son autopublicados',p:85,c:'teal'}],'Porcentaje de ebooks en autopublicación y de libros autopublicados en Kindle Unlimited'),
-       'Grand View Research (autopublicación EE. UU.) y Best Writing (compilación).',null,1));
-     c.appendChild(mean('La competencia es alta y la mayoría de los libros autopublicados vende pocas unidades. Por eso pesan un problema específico, una promesa clara y contenido propio para mostrar tu producto.'));
-     c.appendChild(el('p','disc',DISC));return c},
-   function(){var c=el('div','data'),k=country();
-     c.appendChild(el('h2',null,'En español y en Latinoamérica el crecimiento se estabilizó'));
-     c.appendChild(el('p','lead','Tras años de alzas del 6 al 12 %, el ebook en español crece hoy a un ritmo bajo. Y cada año hay más títulos compitiendo por el mismo lector.'));
-     c.appendChild(hero('+1,5 %','crecimiento del ebook en español en 2025, según Bookwire: el mercado se estabilizó.',true));
-     c.appendChild(box('Ebooks en español · crecimiento 2023 (%)',vbar([
-       {l:'México',v:12,c:'blue',hi:k==='mx'},{l:'Lat. Latina',v:9,c:'blue',hi:/^(co|ar|cl|pe|lat)$/.test(k)},{l:'España',v:8,c:'blue',hi:k==='es'},{l:'EE. UU.',v:2,c:'blue'}],0,14,[0,7,14],'Crecimiento de ebooks en español en 2023'),
-       'Informe Bookwire 2023. Ventas de editoriales distribuidas por Bookwire.',null,1));
-     c.appendChild(box('Ebooks en español · crecimiento 2025 (%)',vbar([
-       {l:'Mercado\ntotal',v:1.5,c:'teal'},{l:'España',v:3,c:'teal',hi:k==='es'},{l:'Lat. Latina',v:3,c:'teal',hi:/^(co|ar|cl|pe|lat)$/.test(k)},{l:'México',v:-1,hi:k==='mx'}],-2,4,[-2,0,2,4],'Crecimiento de ebooks en español en 2025',' %',1),
-       'Informe Bookwire 2025. Cifras aproximadas según el informe.',null,2));
-     c.appendChild(stats([['+16 %','más títulos disponibles en Latinoamérica en 2025'],['+9 %','más títulos para lectores hispanos en 2025']]));
-     var nota={mx:'Tu país en los gráficos: México crecía un 12 % en 2023 y en 2025 aparece con -1 %, según Bookwire (ventas de editoriales distribuidas).',es:'Tu país en los gráficos: España creció un 8 % en 2023 y un 3 % en 2025.',co:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Colombia en estas fuentes.',ar:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Argentina en estas fuentes.',cl:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Chile en estas fuentes.',pe:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Perú en estas fuentes.',lat:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025.',otro:''}[k];
-     var y=yours(nota);if(y)c.appendChild(y);
-     c.appendChild(mean('Hay más oferta que demanda nueva. Para destacar no basta con publicar: hace falta un nicho claro y una forma constante de mostrar tu producto.'));
-     c.appendChild(el('p','disc',DISC+' Los informes de Bookwire miden sobre todo ventas de editoriales.'));return c},
-   function(){var c=el('div','data'),k=country();
-     c.appendChild(el('h2',null,'Tamaño por país y el precio donde se concentran las ventas'));
-     c.appendChild(el('p','lead','En Latinoamérica el mercado editorial es mucho menor que el global, pero los reportes no miden los infoproductos que se venden directo en plataformas como Hotmart.'));
-     c.appendChild(hero('56,6 %','de las ventas de ebooks de editoriales latinoamericanas se concentran entre 5 y 12,99 euros (2025).',true));
-     c.appendChild(box('Ingresos de ebooks de consumo 2024 (USD millones)',hbar([
-       {l:'España\n(referencia)',v:92.6,c:'gold',hi:k==='es'},{l:'América Central',v:34.1,c:'teal'},{l:'Brasil',v:31.5,c:'teal'},{l:'Colombia',v:3.7,c:'teal',hi:k==='co'}],100,'Ingresos de ebooks de consumo en 2024 por país'),
-       'Statista Market Insights (estimaciones, consultadas en 2026). Los nombres de las regiones son los de la fuente.',null,1));
-     c.appendChild(box('Mercado de servicios de libros en línea en Latinoamérica (USD millones)',vbar([
-       {l:'2025',v:467,c:'gold'},{l:'2034 (proyección)',v:957,c:'teal'}],0,1000,[0,500,1000],'Mercado de servicios de libros en línea en Latinoamérica 2025 y proyección 2034',' M'),
-       'Deep Market Insights. Definición más amplia: incluye ebooks como segmento principal.',null,2));
-     c.appendChild(box('Precio de los ebooks de editoriales latinoamericanas · 2025',pbar([{l:'Ventas en el rango de 5 a 12,99 euros',p:56.6,c:'gold',d:1,glow:true}],'Porcentaje de ventas en el rango de 5 a 12,99 euros'),
-       'Datos de la industria para ebooks de editoriales latinoamericanas en 2025.',null,3));
-     var nota={co:'Tu país en el gráfico: Colombia, con unos USD 3,7 millones en 2024 (estimación). Es un mercado pequeño, así que conviene pensar el producto para todo el público hispanohablante y no solo para tu país.',es:'Tu país en el gráfico: España, la referencia más grande del español, con unos USD 92,6 millones en 2024.',mx:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',ar:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',cl:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',pe:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',lat:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',otro:''}[k];
-     var y=yours(nota);if(y)c.appendChild(y);
-     c.appendChild(mean('El tramo de 5 a 13 euros concentra las ventas. Piensa tu precio de entrada en ese orden de magnitud y valídalo con tu público antes de fijarlo.'));
-     c.appendChild(el('p','disc',DISC));return c},
-   function(){var c=el('div','data'),k=country();
-     c.appendChild(el('h2',null,'La demanda de educación digital y de IA crece con fuerza'));
-     c.appendChild(el('p','lead','Cada vez más personas aprenden online y pagan por productos de conocimiento. Son las cifras más recientes de reportes públicos y de plataformas del sector.'));
+     c.appendChild(el('h2',null,'La demanda por aprender online se duplica, y en IA se dispara'));
+     c.appendChild(el('p','lead','Tres firmas proyectan que el mercado mundial de educación digital se duplica o más en pocos años. En Latinoamérica, las matrículas en cursos de IA crecieron más que en cualquier otra región.'));
      c.appendChild(hero('+425 %','matrículas en cursos de IA generativa en Latinoamérica en un año: la mayor alza de cualquier región (Coursera, Global Skills Report 2025).',true));
-     c.appendChild(box('Mercado mundial de e-learning 2025 · estimaciones (USD miles de millones)',hbar([
-       {l:'DIResearch',v:245.7,c:'teal',d:0},{l:'Arizton',v:325,c:'teal',d:0},{l:'Research and\nMarkets',v:349.3,c:'teal',d:0},{l:'IMARC',v:369.7,c:'teal',d:0}],400,'Estimaciones del mercado mundial de e-learning en 2025'),
-       'DIResearch, Arizton (cerca de 325), Research and Markets e IMARC. Las firmas definen distinto el alcance y varios informes son páginas comerciales: los crecimientos proyectados van de 7 % a 19 % anual.',null,1));
+     c.appendChild(box('Mercado mundial de e-learning: hoy y proyección (USD miles de millones)',pairbar([
+       {l:'Arizton',a:{v:325,t:'2025'},b:{v:665,t:'2031'}},{l:'Grand View\nResearch',a:{v:299.7,t:'2024'},b:{v:842.6,t:'2030'}},{l:'IMARC',a:{v:369.7,t:'2025'},b:{v:731.8,t:'2034'}}],900,'Mercado mundial de e-learning actual y proyectado según tres firmas'),
+       'Arizton, Grand View Research (citada por Hopp) e IMARC (vía Research and Markets). Cada firma define distinto el alcance y usa un horizonte distinto. Algunas fuentes son páginas comerciales: tómalas como orientación.',[['gold','Año base'],['teal','Proyección']],1));
      c.appendChild(box('E-learning en Latinoamérica (USD miles de millones)',vbar([
        {l:'2024',v:30.5,c:'gold'},{l:'2030\n(proyección)',v:52.1,c:'teal'}],0,60,[0,20,40,60],'Mercado de e-learning en Latinoamérica 2024 y proyección 2030','',1),
-       'Research and Markets (vía BusinessWire, octubre de 2025): crecimiento cercano a 9,3 % anual. Otra firma, MarketDataForecast, estima unos USD 32,5 mil millones en 2025.',null,2));
-     c.appendChild(stats([['+700 %','cursos y productos de IA en Hotmart Latinoamérica entre 2023 y 2025 (datos de Hotmart)'],['8,7 M','compradores en Hotmart Latinoamérica desde su fundación en la región (datos de Hotmart)'],['74 %','de los productores en crecimiento de Hotmart tienen menos de 50 mil seguidores (datos de Hotmart)']]));
+       'Research and Markets (vía BusinessWire, octubre de 2025): crecimiento cercano a 9,3 % anual.',null,2));
+     c.appendChild(mean('La gente ya está pagando por aprender, y quiere aprender IA. Un producto digital que enseña algo concreto y útil se apoya en una demanda que crece en todo el mundo y más rápido en Latinoamérica.'));
+     c.appendChild(el('p','disc','Cifras de informes de mercado y del Global Skills Report 2025 de Coursera. La demanda de aprendizaje no equivale a ingresos para un autor individual.'));return c},
+   /* 4 · Latinoamérica: creadores */
+   function(){var c=el('div','data'),k=country();
+     c.appendChild(el('h2',null,'En Latinoamérica la economía de creadores se multiplicaría por nueve'));
+     c.appendChild(el('p','lead','Un estudio de Hotmart proyecta que la economía de creadores hispanohablante de la región crece cerca de 27 % al año hasta 2033, con compradores que ya compran entre países.'));
+     c.appendChild(hero('×9','crecimiento proyectado de la economía de creadores hispanohablante de Latinoamérica hacia 2033 (Hotmart, estudio de 2025).'));
+     c.appendChild(box('Economía de creadores en Latinoamérica hispanohablante (USD miles de millones)',vbar([
+       {l:'2024',v:10.8,c:'gold'},{l:'2033\n(proyección)',v:98,c:'teal'}],0,100,[0,50,100],'Economía de creadores en Latinoamérica en 2024 y proyección para 2033','',1),
+       'Hotmart proyecta una multiplicación por nueve hacia 2033. Las cifras en dólares (cerca de 10,8 mil millones en 2024 y cerca de 98 mil millones en 2033) las atribuyen medios a Grand View Research y no son de Hotmart. Hotmart es parte interesada.',null,1));
+     c.appendChild(stats([['8,7 M','compradores en Hotmart Latinoamérica desde su fundación en la región'],['+50 %','de las transacciones de Hotmart en la región ocurren entre países distintos: tu mercado es toda Latinoamérica'],['34 %','de los productores tiene 3 o más productos activos'],['+700 %','cursos y productos de IA en Hotmart Latinoamérica entre 2023 y 2025'],['74 %','de los productores en crecimiento tienen menos de 50 mil seguidores']]));
      var nota={co:'Tu país: según Hotmart, Colombia lidera la base regional de productores, seguida por México, Argentina y Perú.',mx:'Tu país: México lidera el alza de matrículas de IA generativa en Latinoamérica (+356 %, según prensa que cita el reporte de Coursera) y es el segundo país en base de productores de Hotmart.',ar:'Tu país: Argentina es el tercero en base regional de productores de Hotmart, después de Colombia y México.',pe:'Tu país: Perú es el cuarto en base regional de productores de Hotmart, y el país latinoamericano mejor ubicado en el ranking de matrículas de IA generativa de Coursera.',cl:'Tu país: Chile forma parte del grupo de países que, según Hotmart, concentra el 85 % de los creadores hispanohablantes.',es:'España no aparece en estas cifras de Latinoamérica.',lat:'',otro:''}[k];
      var y=yours(nota);if(y)c.appendChild(y);
-     c.appendChild(mean('Hay demanda real de aprender, sobre todo de IA, y también más oferta. La demanda no garantiza ventas a cada creador: se gana con un problema específico, una promesa clara y contenido para mostrarlo. Y no hace falta una audiencia enorme: la mayoría de los productores en crecimiento de Hotmart tiene menos de 50 mil seguidores.'));
-     c.appendChild(el('p','disc','Cifras de informes de mercado, del Global Skills Report 2025 de Coursera y de Hotmart, que es parte interesada. Los tamaños de mercado varían mucho según la definición. La demanda de aprendizaje no equivale a ingresos para un autor individual.'));return c}
+     c.appendChild(mean('No necesitas una audiencia enorme ni vender solo en tu país. La región entera es tu mercado, y la mayoría de los productores que crecen empezó con menos de 50 mil seguidores.'));
+     c.appendChild(el('p','disc','Datos de Hotmart, que es una plataforma y por lo tanto parte interesada, difundidos por prensa. Conviene verificarlos en el informe original antes de citarlos. Las notas varían en algunas cifras, por ejemplo la proporción de compras entre países.'));return c},
+   /* 5 · modelo probado, barrera baja */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Vender conocimiento digital es un modelo probado y con baja barrera de entrada'));
+     c.appendChild(el('p','lead','Crear una vez y vender muchas veces ya es una industria con plataformas especializadas, millones de compradores y una parte creciente de creadores independientes.'));
+     c.appendChild(hero('85 %','de los libros de Kindle Unlimited son autopublicados: el creador independiente ya es parte central del mercado (Best Writing).',true));
+     c.appendChild(box('Plataformas de venta de productos digitales y cursos (USD miles de millones)',vbar([
+       {l:'2025',v:2.7,c:'gold'},{l:'2032\n(proyección)',v:5.8,c:'teal'}],0,6,[0,2,4,6],'Mercado de plataformas de venta de productos digitales y cursos 2025 y proyección 2032','',1),
+       'Stratistics MRC: crecimiento cercano a 11,3 % anual hasta 2032. Es un segmento estrecho, el de las plataformas, no el total de ventas de productos digitales.',null,1));
+     c.appendChild(box('Un mercado ya probado, en porcentajes',pbar([
+       {l:'El ebook dentro del segmento de autopublicación (EE. UU.)',p:66,c:'gold'},{l:'Libros de Kindle Unlimited que son autopublicados',p:85,c:'teal'},{l:'Ventas de ebooks de editoriales latinoamericanas entre 5 y 12,99 euros',p:56.6,c:'blue',d:1}],'Porcentajes de autopublicación y de ventas en el rango de precio de entrada'),
+       'Grand View Research (autopublicación en EE. UU.), Best Writing (compilación) y datos de la industria de ebooks de editoriales latinoamericanas en 2025.',null,2));
+     c.appendChild(stats([['15 a 22 mil M','dólares: lo que mueve el mercado mundial de ebooks de consumo en 2025, según 4 de 5 firmas'],['USD 64,3 M','fondo global mensual de Kindle Select (abril 2026)']]));
+     c.appendChild(mean('El formato ebook es solo la puerta de entrada. El modelo ya está probado: se paga por un resultado claro, y el precio de entrada es accesible. Además puedes empezar con herramientas gratuitas, así que tu inversión principal es tu tiempo.'));
+     c.appendChild(el('p','disc','Cifras de informes públicos consultados en 2026, que son estimaciones. Hay mucha oferta: por eso importan un problema específico, una promesa clara y contenido propio para mostrar tu producto.'));return c},
+   /* 6 · por qué ahora */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Por qué ahora: todas las curvas apuntan hacia arriba'));
+     c.appendChild(el('p','lead','Resumen de lo que viste: la IA abarata la producción, la demanda de aprender crece y los compradores ya están en toda la región. Estas son las proyecciones de crecimiento de cada segmento.'));
+     c.appendChild(hero('6 de 6','proyecciones de crecimiento que viste apuntan hacia arriba: gasto en IA, economía de creadores global y regional, e-learning mundial y regional, y plataformas de productos digitales.'));
+     c.appendChild(box('Crecimiento anual proyectado por segmento (%)',hbar([
+       {l:'Gasto mundial\nen IA (2026)',v:49.5,c:'gold'},{l:'Creadores en\nLatinoamérica',v:27,c:'teal',d:0},{l:'Creadores\nglobal',v:14,c:'teal',d:0},{l:'E-learning\nmundial',v:12.7,c:'blue'},{l:'Plataformas de\nproductos digitales',v:11.3,c:'blue'},{l:'E-learning en\nLatinoamérica',v:9.3,c:'blue'}],55,'Crecimiento anual proyectado de seis segmentos relacionados con el producto digital',' %'),
+       'Gartner (gasto en IA, crecimiento en 2026); Hotmart (creadores en Latinoamérica, hasta 2033); Goldman Sachs (creadores, 2022-2027); Arizton (e-learning mundial; otras firmas dan de 7,7 % a 19 %); Stratistics MRC; Research and Markets. Las métricas y los horizontes son distintos: es una comparación orientativa.',null,1));
+     c.appendChild(stats([['1','La IA reduce el costo y el tiempo de producir: lo que tomaba semanas de redacción y diseño hoy se avanza en días.'],['2','La demanda de aprender online crece, sobre todo en IA y en Latinoamérica.'],['3','Hay plataformas, compradores y un mercado de toda la región disponibles para un creador sin audiencia enorme.']]));
+     c.appendChild(mean('Es una oportunidad grande y creciente. El momento favorece a quien empieza con método: un problema concreto, una promesa clara y un producto sencillo que valide antes de escalar.'));
+     c.appendChild(el('p','disc','Proyecciones de firmas de investigación y de plataformas del sector. Describen el crecimiento de los mercados, no lo que ganará una persona en particular: los resultados dependen de tu tema, tu oferta y tu constancia.'));return c}
   ];
 
   /* cuenta numérica animada */
@@ -422,7 +426,7 @@ svg text{font-family:var(--body)}
     clear();var d=el('div','intro');
     d.appendChild(el('p','eyebrow rise','Test gratuito · 3 minutos'));
     var h=el('h1','rise');h.style.setProperty('--d','.08s');h.appendChild(document.createTextNode('¿Qué producto digital deberías crear '));h.appendChild(el('span','gt','primero'));h.appendChild(document.createTextNode('?'));d.appendChild(h);
-    var l=el('p','lead rise','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos reales del mercado de ebooks y de la demanda de educación digital, globales y de Latinoamérica.');l.style.setProperty('--d','.16s');d.appendChild(l);
+    var l=el('p','lead rise','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos reales sobre la oportunidad del producto digital: economía de creadores, educación online e IA, en el mundo y en Latinoamérica.');l.style.setProperty('--d','.16s');d.appendChild(l);
     var f=el('div','facts rise');f.style.setProperty('--d','.24s');[['16','preguntas'],['6','datos con gráficos'],['0','promesas de ingresos']].forEach(function(x){var c=el('div','fact');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));f.appendChild(c)});d.appendChild(f);
     var b=el('button','btn rise','Empezar el test');b.style.setProperty('--d','.32s');b.type='button';b.addEventListener('click',function(){pos=0;ans=[];show()});d.appendChild(b);
     d.appendChild(el('p','hint','Tus respuestas sirven para armar tu resultado. En este prototipo no se guardan ni se envían.'));
@@ -472,7 +476,7 @@ svg text{font-family:var(--body)}
     [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]],['Tu área para empezar',AREA[area]],['Tu mercado',PAIS[pais]],['Tu inversión inicial',INV[inv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
     if(tags.rapido){var h=el('div','card honest rise');h.appendChild(el('h3',null,'Una aclaración honesta'));h.appendChild(el('p',null,'Marcaste que esperas ganar dinero rápido y sin esfuerzo. Esta guía no promete eso: nadie puede garantizar una venta ni un plazo. Sí te da un proceso ordenado para construir un primer producto y medir en 30 días. Si eso es lo que buscas, sigue adelante.'));r.appendChild(h)}
     var c1=el('div','card rise');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));
-    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. Los datos que viste muestran un mercado de entre 15 y 22 mil millones de dólares, con mucha competencia. La demanda existe; tu trabajo es elegir un nicho concreto.'));
+    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. Los datos que viste muestran una economía de creadores que se proyecta casi al doble entre 2023 y 2027, y compradores en toda Latinoamérica. La demanda existe; tu trabajo es elegir un nicho concreto.'));
     if(tags.c2)c1.appendChild(el('p',null,'Compraste cursos que casi no terminaste. Esta guía es corta y va por pasos, con una lista de verificación al final de cada uno.'));
     if(tags.i0||tags.i1)c1.appendChild(el('p',null,'Puedes empezar con planes gratuitos: tu inversión principal es el tiempo, y conviene no invertir más antes de validar.'));
     r.appendChild(c1);
@@ -481,7 +485,7 @@ svg text{font-family:var(--body)}
     var a=el('a','vid');a.href=B.vid[1];a.target='_blank';a.rel='noopener';var pl=el('span','play','▶');pl.setAttribute('aria-hidden','true');a.appendChild(pl);var tx=el('span');tx.appendChild(el('b',null,B.vid[0]));tx.appendChild(el('span','muted','Dura menos de un minuto. Se abre en YouTube.'));a.appendChild(tx);c3.appendChild(a);
     var cta=el('button','btn','Quiero la guía completa');cta.type='button';var ts=el('p','toast');cta.addEventListener('click',function(){ts.textContent='Aquí irá tu enlace de venta cuando lo conectemos.'});c3.appendChild(cta);c3.appendChild(ts);r.appendChild(c3);
     var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
-    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos y describen la industria, no lo que ganará un autor individual. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
+    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones y proyecciones de informes públicos y de plataformas del sector, y describen los mercados, no lo que ganará una persona en particular. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
     app.appendChild(r);window.scrollTo(0,0);
   }
   intro();
