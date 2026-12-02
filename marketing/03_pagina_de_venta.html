@@ -1,7 +1,7 @@
 <title>Guía Primer Producto Digital</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&family=Michroma&display=swap">
 <style>
 /* Concepto: página de venta oscura con acentos dorados, la misma identidad Milzium del test. Una columna central, bandas por sección. */
 :root{
@@ -37,8 +37,9 @@ h3{font-size:1.02rem;font-weight:600}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(6,9,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
-.brand{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.18em}
-.brand span{color:var(--gold)}
+.brand{font-family:'Michroma','Syncopate','Unbounded',system-ui,sans-serif;font-weight:400;font-size:clamp(.56rem,2.5vw,.92rem);letter-spacing:.28em;text-transform:uppercase;display:inline-flex;align-items:baseline;gap:.85em;white-space:nowrap;line-height:1}
+.brand b{font-weight:400;background:linear-gradient(180deg,#fff 30%,#9fb0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand i{font-style:normal;color:#4d8dff;text-shadow:0 0 16px rgba(77,141,255,.55)}
 .proto{font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--lineGold);border-radius:99px;padding:4px 10px}
 
 /* héroe */
@@ -157,7 +158,7 @@ footer p{margin:6px 0}
 </style>
 
 <header class="top"><div class="w">
-  <div class="brand">MIL<span>ZIUM</span></div>
+  <div><span class="brand"><b>MILZIUM</b><i>ACADEMY</i></span></div>
   <div style="display:flex;gap:12px;align-items:center"><a class="btn sm" href="#oferta" data-buy>Quiero la guía</a></div>
 </div></header>
 
@@ -305,7 +306,7 @@ footer p{margin:6px 0}
 </main>
 
 <footer><div class="w">
-  <p><b>MILZIUM</b> · Evoluciona. Crea. Impacta. · @ad0milano · @adomilano</p>
+  <p><span class="brand"><b>MILZIUM</b><i>ACADEMY</i></span> · Evoluciona. Crea. Impacta. · @ad0milano · @adomilano</p>
   <p>Las cifras de mercado son estimaciones de informes públicos. Los ejemplos de la guía son ilustrativos y los resultados dependen de cada persona. Meta y TikTok son marcas de sus respectivas empresas.</p>
 </div></footer>
 

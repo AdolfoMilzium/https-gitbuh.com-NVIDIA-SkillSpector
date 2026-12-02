@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#060910">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&family=Michroma&display=swap">
 <style>
 /* =====================================================================
    Milzium · Página de venta INMERSIVA
@@ -66,8 +66,9 @@ main,footer,.top{position:relative;z-index:1}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(6,9,16,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .top.hide{transform:translateY(-110%)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
-.brand{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.18em}
-.brand span{color:var(--gold)}
+.brand{font-family:'Michroma','Syncopate','Unbounded',system-ui,sans-serif;font-weight:400;font-size:clamp(.56rem,2.5vw,.92rem);letter-spacing:.28em;text-transform:uppercase;display:inline-flex;align-items:baseline;gap:.85em;white-space:nowrap;line-height:1}
+.brand b{font-weight:400;background:linear-gradient(180deg,#fff 30%,#9fb0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand i{font-style:normal;color:#4d8dff;text-shadow:0 0 16px rgba(77,141,255,.55)}
 .proto{font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--lineGold);border-radius:99px;padding:4px 10px}
 
 /* ---------- estados iniciales de los efectos (solo con fx) ---------- */
@@ -78,10 +79,10 @@ html.fx [data-r],html.fx [data-h],html.fx [data-split] .wi,html.fx [data-hsplit]
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;place-items:center}
 html.fx #intro{display:grid}
-.il{display:flex;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,6vw,2.6rem);letter-spacing:.18em;overflow:hidden;padding-bottom:.12em}
+.il{display:flex;font-family:'Michroma','Syncopate',var(--display),sans-serif;font-weight:400;font-size:clamp(1.3rem,5.4vw,2.3rem);letter-spacing:.3em;overflow:hidden;padding:0 0 .14em .3em;color:#fff}
+.ia{position:absolute;left:0;right:0;text-align:center;top:calc(50% + 34px);font-family:'Michroma','Syncopate',var(--display),sans-serif;font-size:clamp(.6rem,2.4vw,.95rem);letter-spacing:.7em;padding-left:.7em;color:#4d8dff;text-shadow:0 0 18px rgba(77,141,255,.6)}
 .il span{display:inline-block}
-.il .z{color:var(--gold)}
-.ib{position:absolute;left:50%;top:calc(50% + 40px);width:min(220px,52vw);height:2px;background:rgba(255,255,255,.12);transform:translateX(-50%);overflow:hidden}
+.ib{position:absolute;left:50%;top:calc(50% + 70px);width:min(220px,52vw);height:2px;background:rgba(255,255,255,.12);transform:translateX(-50%);overflow:hidden}
 .ib b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:0 50%}
 
 /* ---------- héroe ---------- */
@@ -280,14 +281,14 @@ footer p{margin:6px 0}
 </head>
 <body>
 
-<div id="intro" aria-hidden="true"><div class="il"><span>M</span><span>I</span><span>L</span><span class="z">Z</span><span class="z">I</span><span class="z">U</span><span class="z">M</span></div><div class="ib"><b></b></div></div>
+<div id="intro" aria-hidden="true"><div class="il"><span>M</span><span>I</span><span>L</span><span>Z</span><span>I</span><span>U</span><span>M</span></div><div class="ia">ACADEMY</div><div class="ib"><b></b></div></div>
 <div id="prog" aria-hidden="true"></div>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
 <div id="ring" aria-hidden="true"></div>
 
 <header class="top" id="top"><div class="w">
-  <div class="brand">MIL<span>ZIUM</span></div>
+  <div><span class="brand"><b>MILZIUM</b><i>ACADEMY</i></span></div>
   <div style="display:flex;gap:12px;align-items:center"><a class="btn sm" href="#oferta" data-buy>Quiero la guía</a></div>
 </div></header>
 
@@ -461,7 +462,7 @@ footer p{margin:6px 0}
 </main>
 
 <footer><div class="w">
-  <p><b>MILZIUM</b> · Evoluciona. Crea. Impacta. · @ad0milano · @adomilano</p>
+  <p><span class="brand"><b>MILZIUM</b><i>ACADEMY</i></span> · Evoluciona. Crea. Impacta. · @ad0milano · @adomilano</p>
   <p>Las cifras de mercado son estimaciones de informes públicos. Los ejemplos de la guía son ilustrativos y los resultados dependen de cada persona. Meta y TikTok son marcas de sus respectivas empresas.</p>
   <p>Kit Milzium · Adolfo Milano</p>
 </div></footer>
@@ -619,9 +620,9 @@ function initFx(){
   var intro=document.getElementById('intro');
   var itl=gsap.timeline({onComplete:function(){if(intro.parentNode)intro.parentNode.removeChild(intro);if(lenis)lenis.start();ScrollTrigger.refresh()}});
   if(lenis)lenis.stop();
-  itl.from('#intro .il span',{yPercent:120,opacity:0,duration:.5,stagger:.05,ease:'power3.out'})
+  itl.from('#intro .il span',{yPercent:120,opacity:0,duration:.5,stagger:.05,ease:'power3.out'}).from('#intro .ia',{opacity:0,y:10,duration:.5,ease:'power2.out'},.35)
      .to('#intro .ib b',{scaleX:1,duration:.55,ease:'power2.inOut'},.15)
-     .to('#intro .il,#intro .ib',{opacity:0,duration:.25},'+=.08')
+     .to('#intro .il,#intro .ia,#intro .ib',{opacity:0,duration:.25},'+=.08')
      .to(intro,{yPercent:-100,duration:.75,ease:'power4.inOut'})
      .add(heroIn(),'-=.4');
   /* flotación suave de la portada */
