@@ -23,8 +23,8 @@ Para volver a generar la página completa: sustituye el marcador `<!--TUNEL_BUND
 
 ## Pendiente
 1. `SALES_URL` (en `fuente.html`) apunta a un enlace provisional: poner la URL real de la página de venta.
-2. `LEAD_WEBHOOK` ya apunta a la hoja de Google (Apps Script) de Milzium: cada formulario añade una fila. Falta comprobar la primera fila real.
-3. Logo: se queda el emblema de anillos dorados (decisión tomada).
+2. `LEAD_WEBHOOK` apunta a una hoja de Google (Apps Script), pero la implementación debe tener «Quién tiene acceso: Cualquier persona»; con otro ajuste Google pide inicio de sesión y los datos se pierden.
+3. Logo: se queda el emblema de anillos dorados (decisión tomada). El resultado incluye una ilustración vectorial por perfil (objeto `ILL` en `fuente.html`).
 4. Probado con clics de punta a punta en escritorio y móvil (Chromium de pruebas). Falta probarlo en Safari/iPhone y en equipos modestos.
 
 ## El kit completo (por si hace falta el motor)
