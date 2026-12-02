@@ -35,7 +35,7 @@ for (const r of usados) {
   json = json.split(`"${r}"`).join(`"${uri}"`);
   html = html.split(`url(${r})`).join(`url(${uri})`);
 }
-html = html.replace(mDatos[0], mDatos[1] + json.replace(/</g, '\\u003c') + mDatos[3]);
+html = html.replace(mDatos[0], () => mDatos[1] + json.replace(/</g, '\\u003c') + mDatos[3]);
 
 // 3) JS y CSS dentro del propio HTML
 html = html.replace(/<script type="module" crossorigin src="\.\/([^"]+)"><\/script>/, (_, f) => `<script type="module">${fs.readFileSync(path.join(dist, f), 'utf8').replace(/<\/script/gi, '<\\/script')}</script>`);

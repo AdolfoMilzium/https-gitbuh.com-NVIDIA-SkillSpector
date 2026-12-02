@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test de Producto Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Lato:wght@400;700;900&family=Michroma&display=swap">
+<style>
+/* Concepto: sala de lectura oscura con la identidad de la portada del ebook. Azul noche, oro metálico, cristal. Cada dato abre con una cifra grande, luego gráficas animadas y una lectura final. Diseño oscuro por elección.
+   Estilo túnel: el fondo es un túnel 3D en tiempo real (kit de webs inmersivas). Cada respuesta te lleva un tramo más adentro y al final aparece la luz. */
+:root{
+  --bg:#060910; --bg2:#0b1020; --fg:#eef1f8; --soft:#cfd6e8; --muted:#97a2bb;
+  --panel:rgba(255,255,255,.05); --panel2:rgba(255,255,255,.085); --line:rgba(255,255,255,.1); --lineGold:rgba(224,185,74,.3);
+  --gold:#e0b94a; --gold2:#f6dc8a; --goldDeep:#a67c1a; --onGold:#1a1405; --blue:#7d9bff; --teal:#3dd6be; --coral:#ff8272;
+  --display:'Unbounded','Trebuchet MS',sans-serif; --body:'Lato','Segoe UI',system-ui,sans-serif; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;position:relative;overflow-x:hidden}
+#tunel{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 42%,transparent 35%,rgba(6,9,16,.6) 100%)}
+html.sin-gl .bg{background:
+  radial-gradient(900px 520px at 12% -6%,rgba(224,185,74,.16),transparent 62%),
+  radial-gradient(760px 520px at 108% 22%,rgba(61,110,255,.17),transparent 60%),
+  radial-gradient(700px 480px at 40% 112%,rgba(61,214,190,.07),transparent 60%),var(--bg)}
+h1,h2,h3{font-family:var(--display);line-height:1.18;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-block:22px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brandrow{display:flex;align-items:center;gap:10px}
+.brandrow img,.brandrow .logo{width:34px;height:auto;display:block;flex:none}
+.brand{font-family:'Michroma','Syncopate','Unbounded',system-ui,sans-serif;font-weight:400;font-size:clamp(.56rem,2.5vw,.92rem);letter-spacing:.28em;text-transform:uppercase;display:inline-flex;align-items:baseline;gap:.85em;white-space:nowrap;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.brand b{font-weight:400;background:linear-gradient(180deg,#fff 30%,#9fb0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand i{font-style:normal;color:#4d8dff;text-shadow:0 0 16px rgba(77,141,255,.55)}
+.proto{font-size:.68rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid var(--lineGold);color:var(--gold)}
+.gt{background:linear-gradient(180deg,#fff3c4 0%,#e0b94a 52%,#a67c1a 100%);-webkit-background-clip:text;background-clip:text;color:var(--gold);-webkit-text-fill-color:transparent}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:900;color:var(--gold)}
+.muted{color:var(--muted)}
+
+/* panel de cristal: el contenido flota dentro del túnel y se lee siempre */
+#app{background:linear-gradient(180deg,rgba(8,12,24,.66),rgba(6,9,16,.6));-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);border:1px solid var(--line);border-radius:26px;padding:28px 24px 22px;box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+@media (max-width:520px){#app{padding:22px 16px 16px;border-radius:22px;background:linear-gradient(180deg,rgba(8,12,24,.58),rgba(6,9,16,.52));-webkit-backdrop-filter:blur(4px) saturate(1.3);backdrop-filter:blur(4px) saturate(1.3)}}
+@media (min-width:1100px) and (min-aspect-ratio:13/10){.wrap{margin-left:max(16px,5vw);margin-right:auto}}
+
+/* animación de entrada */
+.rise{animation:rise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes drawl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+
+/* botones */
+.btn{font:inherit;font-weight:900;font-size:1.02rem;padding:16px 30px;border-radius:14px;border:0;background:linear-gradient(180deg,#f6dc8a,#e0b94a 55%,#b88c20);color:var(--onGold);cursor:pointer;justify-self:start;text-decoration:none;display:inline-block;box-shadow:0 8px 28px rgba(224,185,74,.25),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(224,185,74,.34),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ghost{background:var(--panel);color:var(--fg);border:1px solid var(--line);font-weight:700;font-size:.92rem;padding:11px 18px;box-shadow:none}
+.btn.ghost:hover{border-color:var(--lineGold);box-shadow:none}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* intro */
+.intro{display:grid;gap:22px;padding-top:6px}
+.intro h1{font-size:clamp(1.9rem,7vw,3.1rem);font-weight:800;letter-spacing:-.01em}
+.intro .lead{color:var(--soft);font-size:1.1rem;max-width:54ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fact{padding:14px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-width:0}
+.fact b{display:block;white-space:nowrap;font-family:var(--display);font-size:1.3rem;color:var(--gold2);font-weight:800}
+.fact span{font-size:.8rem;color:var(--muted);line-height:1.3;display:block}
+.hint{font-size:.84rem;color:var(--muted)}
+
+/* progreso */
+.phead{margin-bottom:26px;display:grid;gap:10px}
+.phead .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.phead .row b{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.phead .row span{font-size:.8rem;color:var(--muted)}
+.trk{display:flex;align-items:center;gap:5px}
+.trk .m{flex:1;height:5px;border-radius:99px;background:var(--panel2);transition:background .3s}
+.trk .m.d{flex:none;width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:var(--panel2);border:1px solid var(--line)}
+.trk .m.done{background:var(--gold)}
+.trk .m.d.done{border-color:var(--gold)}
+.trk .m.cur{background:var(--gold2);box-shadow:0 0 12px rgba(246,220,138,.7)}
+
+/* pregunta */
+.q h2{font-size:clamp(1.3rem,5vw,1.9rem);font-weight:700;margin-bottom:8px}
+.q .sub{color:var(--muted);margin-bottom:24px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;padding:17px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));color:var(--fg);cursor:pointer;font-weight:700;font-size:1.02rem;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;transition:border-color .15s,transform .15s,background .15s}
+.opt:hover{border-color:var(--lineGold);transform:translateX(3px)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(180deg,rgba(224,185,74,.2),rgba(224,185,74,.06))}
+.opt .k{width:34px;height:34px;border-radius:10px;border:1px solid var(--lineGold);display:grid;place-items:center;font-family:var(--display);font-size:.78rem;font-weight:700;color:var(--gold2)}
+.opt[aria-pressed="true"] .k{background:var(--gold);color:var(--onGold);border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;align-items:center}
+
+/* tarjetas de datos */
+.data{display:grid;gap:18px}
+.data h2{font-size:clamp(1.35rem,5vw,2rem);font-weight:700}
+.data .lead{color:var(--soft);max-width:60ch}
+.heroStat{position:relative;overflow:hidden;border:1px solid var(--lineGold);border-radius:22px;padding:26px 24px;background:linear-gradient(135deg,rgba(224,185,74,.16),rgba(224,185,74,.03) 60%),var(--panel);display:grid;gap:6px}
+.heroStat::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,220,138,.28),transparent 68%)}
+.heroStat .big{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,10vw,3.6rem);line-height:1.05;position:relative;z-index:1}
+.heroStat .cap{color:var(--soft);font-size:1rem;max-width:46ch;position:relative;z-index:1}
+.chartbox{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:20px 18px 16px;display:grid;gap:10px;min-width:0;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.chartbox h3{font-family:var(--body);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:900}
+.chartbox svg{width:100%;max-width:540px;height:auto;display:block;margin-inline:auto;overflow:visible}
+.src{font-size:.78rem;color:var(--muted);border-left:2px solid var(--lineGold);padding-left:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;font-weight:700;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.stat b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--gold2);margin-bottom:2px}
+.stat span{font-size:.86rem;color:var(--muted)}
+.mean{position:relative;border:1px solid var(--lineGold);border-radius:20px;padding:22px 22px 22px 26px;background:linear-gradient(135deg,rgba(224,185,74,.14),rgba(224,185,74,.04));display:grid;gap:8px}
+.mean::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#f6dc8a,#a67c1a)}
+.mean b{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mean p{font-size:1.08rem;line-height:1.55}
+.yours{border:1px solid rgba(125,155,255,.35);background:rgba(125,155,255,.08);padding:14px 18px;border-radius:16px;font-size:.96rem}
+.disc{font-size:.78rem;color:var(--muted)}
+.dock{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:8px;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,rgba(6,9,16,.92) 42%)}
+
+/* svg */
+svg text{font-family:var(--body)}
+.ax{stroke:rgba(255,255,255,.09);stroke-width:1}
+.tx{fill:var(--muted);font-size:11.5px} .tx2{fill:var(--muted);font-size:10.5px}
+.tv{fill:#fff;font-size:12px;font-weight:700}
+.tl{fill:var(--soft);font-size:12px} .tvd{fill:#1a1405;font-size:12px;font-weight:900}
+.t-gold{fill:var(--gold2);font-size:11.5px;font-weight:900} .t-teal{fill:var(--teal);font-size:12px;font-weight:900} .t-blue{fill:var(--blue);font-size:12px;font-weight:900}
+.f-gold{fill:url(#gGold)} .f-teal{fill:url(#gTeal)} .f-blue{fill:url(#gBlue)} .f-bad{fill:url(#gBad)} .f-dim{fill:url(#gDim)} .f-vio{fill:url(#gVio)} .f-track{fill:rgba(255,255,255,.07)}
+.s-gold{stroke:var(--gold)} .s-teal{stroke:var(--teal)} .s-blue{stroke:var(--blue)}
+.hi{stroke:#fff;stroke-width:2}
+.bx{transform-box:fill-box;transform-origin:left center;animation:growX .8s cubic-bezier(.2,.7,.2,1) both}
+.by{transform-box:fill-box;transform-origin:center bottom;animation:growY .8s cubic-bezier(.2,.7,.2,1) both}
+.byn{transform-box:fill-box;transform-origin:center top;animation:growY .8s cubic-bezier(.2,.7,.2,1) both}
+.draw{stroke-dasharray:1;animation:drawl 1.3s ease-out both}
+.pt{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
+.glow{filter:drop-shadow(0 0 5px rgba(224,185,74,.55))}
+
+.phases{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ph{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.ph:first-child{border-top:0}
+.ph i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-size:.78rem;font-weight:800;border:1px solid var(--lineGold);color:var(--gold2)}
+.ph b{display:block;font-size:.98rem}
+.ph span{font-size:.88rem;color:var(--muted)}
+.ph.now{background:linear-gradient(90deg,rgba(224,185,74,.16),rgba(224,185,74,.03));}
+.ph.now i{background:var(--gold);color:var(--onGold);border-color:var(--gold)}
+
+.cmpwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.cmp{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:grid;gap:12px;align-content:start}
+.cmp h3{font-family:var(--body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900}
+.cmp.gold{border-color:var(--lineGold)} .cmp.gold h3{color:var(--gold)}
+.cmp.yes{border-color:rgba(61,214,190,.4)} .cmp.yes h3{color:var(--teal)}
+.cmp.no{border-color:rgba(255,130,114,.4)} .cmp.no h3{color:var(--coral)}
+.cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.cmp li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:.98rem;color:var(--soft);line-height:1.5}
+.cmp li::before{content:"\2713";color:var(--teal);font-weight:900}
+.cmp.gold li::before{content:"\2022";color:var(--gold)}
+.cmp.no li::before{content:"\2715";color:var(--coral)}
+h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8px;text-wrap:balance}
+
+/* resultado */
+.res{display:grid;gap:20px}
+.badge{font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.res h1{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:800}
+.res .desc{font-size:1.1rem;color:var(--soft);max-width:56ch}
+.profile{position:relative;overflow:hidden;border:1px solid var(--lineGold);border-radius:24px;padding:28px 24px;background:linear-gradient(135deg,rgba(224,185,74,.18),rgba(224,185,74,.03) 62%),var(--panel);display:grid;gap:12px}
+.profile::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(246,220,138,.3),transparent 68%)}
+.profile>*{position:relative;z-index:1}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;min-width:0}
+.card h3{font-size:.95rem;font-weight:700}
+.card ul{margin:0;padding-left:1.15rem;display:grid;gap:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:var(--panel);position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.tile .l{font-size:.68rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-weight:900;margin-top:3px}
+.honest{border-color:rgba(255,130,114,.5);background:rgba(255,130,114,.08)}
+.honest h3{color:var(--coral)}
+.next{border-color:var(--lineGold);box-shadow:0 0 0 1px rgba(224,185,74,.2),0 18px 50px rgba(224,185,74,.1)}
+.vid{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel2);transition:border-color .15s}
+.vid:hover{border-color:var(--gold)}
+.vid .play{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#f6dc8a,#c8a032);color:var(--onGold);display:grid;place-items:center;font-size:1.1rem;flex:none;box-shadow:0 0 24px rgba(224,185,74,.4)}
+.vid b{display:block}
+.toast{font-size:.9rem;font-weight:700;color:var(--gold);min-height:1.4em}
+.fine{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+/* pop-up de carga antes del resultado */
+.ld{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(6,9,16,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:ldIn .35s ease both}
+@keyframes ldIn{from{opacity:0}to{opacity:1}}
+.ld-box{width:100%;max-width:420px;padding:28px 24px 24px;border-radius:22px;border:1px solid var(--lineGold);background:linear-gradient(160deg,rgba(224,185,74,.14),rgba(10,14,26,.86));box-shadow:0 24px 80px rgba(0,0,0,.55);text-align:center}
+.ld-box h2{font-size:1.25rem;font-weight:800;margin:0 0 6px}
+.ld-sub{color:var(--muted);font-size:.9rem;margin:0 0 20px;min-height:1.3em}
+.ld-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ld-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b88c20,#e0b94a,#f6dc8a);box-shadow:0 0 18px rgba(224,185,74,.6);transition:width .25s linear}
+.ld-pct{margin:10px 0 16px;font-weight:900;font-size:1.6rem;color:var(--gold2);font-variant-numeric:tabular-nums}
+.ld-steps{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:8px}
+.ld-steps li{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--muted);opacity:.55;transition:opacity .3s,color .3s}
+.ld-steps li i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:900;color:transparent;transition:all .3s}
+.ld-steps li.on{opacity:1;color:var(--fg)}
+.ld-steps li.done{opacity:1;color:var(--soft,#c9d0e4)}
+.ld-steps li.done i{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
+
+/* formulario de datos antes de la guía */
+.fm-box{max-width:460px;text-align:left;max-height:calc(100vh - 32px);overflow:auto}
+.fm-box h2{text-align:center}
+.fm-box .ld-sub{text-align:center;margin-bottom:16px}
+.fm{display:grid;gap:12px}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm label{display:block;font-size:.82rem;font-weight:700;color:var(--soft);margin-bottom:5px}
+.fm input[type=text],.fm input[type=email],.fm input[type=tel],.fm select{width:100%;font:inherit;font-size:1rem;color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-width:0}
+.fm select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.fm select option{color:#111}
+.fm input:focus-visible,.fm select:focus-visible{outline:2px solid var(--gold2);outline-offset:1px;border-color:var(--gold)}
+.fm .bad{border-color:var(--coral)!important}
+.fm .err{display:none;color:var(--coral);font-size:.8rem;margin-top:4px}
+.fm .err.on{display:block}
+.phone{display:flex;gap:8px}
+.phone select{flex:0 0 48%;font-size:.92rem}.phone input{flex:1 1 0;min-width:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);line-height:1.45}
+.chk input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#e0b94a}
+.fm-actions{display:grid;gap:8px;margin-top:4px}
+.fm-actions .btn{width:100%}
+.fm-note{font-size:.78rem;color:var(--muted);text-align:center;margin:2px 0 0}
+.done-box{text-align:center}
+.done-box .btn{width:100%;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;text-align:center;margin-top:6px}
+@media (max-width:380px){.fm .two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rise,.bx,.by,.byn,.draw,.pt{animation:none!important}.btn,.opt{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset="1" stop-color="#b98d1f"/></linearGradient>
+  <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff0d8"/><stop offset="1" stop-color="#14997f"/></linearGradient>
+  <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcff"/><stop offset="1" stop-color="#4a68d8"/></linearGradient>
+  <linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa090"/><stop offset="1" stop-color="#c9503f"/></linearGradient>
+  <linearGradient id="gVio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb8ff"/><stop offset="1" stop-color="#7d55d8"/></linearGradient>
+  <linearGradient id="gDim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6785"/><stop offset="1" stop-color="#3a4460"/></linearGradient>
+</defs></svg>
+<canvas id="tunel" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top"><div class="brandrow"><svg id="logo" class="logo" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset="1" stop-color="#a67c1a"/></linearGradient></defs><g fill="none" stroke="url(#lgG)" stroke-width="2.2"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="11.5" opacity=".85"/><circle cx="20" cy="20" r="6.5" opacity=".7"/></g><circle cx="20" cy="20" r="2.4" fill="#f6dc8a"/></svg><span class="brand"><b>MILZIUM</b><i>ACADEMY</i></span></div></div>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<!--TUNEL_BUNDLE-->
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- perfiles, frenos, textos ---------- */
+  var PROFILES={
+    experto:{name:'El Experto Invisible',
+      desc:'Sabes hacer algo bien y otras personas ya te piden ayuda. Lo que te falta no es conocimiento: es un método para empaquetarlo y publicarlo sin perder tu voz.',
+      need:'Estás un paso adelante de la persona a la que ayudas, y ese paso es tu producto. No necesitas ser la mayor autoridad ni tener miles de seguidores para empezar.',
+      plan:['Haz tu inventario de habilidades en 20 minutos (Paso 1).','Elige un solo problema, para una sola persona, con un resultado claro.','Habla con 5 personas de tu entorno antes de escribir una sola página.']},
+    creador:{name:'El Creador en Marcha',
+      desc:'Ya tienes una audiencia o una marca personal. Te falta un producto propio que convierta esa atención en algo tuyo, validado antes de producirlo.',
+      need:'Tu audiencia es tu ventaja, pero lo primero es validar. Un producto bien hecho para un problema que nadie tiene se queda sin vender.',
+      plan:['Detecta las 3 preguntas que tu audiencia repite más.','Valida la promesa con una encuesta corta en tus historias.','Pasa rápido por los Pasos 1 y 2, y enfoca tu energía en el Paso 5.']},
+    explorador:{name:'El Explorador Curioso',
+      desc:'Te interesan los productos digitales y la IA, pero todavía no tienes claro qué ofrecer. Hay demasiadas opciones y ningún punto de partida.',
+      need:'No elijas el formato; elige el problema. Primero descubres qué sabes y qué le duele a otros, y después decides si es un ebook, una plantilla o un curso corto.',
+      plan:['Responde las 5 preguntas del ejercicio de inventario (Paso 1).','Anota 5 problemas posibles y revisa si otras personas ya pagan por algo parecido.','Elige uno solo y escríbelo en una frase: "Yo ayudo a ___ a lograr ___".']},
+    extra:{name:'El Buscador de Ingreso Extra',
+      desc:'Necesitas un ingreso complementario y quieres avanzar con orden. Es un objetivo legítimo, y se construye con un proceso y no con una fórmula.',
+      need:'Un primer producto se construye con pruebas pequeñas y ajustes semanales. Puedes avanzar sin invertir dinero antes de validar.',
+      plan:['Empieza con herramientas gratuitas: tu inversión principal es el tiempo.','Valida primero con 5 conversaciones reales.','Mide 30 días y ajusta una sola variable a la vez.']}
+  };
+  var BLOCK={
+    empezar:{n:'No saber por dónde empezar',vid:['Video 1 · Elegir el problema que vale la pena resolver','https://www.youtube.com/watch?v=DRIvjaEL3kA'],tip:'Tu mejor primer paso es elegir bien el problema, antes de pensar en formato, portada o plataforma.'},
+    impostor:{n:'Sentir que no eres suficiente experto/a',vid:['Video 1 · Elegir el problema que vale la pena resolver','https://www.youtube.com/watch?v=DRIvjaEL3kA'],tip:'No necesitas ser el mayor experto. Necesitas haber obtenido un resultado, aunque sea pequeño, y poder explicarlo con ejemplos propios.'},
+    contenido:{n:'No saber cómo crear el contenido',vid:['Video 2 · De brief a capítulo con IA','https://www.youtube.com/watch?v=YmI7HV5pie8'],tip:'La IA hace el borrador y tú pones tu experiencia. Empieza por un brief corto y avanza un capítulo a la vez.'},
+    tecnica:{n:'La parte técnica: portada, plataforma y pagos',vid:['Video 4 · Publica tu producto y haz tu compra de prueba','https://www.youtube.com/watch?v=9yLA9joG0Ic'],tip:'Son pasos concretos y repetibles. Una compra de prueba antes de compartir tu enlace te ahorra la mayoría de los sustos.'},
+    mercado:{n:'El miedo a que nadie compre',vid:['Video 5 · Tu primer Reel con llamado a la acción','https://www.youtube.com/watch?v=obSCt7R7ilg'],tip:'Valida antes de producir y muestra tu producto con contenido constante. Si no hay ventas, el dato también es información.'},
+    tiempo:{n:'La falta de tiempo',vid:['Video 0 · Recorrido completo y plan de 30 días','https://www.youtube.com/watch?v=UqtRQyg6QYk'],tip:'El plan va por semanas y lo importante es el orden, no la velocidad. Adáptalo a tus horas reales.'}
+  };
+  var RITMO={t0:'Ritmo suave: 1 paso cada semana y media',t1:'Ritmo constante: el plan estándar de 30 días',t2:'Ritmo ágil: puedes adelantar el Paso 2 en la semana 1',t3:'Ritmo intensivo: puedes cerrar el producto en 2 semanas'};
+  var NIVEL={ia0:'Empezarás desde cero con la IA, y la guía tiene los prompts listos',ia1:'Ya la probaste, ahora aprenderás a darle un brief claro',ia2:'Ya la usas, ahora la pondrás a trabajar con método'};
+  var AREA={a_fin:'Finanzas personales',a_salud:'Salud y bienestar',a_edu:'Educación y estudio',a_neg:'Negocios y emprendimiento',a_tec:'Tecnología e IA',a_crea:'Creatividad y diseño',a_otro:'Por definir con el Paso 1'};
+  var PAIS={co:'Colombia',mx:'México',ar:'Argentina',cl:'Chile',pe:'Perú',es:'España',lat:'Otro país de Latinoamérica',otro:'Otro país'};
+  var INV={i0:'Empezarás con herramientas gratuitas',i1:'Una inversión pequeña, de hasta 50 USD',i2:'Puedes pagar planes de herramientas (50 a 200 USD)',i3:'Margen para invertir, pero solo después de validar'};
+
+  /* ---------- 16 preguntas ---------- */
+  var Q=[
+   {t:'¿Cuál describe mejor tu situación hoy?',o:[
+     ['Trabajo en una empresa (empleado/a)',{experto:2,extra:1}],['Soy independiente o freelancer',{experto:2,creador:1}],['Tengo un negocio o una marca personal',{creador:3}],['Estoy buscando trabajo o estudiando',{extra:2,explorador:2}],['Otra situación',{explorador:1}]]},
+   {t:'¿En qué país vives?',sub:'Lo usamos para mostrarte datos de tu mercado.',o:[
+     ['Colombia',{},'co'],['México',{},'mx'],['Argentina',{},'ar'],['Chile',{},'cl'],['Perú',{},'pe'],['España',{},'es'],['Otro país de Latinoamérica',{},'lat'],['Otro país',{},'otro']]},
+   {t:'¿Hay algo que sabes hacer bien y por lo que otras personas te piden ayuda?',o:[
+     ['Sí, tengo algo muy claro',{experto:3}],['Tengo varias ideas pero no sé cuál elegir',{experto:1,explorador:2,creador:1}],['Todavía no lo tengo claro',{explorador:3,extra:1}]]},
+   {t:'¿Cuánta audiencia tienes hoy entre redes, WhatsApp y clientes?',o:[
+     ['Casi ninguna',{experto:1,explorador:1,extra:1}],['Menos de 1.000 personas',{experto:1,creador:1}],['Entre 1.000 y 10.000',{creador:3}],['Más de 10.000',{creador:3}]]},
+   {t:'¿Has vendido algo digital antes, como un ebook, una plantilla o un curso?',o:[
+     ['Nunca',{explorador:1,experto:1}],['Lo intenté y no funcionó',{creador:1,experto:1}],['Sí, he vendido algo',{creador:2}],['Vendo con regularidad',{creador:3}]]},
+   {t:'¿Qué formato te imaginas para tu primer producto?',o:[
+     ['Un ebook o una guía en PDF',{experto:1},'f_ebook'],['Plantillas o recursos descargables',{creador:1},'f_plant'],['Un curso corto en video',{creador:1},'f_curso'],['No lo sé todavía',{explorador:2},'f_nose']]},
+   {t:'¿Qué es lo que más quieres lograr?',o:[
+     ['Un ingreso extra',{extra:3}],['Construir algo propio con lo que sé',{experto:3}],['Monetizar mi audiencia',{creador:3}],['Aprender a usar la IA para algo útil',{explorador:3}]]},
+   {t:'¿Qué es lo que más te frena hoy?',block:true,o:[
+     ['No sé por dónde empezar',{},'empezar'],['Siento que no soy suficiente experto/a',{experto:1},'impostor'],['No sé cómo crear el contenido',{},'contenido'],['La parte técnica: portada, plataforma, pagos',{},'tecnica'],['Me da miedo que nadie compre',{creador:1},'mercado'],['No tengo tiempo',{},'tiempo']]},
+   {t:'¿Sobre qué área te gustaría ayudar a otras personas?',o:[
+     ['Finanzas personales',{},'a_fin'],['Salud y bienestar',{},'a_salud'],['Educación y estudio',{},'a_edu'],['Negocios y emprendimiento',{creador:1},'a_neg'],['Tecnología e IA',{},'a_tec'],['Creatividad y diseño',{},'a_crea'],['Todavía no lo sé',{explorador:2},'a_otro']]},
+   {t:'¿Qué tanto crees que la gente paga por información digital?',o:[
+     ['Creo que casi nadie paga',{explorador:1},'b0'],['Algunos sí, pero es difícil destacar',{},'b1'],['Sí, si resuelves un problema concreto',{experto:1,creador:1},'b2']]},
+   {t:'¿Has comprado antes cursos o guías digitales?',o:[
+     ['Nunca',{explorador:1},'c0'],['Sí, y los terminé',{creador:1},'c1'],['Sí, pero casi no los terminé',{},'c2']]},
+   {t:'¿Cuánto podrías invertir para empezar?',o:[
+     ['Nada por ahora',{extra:2},'i0'],['Hasta 50 USD',{extra:1},'i1'],['Entre 50 y 200 USD',{},'i2'],['Más de 200 USD',{creador:1},'i3']]},
+   {t:'¿Qué tanto usas herramientas de IA como ChatGPT, Claude o Gemini?',o:[
+     ['Nunca las he usado',{},'ia0'],['Las he probado alguna vez',{},'ia1'],['Las uso seguido',{},'ia2']]},
+   {t:'¿Cuánto tiempo puedes dedicar por semana?',o:[
+     ['Menos de 2 horas',{},'t0'],['Entre 2 y 5 horas',{},'t1'],['Entre 5 y 10 horas',{},'t2'],['Más de 10 horas',{},'t3']]},
+   {t:'¿Dónde mostrarías tu producto?',o:[
+     ['En Instagram',{},'p_ig'],['En TikTok',{},'p_tt'],['Por WhatsApp o a mis contactos',{},'p_wa'],['Todavía no lo sé',{},'p_no']]},
+   {t:'¿Qué esperas lograr en los próximos 30 días?',o:[
+     ['Tener mi primer producto publicado',{experto:1,explorador:1},'pub'],['Validar si mi idea tiene demanda',{experto:1,creador:1},'val'],['Conseguir mis primeros clientes',{creador:2},'cli'],['Ganar dinero rápido y sin esfuerzo',{extra:2},'rapido']]}
+  ];
+  var SEQ=[];for(var i=0;i<Q.length;i++){SEQ.push({q:i});if((i+1)%3===0&&i<Q.length-1)SEQ.push({d:(i+1)/3-1})}
+  SEQ.push({d:5});
+
+  /* ---------- utilidades DOM y SVG ---------- */
+  var app=document.getElementById('app'), pos=-1, ans=[];
+
+  /* ---------- fondo de túnel: cada paso del test es una estación; al final está la luz ---------- */
+  var END=SEQ.length+1, T=null;
+  try{
+    T=TunelFondo.iniciar({canvas:document.getElementById('tunel'),colores:{fondo:'#060910',acento:'#e0b94a',acento2:'#7d9bff'},arquetipo:'neon',semilla:23,estaciones:SEQ.length+2,reducido:REDUCE,desplazamiento:.2});
+  }catch(err){T=null;document.documentElement.classList.add('sin-gl')}
+  function fly(i,rapido){if(T){T.irA(i,!!rapido)}}
+  function boost(f){if(T&&!REDUCE){T.impulso(f)}}
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function clear(){while(app.firstChild)app.removeChild(app.firstChild)}
+  function S(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+  function svg(w,h,label){return S('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':label})}
+  function text(p,x,y,t,cls,anchor){var e=S('text',{x:x,y:y,'class':cls,'text-anchor':anchor||'start'},t);p.appendChild(e);return e}
+  function lines(p,x,y,t,cls,anchor){String(t).split('\n').forEach(function(l,i,a){text(p,x,y+(i-(a.length-1)/2)*13,l,cls,anchor)})}
+  function fmt(n,d){return Number(n).toFixed(d==null?1:d).replace('.',',')}
+  function delay(e,i,base){e.style.animationDelay=((base||0.1)+i*0.12)+'s';return e}
+  function tagsOf(){var t={};ans.forEach(function(idx,qi){var op=Q[qi].o[idx];if(op&&op[2]&&!Q[qi].block)t[op[2]]=1});return t}
+  function pick(tags,keys,def){for(var i=0;i<keys.length;i++)if(tags[keys[i]])return keys[i];return def}
+
+  function hbar(rows,max,label,unit){
+    var W=380,rh=38,H=rows.length*rh+10,x0=128,len=186,s=svg(W,H,label);
+    s.appendChild(S('line',{x1:x0,y1:2,x2:x0,y2:H-6,'class':'ax'}));
+    rows.forEach(function(r,i){var y=8+i*rh,w=Math.max(4,r.v/max*len);
+      lines(s,x0-8,y+10,r.l,'tl','end');
+      s.appendChild(delay(S('rect',{x:x0,y:y,width:w,height:20,rx:10,'class':'bx f-'+(r.c||'gold')+(r.hi?' hi':'')}),i));
+      text(s,x0+w+8,y+14.5,fmt(r.v,r.d==null?1:r.d)+(unit||''),'tv')});
+    return s}
+  function vbar(cols,min,max,ticks,label,unit,dec){
+    var W=380,H=200,px0=38,px1=372,py0=18,py1=150,s=svg(W,H,label);
+    function Y(v){return py1-(v-min)/(max-min)*(py1-py0)}
+    ticks.forEach(function(t){s.appendChild(S('line',{x1:px0,y1:Y(t),x2:px1,y2:Y(t),'class':'ax'}));text(s,px0-6,Y(t)+4,fmt(t,0),'tx','end')});
+    s.appendChild(S('line',{x1:px0,y1:Y(0),x2:px1,y2:Y(0),stroke:'rgba(255,255,255,.35)','stroke-width':1}));
+    var n=cols.length,slot=(px1-px0)/n,bw=Math.min(54,slot*.55);
+    cols.forEach(function(c,i){var cx=px0+slot*(i+.5),y=Y(Math.max(c.v,0)),h=Math.abs(Y(c.v)-Y(0));
+      s.appendChild(delay(S('rect',{x:cx-bw/2,y:c.v>=0?y:Y(0),width:bw,height:Math.max(2,h),rx:5,'class':(c.v<0?'byn':'by')+' f-'+(c.v<0?'bad':(c.c||'gold'))+(c.hi?' hi':'')}),i));
+      text(s,cx,c.v>=0?y-6:Y(c.v)+15,fmt(c.v,dec==null?0:dec)+(unit||''),'tv','middle');
+      lines(s,cx,py1+18,c.l,'tl','middle')});
+    return s}
+  function pbar(rows,label){
+    var W=380,rh=54,H=rows.length*rh,s=svg(W,H,label);
+    rows.forEach(function(r,i){var y=i*rh;text(s,0,y+14,r.l,'tl');
+      s.appendChild(S('rect',{x:0,y:y+24,width:340,height:18,rx:9,'class':'f-track'}));
+      s.appendChild(delay(S('rect',{x:0,y:y+24,width:Math.max(6,340*r.p/100),height:18,rx:9,'class':'bx f-'+(r.c||'gold')+(r.glow?' glow':'')}),i));
+      text(s,340*r.p/100+8,y+38,fmt(r.p,r.d==null?0:r.d)+' %','tv')});
+    return s}
+  function pairbar(rows,max,label){
+    var W=380,rh=56,H=rows.length*rh+8,x0=112,len=170,s=svg(W,H,label);
+    s.appendChild(S('line',{x1:x0,y1:2,x2:x0,y2:H-4,'class':'ax'}));
+    rows.forEach(function(r,i){var y=6+i*rh;lines(s,x0-8,y+20,r.l,'tl','end');
+      [[r.a,'gold',0],[r.b,'teal',1]].forEach(function(p){var o=p[0],yy=y+p[2]*22,w=Math.max(4,o.v/max*len);
+        s.appendChild(delay(S('rect',{x:x0,y:yy,width:w,height:17,rx:8.5,'class':'bx f-'+p[1]}),i*2+p[2]));
+        text(s,x0+w+6,yy+13,fmt(o.v,o.d==null?0:o.d)+' · '+o.t,'tv')})});
+    return s}
+  function phases(list,now){var g=el('div','phases rise');g.style.setProperty('--d','.3s');list.forEach(function(x,i){var r=el('div','ph'+(i===now?' now':''));r.appendChild(el('i',null,x[2]||String(i+1)));var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));r.appendChild(d);g.appendChild(r)});return g}
+  function compare(list){var w=el('div','cmpwrap rise');w.style.setProperty('--d','.2s');
+    list.forEach(function(x){var b=el('div','cmp '+x[2]);b.appendChild(el('h3',null,x[0]));var u=el('ul');x[1].forEach(function(i){u.appendChild(el('li',null,i))});b.appendChild(u);w.appendChild(b)});return w}
+  function ganttChart(rows,label){
+    var W=380,rh=46,H=rows.length*rh+36,x0=134,len=232,s=svg(W,H,label);
+    function X(d){return x0+(d-1)/30*len}
+    [1,7,14,21,30].forEach(function(d){var x=X(d);s.appendChild(S('line',{x1:x,y1:2,x2:x,y2:rows.length*rh+2,'class':'ax'}));text(s,x,rows.length*rh+22,String(d),'tx','middle')});
+    text(s,x0-8,rows.length*rh+22,'Día','tx','end');
+    rows.forEach(function(r,i){var y=6+i*rh,w=(r.b-r.a+1)/30*len;
+      lines(s,x0-10,y+11,r.l,'tl','end');
+      s.appendChild(delay(S('rect',{x:X(r.a),y:y,width:w,height:22,rx:11,'class':'bx f-'+r.c}),i));
+      var lab='días '+r.a+' a '+r.b;
+      if(r.b>=22)text(s,X(r.a)-8,y+16,lab,'tv','end');else text(s,X(r.a)+w+8,y+16,lab,'tv')});
+    return s}
+
+  /* ---------- componentes de lectura ---------- */
+  function box(title,svgEl,src,legend,i){var b=el('div','chartbox rise');b.style.setProperty('--d',(0.15+(i||0)*0.12)+'s');b.appendChild(el('h3',null,title));
+    if(legend){var l=el('div','legend');legend.forEach(function(x){var s=el('span');var d=el('i');d.style.background='var(--'+x[0]+')';s.appendChild(d);s.appendChild(document.createTextNode(x[1]));l.appendChild(s)});b.appendChild(l)}
+    b.appendChild(svgEl);if(src)b.appendChild(el('p','src','Fuente: '+src));return b}
+  function stats(list){var g=el('div','stats rise');g.style.setProperty('--d','.3s');list.forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,x[0]));s.appendChild(el('span',null,x[1]));g.appendChild(s)});return g}
+  function mean(txt){var m=el('div','mean rise');m.style.setProperty('--d','.4s');m.appendChild(el('b',null,'Qué significa para ti'));m.appendChild(el('p',null,txt));return m}
+  function yours(txt){if(!txt)return null;var y=el('p','yours rise',txt);y.style.setProperty('--d','.35s');return y}
+  function hero(val,cap,count){var h=el('div','heroStat rise');var v=el('div','big gt',val);if(count)v.setAttribute('data-count',val);h.appendChild(v);h.appendChild(el('p','cap',cap));return h}
+  function country(){var t=tagsOf();return pick(t,['co','mx','ar','cl','pe','es','lat','otro'],'otro')}
+  var DISC='Cifras de informes públicos consultados en 2026 por la guía (ver «Recursos y fuentes»). Son estimaciones y se actualizan con el tiempo.';
+  var CARDS=[
+   /* 1 · lo que cambió con la IA y lo que no (págs. 3-4 de la guía) */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'La IA cambió el tiempo de producir. No cambió lo difícil.'));
+     c.appendChild(el('p','lead','Un producto digital es un archivo o un acceso que resuelve un problema concreto y que puedes vender muchas veces sin fabricarlo de nuevo: un ebook, un curso corto, una plantilla, una guía en PDF.'));
+     c.appendChild(hero('Semanas → días','lo que antes tomaba semanas de redacción, diseño y edición hoy se puede avanzar en días, con ayuda de la IA.'));
+     c.appendChild(compare([
+       ['Lo que cambió',['El costo y el tiempo de producir.','Un primer borrador se avanza en días, no en semanas.'],'gold'],
+       ['Lo que no cambió',['Elegir un problema que importe.','Entregar un resultado real.','Encontrar a las personas que lo necesitan.'],'gold']]));
+     c.appendChild(compare([
+       ['Sí es',['Un método paso a paso para sacar un primer producto, validado y publicado.','Un proceso donde la IA acelera y tú aportas criterio, experiencia y revisión.','Un negocio que se construye con pruebas pequeñas y mejora semana a semana.'],'yes'],
+       ['No es',['Una fórmula para «ganar dinero rápido» ni una promesa de ingresos.','Un sistema para publicar contenido genérico generado en masa.','Una apuesta única que sale bien o mal a la primera.'],'no']]));
+     c.appendChild(mean('Lo que la guía te da es el método para hacer bien la parte difícil, con la IA acelerando la producción.'));
+     c.appendChild(el('p','disc','Contenido de la sección «Antes de empezar: la promesa realista» de la guía.'));return c},
+   /* 2 · el mercado en cifras (págs. 6-9) */
+   function(){var c=el('div','data'),k=country();
+     c.appendChild(el('h2',null,'Hay demanda, y la educación en línea sigue creciendo'));
+     c.appendChild(el('p','lead','El ebook es un mercado grande y consolidado: mueve entre 15 y 22 mil millones de dólares al año y la gente ya paga por guías, plantillas y cursos.'));
+     c.appendChild(hero('15 a 22','mil millones de dólares movió el mercado mundial de ebooks de consumo en 2025, según la mayoría de las firmas consultadas por la guía.'));
+     c.appendChild(box('Mercado mundial de ebooks 2025 · estimaciones (USD miles de millones)',hbar([
+       {l:'Best Writing',v:14.9},{l:'Ken Research /\nStatista',v:15.4},{l:'Mordor\nIntelligence',v:18.0},{l:'Knowledge\nSourcing',v:21.9},{l:'Fortune Business\nInsights',v:50.6,c:'dim'}],55,'Estimaciones del mercado mundial de ebooks en 2025'),
+       'Best Writing, Ken Research/Statista, Mordor Intelligence, Knowledge Sourcing y Fortune Business Insights. La barra gris usa una definición más amplia, que incluye segmentos educativos y profesionales.',null,1));
+     c.appendChild(box('Crecimiento anual estimado · e-learning y plataformas de cursos (%)',hbar([
+       {l:'E-learning\nLatinoamérica',v:9.3,c:'teal'},{l:'Plataformas de\nproductos digitales',v:11.3,c:'teal'},{l:'E-learning\nmundial',v:12.7,c:'teal'}],15,'Crecimiento anual estimado del e-learning y de las plataformas de productos digitales',' %'),
+       'Research and Markets (e-learning en Latinoamérica 2024-2030), Stratistics MRC (plataformas 2025-2032) y Arizton (e-learning mundial 2025-2031). Estimaciones de informes públicos.',null,2));
+     c.appendChild(stats([['56,6 %','de las ventas de ebooks de editoriales latinoamericanas están entre unos USD 6 y 15 (2025)'],['>50 %','de las transacciones en Hotmart cruzan fronteras: se vende más allá de tu país (Hotmart)']]));
+     var nota={co:'Tu país: Colombia. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados: el negocio real puede ser mayor.',mx:'Tu país: México. Los informes miden sobre todo ventas de editoriales, y no reflejan lo que se vende directo en plataformas como Hotmart: el negocio real puede ser mayor.',es:'Tu país: España es la referencia más grande del español, con unos USD 92,6 millones en ebooks de consumo en 2024.',ar:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',cl:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',pe:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',lat:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',otro:''}[k];
+     var y=yours(nota);if(y)c.appendChild(y);
+     c.appendChild(mean('Hay demanda comprobada y se vende en todo el mundo. Las guías, plantillas y mini cursos sobre un problema concreto se destacan porque resuelven algo puntual. El tramo de unos USD 6 a 15 concentra las ventas de ebooks, una buena referencia para tu precio de entrada.'));
+     c.appendChild(el('p','disc',DISC));return c},
+   /* 3 · el camino: 5 pasos y 30 días (págs. 10-45) */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Del problema a tu primera publicación en 30 días'));
+     c.appendChild(el('p','lead','La guía ordena todo en cinco pasos y cuatro semanas. Lo importante es el orden, no la velocidad: adáptalo a tu tiempo.'));
+     c.appendChild(hero('30 días','de la idea a tu primera publicación: 5 pasos, cada uno con su tiempo sugerido, su herramienta clave y lo que logras.'));
+     c.appendChild(box('El plan de 30 días, paso a paso',ganttChart([
+       {l:'1 · Elige el\nproblema',a:1,b:7,c:'gold'},{l:'2 · Crea\ncon IA',a:8,b:14,c:'teal'},{l:'3 · Diseña\nla portada',a:15,b:17,c:'blue'},{l:'4 · Publica\ny vende',a:18,b:21,c:'bad'},{l:'5 · Muestra con\ncontenido',a:22,b:30,c:'vio'}],'Plan de 30 días con las fechas de cada uno de los cinco pasos'),
+       'Plan de 30 días de la guía: semana 1 problema y validación, semana 2 contenido con IA, semana 3 diseño y plataforma, semana 4 lanzamiento y contenido.',null,1));
+     c.appendChild(phases([
+       ['Paso 1 · Elige el problema','Herramienta clave: conversaciones reales con tu público. Logras una promesa clara en una sola frase.','1'],
+       ['Paso 2 · Crea con IA','Herramienta clave: un asistente de IA (Claude, ChatGPT o Gemini). Logras la versión 1.0 lista para diseñar.','2'],
+       ['Paso 3 · Diseña la portada','Herramienta clave: Canva o Express, con plantillas listas. Logras una portada legible incluso en miniatura.','3'],
+       ['Paso 4 · Publica y vende','Herramienta clave: Hotmart o Shopify. Logras un producto en línea con la compra de prueba hecha.','4'],
+       ['Paso 5 · Muestra con contenido','Herramienta clave: tu celular y un editor, por ejemplo CapCut. Logras constancia con un llamado a la acción claro.','5']],-1));
+     c.appendChild(stats([['Semana 1','Promesa validada: 10 conversaciones y 3 competidores analizados'],['Semana 2','Producto v1.0: un PDF de 22 páginas y una plantilla'],['Semana 3','Tienda lista: página publicada y compra de prueba hecha'],['Semana 4','Lanzamiento: 12 piezas de contenido publicadas']]));
+     c.appendChild(el('p','yours','Es el caso ilustrativo de Marcela, empleada de oficina con unas 6 horas a la semana, que lanza un primer producto sencillo en 30 días y sin inversión grande. Los números son ejemplos para mostrar el método, no resultados reales ni una promesa.'));
+     c.appendChild(mean('Sabes qué hacer cada semana y qué debes tener al terminar cada paso. Y si al día 30 no hay ventas, la guía te dice qué revisar y en qué orden.'));
+     c.appendChild(el('p','disc','Contenido de las secciones «Plan de 30 días» y «Caso práctico» de la guía.'));return c},
+   /* 4 · errores y dudas frecuentes (págs. 47-48) */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Los 12 errores más comunes, y cómo evitarlos'));
+     c.appendChild(el('p','lead','Cada paso de la guía termina con una lista de qué evitar y una checklist para saber si ya puedes avanzar.'));
+     c.appendChild(hero('12','errores comunes al crear y vender un primer producto digital, cada uno con su causa y su forma de evitarlo.',true));
+     c.appendChild(phases([
+       ['No validar','Habla con 5 a 10 personas antes de producir.','1'],
+       ['Público demasiado amplio','Define una persona concreta.','2'],
+       ['Producto gigante','Resuelve una sola cosa, bien.','3'],
+       ['Contenido genérico','Agrega ejemplos, voz y experiencia propias.','4'],
+       ['Promesas de ingresos','Promete proceso y aprendizaje, no dinero.','8'],
+       ['Rendirse pronto','Mide 30 días y ajusta una variable a la vez.','12']],-1));
+     c.appendChild(stats([['5','listas de «qué evitar en este paso», una por cada paso'],['5','checklists para avanzar, una por cada paso']]));
+     c.appendChild(el('h3','sec','Las dudas que casi todos tienen antes de empezar'));
+     c.appendChild(phases([
+       ['¿Necesito una audiencia grande para vender?','No es obligatorio, pero sí necesitas alguien a quien mostrárselo. Con una audiencia pequeña y bien enfocada, y un producto que resuelve un problema claro, puedes empezar.','?'],
+       ['¿Y si ya existen productos parecidos?','Es buena señal: hay demanda. Diferénciate por público, enfoque, formato o por tu experiencia concreta.','?'],
+       ['¿Cuánto debo invertir para empezar?','Puedes comenzar con planes gratuitos. La inversión principal es tu tiempo. Más adelante podrías pagar planes de herramientas o publicidad, pero no antes de validar.','?'],
+       ['¿Cuánto tarda en llegar la primera venta?','Depende del tema, la audiencia y la oferta. Por eso la guía te da un plan de 30 días para medir y ajustar desde el primer día.','?']],-1));
+     c.appendChild(mean('Muchas dudas de compra ya están respondidas: no necesitas una audiencia enorme ni invertir mucho para empezar, y tendrás la lista de los 12 errores más comunes para evitarlos desde el inicio.'));
+     c.appendChild(el('p','disc','Contenido de las secciones «Los 12 errores más comunes» y «Preguntas frecuentes» de la guía.'));return c},
+   /* 5 · qué incluye la guía (índice) */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Todo lo que incluye la guía'));
+     c.appendChild(el('p','lead','Es un recorrido completo, con un caso de principio a fin y herramientas para cada tarea, en el orden en que las vas a necesitar.'));
+     c.appendChild(hero('61','páginas con los 5 pasos, un caso práctico completo, el plan de 30 días y anexos de apoyo.',true));
+     c.appendChild(box('Páginas por sección de la guía',hbar([
+       {l:'Antes de empezar',v:3,d:0},{l:'Mercado en cifras',v:4,d:0,c:'teal'},{l:'Paso 1 · Problema',v:6,d:0},{l:'Paso 2 · Crea con IA',v:7,d:0},{l:'Paso 3 · Portada',v:6,d:0},{l:'Paso 4 · Publica',v:7,d:0},{l:'Paso 5 · Contenido',v:7,d:0},{l:'Caso práctico',v:2,d:0,c:'teal'},{l:'Plan de 30 días',v:2,d:0,c:'teal'},{l:'Errores y preguntas',v:2,d:0,c:'teal'},{l:'Biblioteca de prompts',v:9,d:0,c:'blue'},{l:'Glosario y recursos',v:3,d:0,c:'blue'}],10,'Número de páginas de cada sección de la guía'),
+       'Según el índice de la guía. Además incluye la portada, el índice y la contraportada.',null,1));
+     c.appendChild(stats([['46','prompts listos para copiar, uno por cada tarea de la guía (de P-00 a P-45)'],['6','videos explicativos: el recorrido completo y uno por cada paso'],['13','ilustraciones que resumen los métodos'],['5','checklists para avanzar, una por cada paso']]));
+     c.appendChild(mean('No compras información suelta: compras un orden. Cada tarea tiene su herramienta, su prompt y su criterio para saber si ya puedes avanzar al siguiente paso.'));
+     c.appendChild(el('p','disc','Contenido y numeración según el índice y los anexos de la guía.'));return c},
+   /* 6 · para quién es y qué esperar */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Antes de decidir: para quién es esta guía'));
+     c.appendChild(el('p','lead','La guía es un método, no una fórmula. Está hecha con una regla: primero validas y luego produces.'));
+     c.appendChild(hero('Primero valida','Un producto bien hecho para un problema que nadie tiene se queda sin vender. Un producto sencillo para un problema real se vende.'));
+     c.appendChild(compare([
+       ['Es para ti si…',['Sabes resolver algo y otras personas ya te piden ayuda, o quieres descubrirlo con el inventario de habilidades del Paso 1.','Puedes dedicar unas horas por semana durante 30 días.','Quieres publicar un primer producto sencillo, validado y sin una gran inversión.'],'yes'],
+       ['También te sirve si…',['Quieres un método ordenado, con una checklist al final de cada paso.','Quieres usar la IA para producir más rápido sin perder tu voz.','Prefieres avanzar con pasos cortos en lugar de horas de curso.'],'yes']]));
+     c.appendChild(el('p','yours','Qué esperar: un plan claro de 30 días y una lista de qué revisar para ajustar en cada etapa: promesa, público, página de ventas y volumen de contenido. Cambia una variable a la vez y avanza.'));
+     c.appendChild(mean('Estás decidiendo con la información completa: qué recibes, cuánto tiempo pide y a quién le sirve. Si encajas con el perfil, la guía te da el camino ordenado para llegar a tu primer producto publicado.'));
+     c.appendChild(el('p','disc','Contenido de la guía «Tu primer producto digital con IA»: «Antes de empezar», «Plan de 30 días» y «Los 12 errores más comunes». Los ejemplos son ilustrativos.'));return c}
+  ];
+
+  /* cuenta numérica animada */
+  function countUp(root){
+    if(REDUCE)return;
+    [].forEach.call(root.querySelectorAll('[data-count]'),function(n){
+      var fin=n.getAttribute('data-count'),t0=null;
+      function render(p){n.textContent=fin.replace(/\d+(?:,\d+)?/g,function(tok){var dec=(tok.split(',')[1]||'').length,v=parseFloat(tok.replace(',','.'))*p;return v.toFixed(dec).replace('.',',')})}
+      function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/1000);render(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(step);else n.textContent=fin}
+      render(0);requestAnimationFrame(step)})}
+
+  /* ---------- pantallas ---------- */
+  function track(label,note){
+    var p=el('div','phead');var row=el('div','row');row.appendChild(el('b',null,label));row.appendChild(el('span',null,note));p.appendChild(row);
+    var t=el('div','trk');SEQ.forEach(function(s,i){t.appendChild(el('span','m '+(s.q!=null?'q':'d')+(i<pos?' done':'')+(i===pos?' cur':'')))});p.appendChild(t);return p}
+  function intro(){
+    clear();fly(0);var d=el('div','intro');
+    d.appendChild(el('p','eyebrow rise','Test gratuito · 3 minutos'));
+    var h=el('h1','rise');h.style.setProperty('--d','.08s');h.appendChild(document.createTextNode('Convierte lo que sabes en tu '));h.appendChild(el('span','gt','primer producto digital'));d.appendChild(h);
+    var l=el('p','lead rise','Responde el test y recibe tu ruta personalizada: tu perfil de creador, lo que más te frena y tu primera semana, junto con la guía paso a paso para crearlo, publicarlo y mostrarlo, incluso con una audiencia pequeña.');l.style.setProperty('--d','.16s');d.appendChild(l);
+    var f=el('div','facts rise');f.style.setProperty('--d','.24s');[['×9','economía de creadores hispana en Latinoamérica hacia 2033'],['11-13 %','crece al año el e-learning y las plataformas de cursos'],['74 %','de los productores en crecimiento tienen menos de 50 mil seguidores']].forEach(function(x){var c=el('div','fact');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));f.appendChild(c)});d.appendChild(f);
+    var b=el('button','btn rise','Descubrir mi ruta');b.style.setProperty('--d','.32s');b.type='button';b.addEventListener('click',function(){boost(.7);pos=0;ans=[];show()});d.appendChild(b);
+    d.appendChild(el('p','hint','Fuentes: Hotmart (proyección de una plataforma con interés comercial), Arizton y Stratistics MRC. Tus respuestas sirven para armar tu resultado.'+(LEAD_WEBHOOK?'':'')));
+    app.appendChild(d);
+  }
+  function show(){var s=SEQ[pos];fly(pos+1);if(s.q!=null)question(s.q);else dataCard(s.d)}
+
+  var SALES_URL='https://claude.ai/artifact/X5EvVoTkC8LVKGdurEsmnA'; /* reemplazar por la URL final de la página de venta */
+  function loading(cb,o){o=o||{};boost(.9);
+    var ov=el('div','ld');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',o.title||'Preparando tu resultado');
+    var bx=el('div','ld-box');bx.appendChild(el('h2',null,o.title||'Preparando tu resultado'));
+    var sub=el('p','ld-sub','Estamos analizando tus respuestas…');bx.appendChild(sub);
+    var bar=el('div','ld-bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow','0');var fill=el('div','ld-fill');bar.appendChild(fill);bx.appendChild(bar);
+    var pct=el('div','ld-pct','0 %');bx.appendChild(pct);
+    var STEPS=o.steps||['Analizando tus respuestas','Identificando tu perfil de creador','Detectando lo que más te frena','Armando tu primera semana','Preparando tu guía y tu ruta'];
+    var ul=el('ul','ld-steps'),lis=STEPS.map(function(t){var li=el('li');li.appendChild(el('i',null,'✓'));li.appendChild(el('span',null,t));ul.appendChild(li);return li});bx.appendChild(ul);
+    ov.appendChild(bx);document.body.appendChild(ov);
+    var dur=REDUCE?1500:5200,t0=Date.now();
+    (function tick(){
+      var p=Math.min(1,(Date.now()-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,v=Math.round(e*100);
+      fill.style.width=v+'%';pct.textContent=v+' %';bar.setAttribute('aria-valuenow',String(v));
+      var si=Math.min(STEPS.length-1,Math.floor(p*STEPS.length));
+      lis.forEach(function(li,i){li.className=i<si?'done':(i===si?'on':'')});sub.textContent=STEPS[si]+'…';
+      if(p<1){requestAnimationFrame(tick)}else{lis.forEach(function(li){li.className='done'});sub.textContent=o.done||'¡Listo! Tu resultado está preparado.';setTimeout(function(){if(o.keep){cb(ov,bx)}else{if(ov.parentNode)ov.parentNode.removeChild(ov);cb()}},650)}
+    })();
+  }
+
+  /* ---------- datos del lead y pop-up de la guía ---------- */
+  var LEAD_WEBHOOK='';   /* URL que recibe los datos (Make, Zapier, Google Apps Script, CRM). Vacío = no se envía nada */
+  var AUTO_REDIRECT=false; /* true al alojarlo en tu dominio: abre la página de venta sola */
+  var CTRY=[['co','Colombia','57'],['mx','México','52'],['ar','Argentina','54'],['cl','Chile','56'],['pe','Perú','51'],['ec','Ecuador','593'],['ve','Venezuela','58'],['bo','Bolivia','591'],['py','Paraguay','595'],['uy','Uruguay','598'],['cr','Costa Rica','506'],['pa','Panamá','507'],['gt','Guatemala','502'],['hn','Honduras','504'],['sv','El Salvador','503'],['ni','Nicaragua','505'],['do','República Dominicana','1'],['pr','Puerto Rico','1'],['es','España','34'],['us','Estados Unidos','1'],['otro','Otro país','']];
+  function cap(s){return s.trim().toLowerCase().replace(/(^|[\s-])\S/g,function(m){return m.toUpperCase()})}
+  function sendLead(lead){
+    if(!LEAD_WEBHOOK)return;
+    try{fetch(LEAD_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}).catch(function(){})}catch(e){}
+  }
+  function gateForm(ctx,cb){
+    var ov=el('div','ld');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fm-t');
+    var bx=el('div','ld-box fm-box');var h=el('h2',null,'Tu ruta personalizada está lista');h.id='fm-t';bx.appendChild(h);
+    bx.appendChild(el('p','ld-sub','¿A dónde la enviamos? La ves ahora mismo y también te llega a tu correo.'));
+    var f=el('form','fm');f.noValidate=true;
+    function field(id,label,type,ac,ph){var d=el('div');var l=el('label',null,label);l.htmlFor=id;var i=el('input');i.id=id;i.type=type;i.name=id;i.autocomplete=ac;if(ph)i.placeholder=ph;i.required=true;var e=el('div','err');e.id=id+'-e';i.setAttribute('aria-describedby',e.id);d.appendChild(l);d.appendChild(i);d.appendChild(e);return d}
+    f.appendChild(field('f-nom','Nombre','text','given-name','Tu nombre'));
+    f.appendChild(field('f-mail','Correo electrónico','email','email','tucorreo@ejemplo.com'));
+    var cw=el('label','chk');var cb2=el('input');cb2.type='checkbox';cb2.id='f-ok';cw.appendChild(cb2);cw.appendChild(el('span',null,'Acepto recibir mi guía y mensajes relacionados por correo. Puedo darme de baja cuando quiera.'));
+    var ek=el('div','err');ek.id='f-ok-e';f.appendChild(cw);f.appendChild(ek);
+    var act=el('div','fm-actions');var go=el('button','btn','Ver mi ruta');go.type='submit';var bk=el('button','btn ghost','← Volver');bk.type='button';act.appendChild(go);act.appendChild(bk);f.appendChild(act);
+    
+    bx.appendChild(f);ov.appendChild(bx);document.body.appendChild(ov);
+    function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',onKey)}
+    function onKey(e){if(e.key==='Tab'){var q=[].slice.call(ov.querySelectorAll('input,button')).filter(function(x){return !x.disabled});if(!q.length)return;var a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+    document.addEventListener('keydown',onKey);
+    bk.addEventListener('click',function(){close();show()});
+    setTimeout(function(){var n=document.getElementById('f-nom');if(n)n.focus()},60);
+    function bad(id,msg){var i=document.getElementById(id),e=document.getElementById(id+'-e');if(i)i.classList.toggle('bad',!!msg);e.textContent=msg||'';e.classList.toggle('on',!!msg);return !!msg}
+    function clr(e){var t=e.target;if(!t||!t.id)return;var er=document.getElementById(t.id+'-e');if(t.classList)t.classList.remove('bad');if(er){er.textContent='';er.classList.remove('on')}if(t===cb2){ek.textContent='';ek.classList.remove('on')}}
+    f.addEventListener('input',clr);f.addEventListener('change',clr);
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var nom=document.getElementById('f-nom').value.trim(),mail=document.getElementById('f-mail').value.trim();
+      var errs=[];
+      errs.push(bad('f-nom',nom.length<2?'Escribe tu nombre.':''));
+      errs.push(bad('f-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?'':'Escribe un correo válido, por ejemplo nombre@correo.com.'));
+      var okc=cb2.checked;ek.textContent=okc?'':'Para enviarte la guía necesitamos tu autorización.';ek.classList.toggle('on',!okc);
+      if(errs.some(Boolean)||!okc){var first=f.querySelector('input.bad');if(first)first.focus();else cb2.focus();return}
+      var c=CTRY.filter(function(x){return x[0]===ctx.paisKey})[0];
+      var lead={nombre:cap(nom),correo:mail.toLowerCase(),pais:c?c[1]:(ctx.paisKey==='lat'?'Latinoamérica':''),whatsapp:'',consentimiento:true,fecha:new Date().toISOString(),etapa:'resultado',resultado:ctx};
+      sendLead(lead);close();cb(lead);
+    });
+  }
+  function guideLoading(lead){
+    var first=lead.nombre.split(' ')[0];
+    loading(function(ov,bx){
+      while(bx.firstChild)bx.removeChild(bx.firstChild);bx.className='ld-box done-box';
+      bx.appendChild(el('h2',null,'¡Listo, '+first+'!'));
+      bx.appendChild(el('p','ld-sub','Tu guía y tu ruta personalizada están preparadas.'));
+      var a=el('a','btn','Ver mi guía');a.href=SALES_URL;a.target='_blank';a.rel='noopener';bx.appendChild(a);
+      var b=el('button','btn ghost','Volver a mi resultado');b.type='button';b.style.marginTop='10px';b.style.width='100%';b.addEventListener('click',function(){ov.parentNode.removeChild(ov)});bx.appendChild(b);
+      a.focus();
+      if(AUTO_REDIRECT){location.href=SALES_URL}
+    },{title:'Preparando tu guía, '+first,keep:true,
+       steps:['Verificando tus datos','Personalizando la guía para '+first,'Reservando tus 4 bonos','Armando tu ruta de 30 días','Preparando tu acceso'],
+       done:'¡Listo! Tu guía está preparada.'});
+  }
+  function back(){if(pos<=0){intro()}else{pos--;show()}}
+  function next(){if(pos<SEQ.length-1){pos++;show()}else{fly(END);loading(result)}}
+  function dock(nextLabel){var n=el('div',nextLabel?'dock':'nav');var b=el('button','btn ghost','← Volver');b.type='button';b.addEventListener('click',back);n.appendChild(b);
+    if(nextLabel){var c=el('button','btn',nextLabel);c.type='button';c.addEventListener('click',next);n.appendChild(c)}return n}
+  function question(qi){
+    clear();var q=Q[qi];var w=el('div','q');
+    w.appendChild(track('Pregunta '+(qi+1)+' de '+Q.length,Math.round((qi)/Q.length*100)+' % completado'));
+    var h=el('h2','rise',q.t);w.appendChild(h);var sb=el('p','sub rise',q.sub||'Elige la opción que más se parece a ti.');sb.style.setProperty('--d','.06s');w.appendChild(sb);
+    var o=el('div','opts');o.setAttribute('role','group');
+    q.o.forEach(function(op,idx){
+      var b=el('button','opt rise');b.style.setProperty('--d',(0.1+idx*0.05)+'s');b.type='button';b.setAttribute('aria-pressed',ans[qi]===idx?'true':'false');
+      b.appendChild(el('span','k',String.fromCharCode(65+idx)));b.appendChild(el('span',null,op[0]));
+      b.addEventListener('click',function(){ans[qi]=idx;[].forEach.call(o.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');setTimeout(next,190)});
+      o.appendChild(b)});
+    w.appendChild(o);w.appendChild(dock(null));
+    app.appendChild(w);window.scrollTo(0,0);
+  }
+  function dataCard(k){
+    clear();var w=el('div');
+    w.appendChild(track('Dato '+(k+1)+' de '+CARDS.length,'Antes de decidir'));
+    var c=CARDS[k]();w.appendChild(c);
+    w.appendChild(dock(k===CARDS.length-1?'Ver mi resultado':'Seguir con el test'));
+    app.appendChild(w);window.scrollTo(0,0);countUp(w);
+  }
+
+  /* ---------- resultado ---------- */
+  function result(lead){
+    var sc={experto:0,creador:0,explorador:0,extra:0},tags={},blk='empezar';
+    ans.forEach(function(idx,qi){var op=Q[qi].o[idx];if(!op)return;var s=op[1]||{};for(var k in s)sc[k]+=s[k];if(op[2]){if(Q[qi].block)blk=op[2];else tags[op[2]]=1}});
+    var ORDER=['experto','creador','explorador','extra'];
+    var best=ORDER.reduce(function(a,b){return sc[b]>sc[a]?b:a},ORDER[0]);
+    var P=PROFILES[best],B=BLOCK[blk];
+    var rit=pick(tags,['t3','t2','t1','t0'],'t1'),niv=pick(tags,['ia0','ia1','ia2'],'ia1'),inv=pick(tags,['i0','i1','i2','i3'],'i0'),area=pick(tags,Object.keys(AREA),'a_otro'),pais=pick(tags,Object.keys(PAIS),'otro');
+    var ctx={perfil:P.name,bloque:B.n,ritmo:RITMO[rit],nivel_ia:NIVEL[niv],area:AREA[area],mercado:PAIS[pais],inversion:INV[inv],paisKey:pais};
+    if(!lead){gateForm(ctx,function(l){result(l)});return}
+    clear();fly(END);var r=el('div','res');
+    var pf=el('div','profile rise');pf.appendChild(el('p','badge',lead.nombre.split(' ')[0]+', tu perfil'));pf.appendChild(el('h1','gt',P.name));pf.appendChild(el('p','desc',P.desc));r.appendChild(pf);
+    var total=ORDER.reduce(function(a,k){return a+sc[k]},0)||1;
+    var aff=el('div','chartbox rise');aff.style.setProperty('--d','.12s');aff.appendChild(el('h3',null,'Tu afinidad con cada perfil'));
+    aff.appendChild(pbar(ORDER.slice().sort(function(a,b){return sc[b]-sc[a]}).map(function(k,i){return {l:PROFILES[k].name,p:sc[k]/total*100,c:i===0?'gold':'dim',glow:i===0}}),'Reparto de tus respuestas entre los cuatro perfiles'));
+    aff.appendChild(el('p','src','Cómo se reparten tus respuestas entre los cuatro perfiles. Es orientativo: casi todas las personas combinan rasgos de más de uno.'));r.appendChild(aff);
+    var cols=el('div','cols rise');cols.style.setProperty('--d','.2s');
+    [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]],['Tu área para empezar',AREA[area]],['Tu mercado',PAIS[pais]],['Tu inversión inicial',INV[inv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
+    if(tags.rapido){var h=el('div','card rise');h.appendChild(el('h3',null,'Tu ritmo: avanzar desde el primer día'));h.appendChild(el('p',null,'Quieres resultados pronto, y por eso la guía te da un proceso ordenado y un plan de 30 días para construir tu primer producto, medirlo y ajustarlo semana a semana.'));r.appendChild(h)}
+    var c1=el('div','card rise');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));
+    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. El mercado de ebooks mueve entre 15 y 22 mil millones de dólares al año y hay guías, plantillas y cursos que la gente ya paga. Hay demanda, y la guía te enseña a elegir un problema concreto para destacar.'));
+    if(tags.c2)c1.appendChild(el('p',null,'Compraste cursos que casi no terminaste. Esta guía es corta y va por pasos, con una lista de verificación al final de cada uno.'));
+    if(tags.i0||tags.i1)c1.appendChild(el('p',null,'Puedes empezar con planes gratuitos: tu inversión principal es el tiempo, y conviene no invertir más antes de validar.'));
+    r.appendChild(c1);
+    var c2=el('div','card rise');c2.appendChild(el('h3',null,'Tu primera semana'));var ul=el('ul');P.plan.forEach(function(x){ul.appendChild(el('li',null,x))});c2.appendChild(ul);r.appendChild(c2);
+    var c3=el('div','card next rise');c3.appendChild(el('h3',null,'Tu siguiente paso: mira este video'));
+    var a=el('a','vid');a.href=B.vid[1];a.target='_blank';a.rel='noopener';var pl=el('span','play','▶');pl.setAttribute('aria-hidden','true');a.appendChild(pl);var tx=el('span');tx.appendChild(el('b',null,B.vid[0]));tx.appendChild(el('span','muted','Dura menos de un minuto. Se abre en YouTube.'));a.appendChild(tx);c3.appendChild(a);
+    r.appendChild(c3);
+    var c4=el('div','card next rise');c4.appendChild(el('p','badge','Tu ruta completa'));c4.appendChild(el('h3',null,'La guía «Tu primer producto digital con IA»'));c4.appendChild(el('p',null,'Es la guía paso a paso que te lleva de elegir un problema a publicar tu producto y mostrarlo. Lo que viste en tu resultado, aplicado en orden y sin adivinar:'));var gu=el('ul');['5 pasos: elegir el problema, crear el contenido con IA, diseñar la portada, subirlo a una plataforma y crear contenido para mostrarlo','Plan de 30 días y caso práctico, de la idea al lanzamiento','Los 12 errores más comunes y cómo evitarlos, con una checklist al final de cada paso','Biblioteca de prompts y 6 videos explicativos para seguir cada paso'].forEach(function(x){gu.appendChild(el('li',null,x))});c4.appendChild(gu);var wb=el('div','fm wa-opt');var wl=el('label',null,'¿La quieres también por WhatsApp? (opcional)');wl.htmlFor='r-wa';wb.appendChild(wl);var ph=el('div','phone');var sel=el('select');sel.id='r-pais';sel.setAttribute('aria-label','País y código de WhatsApp');var o0=el('option',null,'País');o0.value='';sel.appendChild(o0);CTRY.forEach(function(c){var o=el('option',null,c[2]?c[1]+' +'+c[2]:c[1]);o.value=c[0];if(c[0]===pais)o.selected=true;sel.appendChild(o)});var wi=el('input');wi.id='r-wa';wi.type='tel';wi.autocomplete='tel-national';wi.inputMode='tel';wi.placeholder='Tu número';wi.setAttribute('aria-describedby','r-wa-e');ph.appendChild(sel);ph.appendChild(wi);wb.appendChild(ph);var we=el('div','err');we.id='r-wa-e';wb.appendChild(we);wb.appendChild(el('p','fm-note','Si lo agregas, aceptas recibir mensajes por WhatsApp. Puedes omitirlo.'));function wclr(){wi.classList.remove('bad');sel.classList.remove('bad');we.textContent='';we.classList.remove('on')}wi.addEventListener('input',wclr);sel.addEventListener('change',wclr);c4.appendChild(wb);var cta=el('button','btn','Quiero la guía completa');cta.type='button';cta.addEventListener('click',function(){var w=wi.value.replace(/[\s().-]/g,'');if(w){var m=!sel.value?'Selecciona tu país.':(/^\d{6,14}$/.test(w)?'':'Escribe solo los números, sin el código del país.');if(m){we.textContent=m;we.classList.add('on');(sel.value?wi:sel).classList.add('bad');(sel.value?wi:sel).focus();return}var c=CTRY.filter(function(x){return x[0]===sel.value})[0];lead.pais=c[1];lead.whatsapp=(c[2]?'+'+c[2]:'')+w;lead.etapa='whatsapp';lead.fecha=new Date().toISOString();sendLead(lead)}guideLoading(lead)});c4.appendChild(cta);r.appendChild(c4);
+    var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
+    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos. Los ejemplos de la guía son ilustrativos y los resultados dependen de cada persona.'));
+    app.appendChild(r);window.scrollTo(0,0);
+  }
+  intro();
+  window.__test={irA:function(i){pos=i;ans=ans.length?ans:[];show()},avanzar:function(){var s=SEQ[pos];if(s&&s.q!=null&&ans[s.q]==null)ans[s.q]=0;next()},fly:fly,T:T};
+})();
+</script>
+</body>
+</html>

@@ -122,6 +122,10 @@ npm run video -- <proyecto> <ruta-del-clip.mp4>      # opcional: --tinte=0.7 (0 
 
 Lo optimiza (sin audio, 24 fps, MP4 + WebM de reserva, ~5 MB), saca un póster, te propone los colores del clip y deja `escenario.modo = "video"` en `web.json`. Mejor con clips **verticales o cuadrados** (en pantalla apaisada el túnel se muestra entero y se desplaza hacia el lado libre de texto; en móvil ocupa toda la pantalla). En este modo no se usan imágenes, galería ni objeto 3D, así que **no hay que generar nada con IA**. Ejemplo incluido: `proyectos/milzium` (`npm run dev -- milzium`).
 
+### Túnel como fondo de tu propia página (un test, un formulario, una landing con pasos)
+
+`npm run fondo-tunel -- <pagina-fuente.html>` empaqueta el túnel como un fondo que se incrusta en una página tuya (la página lleva el marcador `<!--TUNEL_BUNDLE-->` y llama a `TunelFondo.iniciar({...})` y a `irA(i)` para ir a cada «estación»). Ejemplo: `proyectos/test-producto-digital` (el test de Milzium Academy: cada respuesta te lleva más adentro y al final aparece la luz).
+
 ## 9. Reglas legales y de contenido
 
 - **Email comercial no solicitado:** en España (LSSI, art. 21) y Andorra (Llei 20/2014, art. 19) está prohibido **también a empresas**. `/contactar` prepara un guion de llamada, una carta A4 con QR y un email para enviar **solo después de tener permiso** (con identificación, opción de baja y, en Andorra, «Comunicació comercial»). **El kit nunca envía emails.**
