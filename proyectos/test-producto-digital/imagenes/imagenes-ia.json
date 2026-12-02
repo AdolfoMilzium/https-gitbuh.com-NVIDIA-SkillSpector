@@ -1,0 +1,35 @@
+{
+  "proveedor": "coverr",
+  "modelo": "kling-image-o3",
+  "parametros": {
+    "resolution": "2K",
+    "aspectRatio": "1:1",
+    "sampleCount": 1
+  },
+  "precio_por_imagen_creditos_coverr": 400,
+  "saldo_antes": 62350,
+  "aprobado": "hasta 4 imágenes (≈1.600 créditos de Coverr)",
+  "imagenes": {
+    "experto": {
+      "taskId": "fzTz4Gs2WJf9",
+      "estado": "listo",
+      "url": "https://cdn.coverr.co/user-content/zMHjn1r1HURS/images/fzTz4Gs2WJf9/9BZEvLbfqHsXv5TPy9KXK_b8a47a7db7fe4b2a8f924c4961e02b01.jpg"
+    },
+    "creador": {
+      "taskId": "lwtoXX6jYQHa",
+      "estado": "listo",
+      "url": "https://cdn.coverr.co/user-content/zMHjn1r1HURS/images/lwtoXX6jYQHa/_d0RZaq_OaM6btmwiguSP_d8d33158c14d42e4a8293111be9e4496.jpg"
+    },
+    "explorador": {
+      "taskId": "BJXD9ZFljvp3",
+      "estado": "listo",
+      "url": "https://v3b.fal.media/files/b/0ab4dd8d/yz72OfRFtymJvk6bL8GaQ_2ae3d44b1cb047edae929ac6fa9af60f.png"
+    },
+    "extra": {
+      "taskId": "y2dosCUITZcG",
+      "estado": "listo",
+      "url": "https://cdn.coverr.co/user-content/zMHjn1r1HURS/images/y2dosCUITZcG/D6NGRbhFOKCyoBWsRdvbo_892f730e9b0743e694e7cfa2927ea454.jpg"
+    }
+  },
+  "gastado_creditos_coverr": 1600
+}

@@ -24,7 +24,7 @@ Para volver a generar la página completa: sustituye el marcador `<!--TUNEL_BUND
 ## Pendiente
 1. `SALES_URL` (en `fuente.html`) apunta a un enlace provisional: poner la URL real de la página de venta.
 2. `LEAD_WEBHOOK` apunta a una hoja de Google (Apps Script), pero la implementación debe tener «Quién tiene acceso: Cualquier persona»; con otro ajuste Google pide inicio de sesión y los datos se pierden.
-3. Logo: se queda el emblema de anillos dorados (decisión tomada). El resultado incluye una ilustración vectorial por perfil (objeto `ILL` en `fuente.html`).
+3. Logo: se queda el emblema de anillos dorados. El resultado muestra una imagen de IA por perfil (Coverr, `kling-image-o3`, 400 créditos cada una; incrustadas como WebP en `fuente.html`, objeto `IMG`). Los originales y los taskId están en `imagenes/`. Quedan las ilustraciones vectoriales (`ILL`) como plan B si una imagen falla.
 4. Probado con clics de punta a punta en escritorio y móvil (Chromium de pruebas). Falta probarlo en Safari/iPhone y en equipos modestos.
 
 ## El kit completo (por si hace falta el motor)
