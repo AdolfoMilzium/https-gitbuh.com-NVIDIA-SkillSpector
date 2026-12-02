@@ -198,7 +198,7 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
 .fm .err{display:none;color:var(--coral);font-size:.8rem;margin-top:4px}
 .fm .err.on{display:block}
 .phone{display:flex;gap:8px}
-.phone .pre{flex:none;display:grid;place-items:center;min-width:64px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--gold2);font-weight:900}
+.phone select{flex:0 0 48%;font-size:.92rem}.phone input{flex:1 1 0;min-width:0}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);line-height:1.45}
 .chk input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#e0b94a}
 .fm-actions{display:grid;gap:8px;margin-top:4px}
@@ -594,26 +594,25 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
   function cap(s){return s.trim().toLowerCase().replace(/(^|[\s-])\S/g,function(m){return m.toUpperCase()})}
   function sendLead(lead){
     if(!LEAD_WEBHOOK)return;
-    try{fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}).catch(function(){})}catch(e){}
+    try{fetch(LEAD_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}).catch(function(){})}catch(e){}
   }
   function leadForm(ctx){
     var opener=document.activeElement;
     var ov=el('div','ld');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fm-t');
     var bx=el('div','ld-box fm-box');var h=el('h2',null,'¿A quién le preparamos la guía?');h.id='fm-t';bx.appendChild(h);
-    bx.appendChild(el('p','ld-sub','Déjanos tus datos y la preparamos para ti.'));
+    bx.appendChild(el('p','ld-sub','Solo 3 datos y la preparamos para ti.'));
     var f=el('form','fm');f.noValidate=true;
     function field(id,label,type,ac,ph){var d=el('div');var l=el('label',null,label);l.htmlFor=id;var i=el('input');i.id=id;i.type=type;i.name=id;i.autocomplete=ac;if(ph)i.placeholder=ph;i.required=true;var e=el('div','err');e.id=id+'-e';i.setAttribute('aria-describedby',e.id);d.appendChild(l);d.appendChild(i);d.appendChild(e);return d}
-    var two=el('div','two');two.appendChild(field('f-nom','Nombre','text','given-name','Tu nombre'));two.appendChild(field('f-ape','Apellido','text','family-name','Tu apellido'));f.appendChild(two);
+    f.appendChild(field('f-nom','Nombre','text','given-name','Tu nombre'));
     f.appendChild(field('f-mail','Correo electrónico','email','email','tucorreo@ejemplo.com'));
-    var dc=el('div');var lc=el('label',null,'País');lc.htmlFor='f-pais';var sel=el('select');sel.id='f-pais';sel.name='pais';sel.autocomplete='country-name';
     var qc=(function(){var m={co:'co',mx:'mx',ar:'ar',cl:'cl',pe:'pe',es:'es',lat:'',otro:'otro'};return m[ctx.paisKey]||''})();
-    var o0=el('option',null,'Selecciona tu país');o0.value='';sel.appendChild(o0);
-    CTRY.forEach(function(c){var o=el('option',null,c[1]);o.value=c[0];if(c[0]===qc)o.selected=true;sel.appendChild(o)});
-    var ec=el('div','err');ec.id='f-pais-e';sel.setAttribute('aria-describedby','f-pais-e');dc.appendChild(lc);dc.appendChild(sel);dc.appendChild(ec);f.appendChild(dc);
-    var dw=el('div');var lw=el('label',null,'WhatsApp');lw.htmlFor='f-wa';var ph=el('div','phone');var pre=el('span','pre','+');pre.setAttribute('aria-hidden','true');var wi=el('input');wi.id='f-wa';wi.type='tel';wi.name='whatsapp';wi.autocomplete='tel-national';wi.inputMode='tel';wi.placeholder='Tu número de WhatsApp';wi.required=true;wi.style.minWidth='0';var ew=el('div','err');ew.id='f-wa-e';wi.setAttribute('aria-describedby','ew');wi.setAttribute('aria-describedby','f-wa-e');ph.appendChild(pre);ph.appendChild(wi);dw.appendChild(lw);dw.appendChild(ph);dw.appendChild(ew);f.appendChild(dw);
-    function dial(){var c=CTRY.filter(function(x){return x[0]===sel.value})[0];return c?c[2]:''}
-    function setPre(){var d=dial();pre.textContent=d?'+'+d:'+'}
-    sel.addEventListener('change',setPre);setPre();
+    var dw=el('div');var lw=el('label',null,'WhatsApp');lw.htmlFor='f-wa';var ph=el('div','phone');
+    var sel=el('select');sel.id='f-pais';sel.name='pais';sel.autocomplete='country-name';sel.setAttribute('aria-label','País y código de WhatsApp');
+    var o0=el('option',null,'País');o0.value='';sel.appendChild(o0);
+    CTRY.forEach(function(c){var o=el('option',null,c[2]?c[1]+' +'+c[2]:c[1]);o.value=c[0];if(c[0]===qc)o.selected=true;sel.appendChild(o)});
+    var wi=el('input');wi.id='f-wa';wi.type='tel';wi.name='whatsapp';wi.autocomplete='tel-national';wi.inputMode='tel';wi.placeholder='Tu número';wi.required=true;
+    var ew=el('div','err');ew.id='f-wa-e';wi.setAttribute('aria-describedby','f-wa-e');
+    ph.appendChild(sel);ph.appendChild(wi);dw.appendChild(lw);dw.appendChild(ph);dw.appendChild(ew);f.appendChild(dw);
     var cw=el('label','chk');var cb=el('input');cb.type='checkbox';cb.id='f-ok';cw.appendChild(cb);cw.appendChild(el('span',null,'Acepto recibir mi guía y mensajes relacionados por correo y WhatsApp. Puedo darme de baja cuando quiera.'));
     var ek=el('div','err');ek.id='f-ok-e';f.appendChild(cw);f.appendChild(ek);
     var act=el('div','fm-actions');var go=el('button','btn','Preparar mi guía');go.type='submit';var cn=el('button','btn ghost','Ahora no');cn.type='button';act.appendChild(go);act.appendChild(cn);f.appendChild(act);
@@ -624,19 +623,20 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
     document.addEventListener('keydown',onKey);cn.addEventListener('click',close);
     setTimeout(function(){var n=document.getElementById('f-nom');if(n)n.focus()},60);
     function bad(id,msg){var i=document.getElementById(id),e=document.getElementById(id+'-e');if(i)i.classList.toggle('bad',!!msg);e.textContent=msg||'';e.classList.toggle('on',!!msg);return !!msg}
+    function clr(e){var t=e.target;if(!t||!t.id)return;var er=document.getElementById(t.id+'-e');if(t.classList)t.classList.remove('bad');if(er){er.textContent='';er.classList.remove('on')}if(t===cb){ek.textContent='';ek.classList.remove('on')}}
+    f.addEventListener('input',clr);f.addEventListener('change',clr);
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var nom=document.getElementById('f-nom').value.trim(),ape=document.getElementById('f-ape').value.trim(),mail=document.getElementById('f-mail').value.trim(),pais=sel.value,wa=wi.value.replace(/[\s().-]/g,'');
+      var nom=document.getElementById('f-nom').value.trim(),mail=document.getElementById('f-mail').value.trim(),pais=sel.value,wa=wi.value.replace(/[\s().-]/g,'');
       var errs=[];
       errs.push(bad('f-nom',nom.length<2?'Escribe tu nombre.':''));
-      errs.push(bad('f-ape',ape.length<2?'Escribe tu apellido.':''));
       errs.push(bad('f-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?'':'Escribe un correo válido, por ejemplo nombre@correo.com.'));
-      errs.push(bad('f-pais',pais?'':'Selecciona tu país.'));
-      errs.push(bad('f-wa',/^\d{6,14}$/.test(wa)?'':'Escribe solo los números de tu WhatsApp, sin el código del país.'));
+      var wmsg=!pais?'Selecciona tu país.':(/^\d{6,14}$/.test(wa)?'':'Escribe solo los números de tu WhatsApp, sin el código del país.');
+      errs.push(bad('f-wa',wmsg));sel.classList.toggle('bad',!pais);
       var okc=cb.checked;ek.textContent=okc?'':'Para enviarte la guía necesitamos tu autorización.';ek.classList.toggle('on',!okc);
-      if(errs.some(Boolean)||!okc){var first=f.querySelector('.bad');if(first)first.focus();else cb.focus();return}
+      if(errs.some(Boolean)||!okc){var first=f.querySelector('input.bad,select.bad');if(first)first.focus();else cb.focus();return}
       var c=CTRY.filter(function(x){return x[0]===pais})[0];
-      var lead={nombre:cap(nom),apellido:cap(ape),correo:mail.toLowerCase(),pais:c[1],whatsapp:(c[2]?'+'+c[2]:'')+wa,consentimiento:true,fecha:new Date().toISOString(),resultado:ctx};
+      var lead={nombre:cap(nom),correo:mail.toLowerCase(),pais:c[1],whatsapp:(c[2]?'+'+c[2]:'')+wa,consentimiento:true,fecha:new Date().toISOString(),resultado:ctx};
       sendLead(lead);close();guideLoading(lead);
     });
   }
