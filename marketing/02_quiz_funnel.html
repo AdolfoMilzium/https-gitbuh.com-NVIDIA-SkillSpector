@@ -108,7 +108,7 @@ svg text{font-family:var(--body)}
 .tx{fill:var(--muted);font-size:11.5px} .tx2{fill:var(--muted);font-size:10.5px}
 .tv{fill:#fff;font-size:12px;font-weight:700}
 .tl{fill:var(--soft);font-size:12px}
-.t-teal{fill:var(--teal);font-size:12px;font-weight:900} .t-blue{fill:var(--blue);font-size:12px;font-weight:900}
+.t-gold{fill:var(--gold2);font-size:11.5px;font-weight:900} .t-teal{fill:var(--teal);font-size:12px;font-weight:900} .t-blue{fill:var(--blue);font-size:12px;font-weight:900}
 .f-gold{fill:url(#gGold)} .f-teal{fill:url(#gTeal)} .f-blue{fill:url(#gBlue)} .f-bad{fill:url(#gBad)} .f-dim{fill:url(#gDim)} .f-track{fill:rgba(255,255,255,.07)}
 .s-gold{stroke:var(--gold)} .s-teal{stroke:var(--teal)} .s-blue{stroke:var(--blue)}
 .hi{stroke:#fff;stroke-width:2}
@@ -118,6 +118,15 @@ svg text{font-family:var(--body)}
 .draw{stroke-dasharray:1;animation:drawl 1.3s ease-out both}
 .pt{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
 .glow{filter:drop-shadow(0 0 5px rgba(224,185,74,.55))}
+
+.phases{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ph{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.ph:first-child{border-top:0}
+.ph i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-size:.78rem;font-weight:800;border:1px solid var(--lineGold);color:var(--gold2)}
+.ph b{display:block;font-size:.98rem}
+.ph span{font-size:.88rem;color:var(--muted)}
+.ph.now{background:linear-gradient(90deg,rgba(224,185,74,.16),rgba(224,185,74,.03));}
+.ph.now i{background:var(--gold);color:var(--onGold);border-color:var(--gold)}
 
 /* resultado */
 .res{display:grid;gap:20px}
@@ -282,6 +291,34 @@ svg text{font-family:var(--body)}
         s.appendChild(delay(S('rect',{x:x0,y:yy,width:w,height:17,rx:8.5,'class':'bx f-'+p[1]}),i*2+p[2]));
         text(s,x0+w+6,yy+13,fmt(o.v,o.d==null?0:o.d)+' · '+o.t,'tv')})});
     return s}
+  function hypeDP(label){
+    var W=380,H=276,s=svg(W,H,label),base=188;
+    s.appendChild(S('rect',{x:226,y:26,width:116,height:base-26,rx:10,fill:'rgba(224,185,74,.10)',stroke:'rgba(224,185,74,.4)','stroke-dasharray':'4 3'}));
+    text(s,284,42,'Ventana de','t-gold','middle');text(s,284,55,'oportunidad','t-gold','middle');
+    s.appendChild(S('line',{x1:26,y1:base,x2:372,y2:base,'class':'ax'}));
+    s.appendChild(S('line',{x1:26,y1:14,x2:26,y2:base,'class':'ax'}));
+    var yl=text(s,12,100,'Expectativas','tx','middle');yl.setAttribute('transform','rotate(-90 12 100)');
+    s.appendChild(S('path',{d:'M26,186 C46,186 66,42 104,42 C144,42 152,168 192,168 C226,168 236,116 268,110 C295,104 315,102 366,102',fill:'none','class':'draw s-gold glow','stroke-width':3.5,pathLength:1,'stroke-linecap':'round'}));
+    [[38,'Detonante'],[104,'Pico de\nexpectativas\ninfladas'],[192,'Valle de la\ndesilusión'],[268,'Pendiente de\niluminación'],[338,'Meseta de\nproductividad']].forEach(function(p){
+      s.appendChild(S('line',{x1:p[0],y1:base,x2:p[0],y2:base+5,'class':'ax'}));
+      p[1].split('\n').forEach(function(l,i){text(s,p[0],base+18+i*12.5,l,'tx2','middle')})});
+    text(s,104,26,'"Dinero fácil"','t-teal','middle');
+    s.appendChild(delay(S('circle',{cx:268,cy:110,r:7.5,'class':'pt f-gold glow'}),0,1.1));
+    s.appendChild(S('line',{x1:268,y1:100,x2:268,y2:90,stroke:'rgba(255,255,255,.5)','stroke-width':1}));
+    text(s,268,72,'Economía de creadores','tv','middle');text(s,268,85,'en Latinoamérica (hoy)','tv','middle');
+    return s}
+  function phases(list,now){var g=el('div','phases rise');g.style.setProperty('--d','.3s');list.forEach(function(x,i){var r=el('div','ph'+(i===now?' now':''));r.appendChild(el('i',null,String(i+1)));var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));r.appendChild(d);g.appendChild(r)});return g}
+  function growthChart(series,label){
+    var W=380,H=262,px0=44,px1=352,py0=16,py1=200,xmin=2023,xmax=2033,ymax=1000,s=svg(W,H,label);
+    function X(v){return px0+(v-xmin)/(xmax-xmin)*(px1-px0)}function Y(v){return py1-v/ymax*(py1-py0)}
+    [0,250,500,750,1000].forEach(function(t){s.appendChild(S('line',{x1:px0,y1:Y(t),x2:px1,y2:Y(t),'class':'ax'}));text(s,px0-6,Y(t)+4,String(t),'tx','end')});
+    [2023,2025,2027,2029,2031,2033].forEach(function(v){text(s,X(v),py1+18,String(v),'tl','middle')});
+    series.forEach(function(se,si){var pts=[];for(var y=se.y0;y<=se.y1;y++)pts.push(X(y)+','+Y(100*Math.pow(se.m,(y-se.y0)/(se.y1-se.y0))));
+      s.appendChild(S('polyline',{points:pts.join(' '),fill:'none','class':'draw s-'+se.c,'stroke-width':3,pathLength:1,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      s.appendChild(delay(S('circle',{cx:X(se.y0),cy:Y(100),r:4.5,'class':'pt f-'+se.c}),0,.3));
+      s.appendChild(delay(S('circle',{cx:X(se.y1),cy:Y(100*se.m),r:5.5,'class':'pt f-'+se.c+' glow'}),0,.9+si*.2));
+      text(s,X(se.y1)+(se.y1>=2033?4:0),Y(100*se.m)-11,se.t,'tv',se.y1>=2033?'end':'middle')});
+    return s}
   function lineChart(series,xmin,xmax,ymax,xt,label){
     var W=380,H=230,px0=38,px1=352,py0=16,py1=186,s=svg(W,H,label);
     function X(v){return px0+(v-xmin)/(xmax-xmin)*(px1-px0)}function Y(v){return py1-v/ymax*(py1-py0)}
@@ -343,31 +380,37 @@ svg text{font-family:var(--body)}
      c.appendChild(stats([['50 M','creadores en el mundo, con un crecimiento esperado de 10 % a 20 % anual durante cinco años (Goldman Sachs)'],['~14 %','crecimiento anual estimado de la economía de creadores entre 2022 y 2027 (Goldman Sachs)']]));
      c.appendChild(mean('El conocimiento empaquetado en productos digitales ya es una economía de cientos de miles de millones de dólares, y se proyecta que casi se duplique. Entrar hoy es entrar a un mercado que todavía se está expandiendo.'));
      c.appendChild(el('p','disc','Proyección de una firma de inversión. Que el mercado crezca no garantiza resultados individuales: según Goldman Sachs, alrededor del 4 % de los creadores gana más de USD 100.000 al año. La diferencia la marcan el nicho, la promesa y la constancia.'));return c},
-   /* 2 · curva de Gartner + gasto en IA */
+   /* 2 · curva de sobreexpectación aplicada al producto digital + curvas de crecimiento */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'La IA pasó el hype y entra en la etapa de uso productivo'));
-     c.appendChild(el('p','lead','La curva de Gartner mide el ciclo de expectativas de una tecnología. La IA generativa ya dejó atrás su pico de expectativas, y aun así el gasto mundial en IA se proyecta en máximos históricos.'));
-     c.appendChild(hero('+49,5 %','crecimiento proyectado del gasto mundial en IA en 2026, de USD 1,79 a 2,67 billones (Gartner, septiembre de 2026).'));
-     c.appendChild(box('La curva de Gartner: dónde está hoy la IA',hype('Ciclo de sobreexpectación de Gartner con la IA generativa en el valle y los agentes de IA cerca del pico'),
-       'Gartner, ciclo de sobreexpectación (Hype Cycle). IA generativa en el valle de la desilusión: Hype Cycle de IA Generativa 2025 y Gartner Insights (junio de 2025). Agentes de IA cerca del pico: Hype Cycle de IA 2025, según prensa especializada. La forma de la curva es esquemática y no pude confirmar las posiciones exactas de la edición 2026.',null,1));
-     c.appendChild(box('Gasto mundial en IA (billones de USD)',vbar([
-       {l:'2025',v:1.79,c:'gold'},{l:'2026\n(proyección)',v:2.67,c:'teal'}],0,3,[0,1,2,3],'Gasto mundial en IA en 2025 y proyección para 2026','',2),
-       'Gartner, pronóstico de gasto mundial en IA (16 de septiembre de 2026). Las cifras se revisan entre ediciones. Gartner también indica que el gasto en IA generativa sigue creciendo mientras la tecnología está en el valle de la desilusión.',null,2));
-     c.appendChild(stats([['USD 644 mil M','gasto en IA generativa estimado por Gartner para 2025, un 76,4 % más que en 2024 (pronóstico de marzo de 2025)']]));
-     c.appendChild(mean('La curva de Gartner mide tecnologías, no tu negocio. Lo que muestra para la IA es que pasó la etapa de la novedad y entra en la de la adopción útil. Ahí gana quien la usa con método: criterio propio, ejemplos reales y verificación. La IA ya redujo el costo y el tiempo de producir; lo que falta es saber qué crear.'));
-     c.appendChild(el('p','disc','Gartner es una fuente independiente sobre tecnología. No evalúa el negocio de los productos digitales ni garantiza resultados para una persona en particular.'));return c},
+     c.appendChild(el('h2',null,'La curva de la sobreexpectación: el producto digital entra en su etapa de crecimiento'));
+     c.appendChild(el('p','lead','Todo mercado nuevo pasa por una curva: entusiasmo, ajuste y crecimiento sostenido. Esta es esa curva aplicada al producto digital, y debajo las proyecciones que la respaldan.'));
+     c.appendChild(hero('×2 a ×9','veces que se proyecta que crezca cada mercado: de casi el doble en la economía global de creadores a nueve veces en Latinoamérica.'));
+     c.appendChild(box('El ciclo de la sobreexpectación aplicado al producto digital',hypeDP('Curva de sobreexpectación del producto digital con la economía de creadores de Latinoamérica en la pendiente de iluminación'),
+       'Gráfico de elaboración propia, con el estilo del ciclo de sobreexpectación (Hype Cycle) de Gartner. No es una ubicación publicada por Gartner, que no publica en abierto una posición para esta categoría. La ubicación de la economía de creadores en Latinoamérica es una lectura orientativa basada en las proyecciones de crecimiento (×9 hacia 2033) y en la descripción de Hotmart de un mercado que entra en fase de escala.',null,1));
+     c.appendChild(phases([
+       ['Detonante','Aparecen las plataformas y los primeros creadores que venden lo que saben.'],
+       ['Pico de expectativas infladas','Entran muchos atraídos por promesas de dinero fácil.'],
+       ['Valle de la desilusión','Se retiran quienes esperaban resultados rápidos y queda quien entrega valor real.'],
+       ['Pendiente de iluminación','El mercado aprende qué funciona: un nicho claro, validación y método. Aquí se abre la ventana de oportunidad.'],
+       ['Meseta de productividad','Mercado establecido, con reglas claras y beneficios para quienes lo hacen bien.']],3));
+     c.appendChild(box('Curvas de crecimiento proyectado (índice, año base = 100)',growthChart([
+       {c:'gold',y0:2024,y1:2033,m:9,t:'×9 en 2033'},{c:'teal',y0:2023,y1:2027,m:1.92,t:'×1,9'},{c:'blue',y0:2025,y1:2031,m:2.05,t:'×2'}],'Curvas de crecimiento proyectado de la economía de creadores en Latinoamérica y global, y del e-learning mundial'),
+       'Hotmart (economía de creadores hispanohablante de Latinoamérica, ×9 hacia 2033), Goldman Sachs (economía global de creadores, de unos 250 a unos 480 mil millones de dólares entre 2023 y 2027) y Arizton (e-learning mundial, de 325 a 665 mil millones entre 2025 y 2031). Cada curva une la cifra inicial y la final publicadas con un crecimiento anual constante. Las definiciones y los plazos son distintos: compara las formas, no los valores.',[['gold','Creadores en Latinoamérica (Hotmart)'],['teal','Creadores global (Goldman Sachs)'],['blue','E-learning mundial (Arizton)']],2));
+     c.appendChild(mean('El ruido de las promesas de dinero fácil ya no es lo que mueve este mercado: hoy premia a quien aporta método, un nicho claro y un producto validado. Y las proyecciones dicen que el crecimiento sigue. Llegar en esta etapa es llegar cuando ya se sabe qué funciona.'));
+     c.appendChild(el('p','disc','La ubicación en la curva es una lectura orientativa, no un dato medido. Las proyecciones vienen de una firma de inversión, una firma de investigación y una plataforma del sector (parte interesada). Describen mercados, no lo que ganará una persona en particular: los resultados dependen de tu tema, tu oferta y tu constancia.'));return c},
    /* 3 · demanda de aprender */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'La demanda por aprender online se duplica, y en IA se dispara'));
-     c.appendChild(el('p','lead','Tres firmas proyectan que el mercado mundial de educación digital se duplica o más en pocos años. En Latinoamérica, las matrículas en cursos de IA crecieron más que en cualquier otra región.'));
-     c.appendChild(hero('+425 %','matrículas en cursos de IA generativa en Latinoamérica en un año: la mayor alza de cualquier región (Coursera, Global Skills Report 2025).',true));
+     c.appendChild(el('h2',null,'La demanda por aprender online se duplica'));
+     c.appendChild(el('p','lead','Tres firmas proyectan que el mercado mundial de educación digital se duplica o más en pocos años, y Latinoamérica crece en la misma dirección.'));
+     c.appendChild(hero('×2 a ×2,8','veces que se proyecta que crezca el mercado mundial de e-learning según tres firmas, con horizontes entre 2030 y 2034.'));
      c.appendChild(box('Mercado mundial de e-learning: hoy y proyección (USD miles de millones)',pairbar([
        {l:'Arizton',a:{v:325,t:'2025'},b:{v:665,t:'2031'}},{l:'Grand View\nResearch',a:{v:299.7,t:'2024'},b:{v:842.6,t:'2030'}},{l:'IMARC',a:{v:369.7,t:'2025'},b:{v:731.8,t:'2034'}}],900,'Mercado mundial de e-learning actual y proyectado según tres firmas'),
        'Arizton, Grand View Research (citada por Hopp) e IMARC (vía Research and Markets). Cada firma define distinto el alcance y usa un horizonte distinto. Algunas fuentes son páginas comerciales: tómalas como orientación.',[['gold','Año base'],['teal','Proyección']],1));
      c.appendChild(box('E-learning en Latinoamérica (USD miles de millones)',vbar([
        {l:'2024',v:30.5,c:'gold'},{l:'2030\n(proyección)',v:52.1,c:'teal'}],0,60,[0,20,40,60],'Mercado de e-learning en Latinoamérica 2024 y proyección 2030','',1),
        'Research and Markets (vía BusinessWire, octubre de 2025): crecimiento cercano a 9,3 % anual.',null,2));
-     c.appendChild(mean('La gente ya está pagando por aprender, y quiere aprender IA. Un producto digital que enseña algo concreto y útil se apoya en una demanda que crece en todo el mundo y más rápido en Latinoamérica.'));
+     c.appendChild(stats([['+425 %','matrículas en cursos de IA generativa en Latinoamérica en un año: la mayor alza de cualquier región (Coursera, 2025)']]));
+     c.appendChild(mean('La gente ya está pagando por aprender. Un producto digital que enseña algo concreto y útil se apoya en una demanda que crece en todo el mundo y se acelera en Latinoamérica.'));
      c.appendChild(el('p','disc','Cifras de informes de mercado y del Global Skills Report 2025 de Coursera. La demanda de aprendizaje no equivale a ingresos para un autor individual.'));return c},
    /* 4 · Latinoamérica: creadores */
    function(){var c=el('div','data'),k=country();
@@ -399,12 +442,12 @@ svg text{font-family:var(--body)}
    /* 6 · por qué ahora */
    function(){var c=el('div','data');
      c.appendChild(el('h2',null,'Por qué ahora: todas las curvas apuntan hacia arriba'));
-     c.appendChild(el('p','lead','Resumen de lo que viste: la IA abarata la producción, la demanda de aprender crece y los compradores ya están en toda la región. Estas son las proyecciones de crecimiento de cada segmento.'));
-     c.appendChild(hero('6 de 6','proyecciones de crecimiento que viste apuntan hacia arriba: gasto en IA, economía de creadores global y regional, e-learning mundial y regional, y plataformas de productos digitales.'));
+     c.appendChild(el('p','lead','Resumen de lo que viste: producir es cada vez más barato y rápido, la demanda de aprender crece y los compradores ya están en toda la región. Estas son las proyecciones de crecimiento de cada segmento.'));
+     c.appendChild(hero('5 de 5','proyecciones de crecimiento que viste apuntan hacia arriba: economía de creadores global y regional, e-learning mundial y regional, y plataformas de productos digitales.'));
      c.appendChild(box('Crecimiento anual proyectado por segmento (%)',hbar([
-       {l:'Gasto mundial\nen IA (2026)',v:49.5,c:'gold'},{l:'Creadores en\nLatinoamérica',v:27,c:'teal',d:0},{l:'Creadores\nglobal',v:14,c:'teal',d:0},{l:'E-learning\nmundial',v:12.7,c:'blue'},{l:'Plataformas de\nproductos digitales',v:11.3,c:'blue'},{l:'E-learning en\nLatinoamérica',v:9.3,c:'blue'}],55,'Crecimiento anual proyectado de seis segmentos relacionados con el producto digital',' %'),
-       'Gartner (gasto en IA, crecimiento en 2026); Hotmart (creadores en Latinoamérica, hasta 2033); Goldman Sachs (creadores, 2022-2027); Arizton (e-learning mundial; otras firmas dan de 7,7 % a 19 %); Stratistics MRC; Research and Markets. Las métricas y los horizontes son distintos: es una comparación orientativa.',null,1));
-     c.appendChild(stats([['1','La IA reduce el costo y el tiempo de producir: lo que tomaba semanas de redacción y diseño hoy se avanza en días.'],['2','La demanda de aprender online crece, sobre todo en IA y en Latinoamérica.'],['3','Hay plataformas, compradores y un mercado de toda la región disponibles para un creador sin audiencia enorme.']]));
+       {l:'Creadores en\nLatinoamérica',v:27,c:'gold',d:0},{l:'Creadores\nglobal',v:14,c:'teal',d:0},{l:'E-learning\nmundial',v:12.7,c:'blue'},{l:'Plataformas de\nproductos digitales',v:11.3,c:'blue'},{l:'E-learning en\nLatinoamérica',v:9.3,c:'blue'}],55,'Crecimiento anual proyectado de cinco segmentos relacionados con el producto digital',' %'),
+       'Hotmart (creadores en Latinoamérica, hasta 2033); Goldman Sachs (creadores, 2022-2027); Arizton (e-learning mundial; otras firmas dan de 7,7 % a 19 %); Stratistics MRC; Research and Markets. Las métricas y los horizontes son distintos: es una comparación orientativa.',null,1));
+     c.appendChild(stats([['1','Producir es cada vez más barato y rápido: lo que tomaba semanas de redacción y diseño hoy se avanza en días.'],['2','La demanda de aprender online crece, sobre todo en IA y en Latinoamérica.'],['3','Hay plataformas, compradores y un mercado de toda la región disponibles para un creador sin audiencia enorme.']]));
      c.appendChild(mean('Es una oportunidad grande y creciente. El momento favorece a quien empieza con método: un problema concreto, una promesa clara y un producto sencillo que valide antes de escalar.'));
      c.appendChild(el('p','disc','Proyecciones de firmas de investigación y de plataformas del sector. Describen el crecimiento de los mercados, no lo que ganará una persona en particular: los resultados dependen de tu tema, tu oferta y tu constancia.'));return c}
   ];
@@ -426,7 +469,7 @@ svg text{font-family:var(--body)}
     clear();var d=el('div','intro');
     d.appendChild(el('p','eyebrow rise','Test gratuito · 3 minutos'));
     var h=el('h1','rise');h.style.setProperty('--d','.08s');h.appendChild(document.createTextNode('¿Qué producto digital deberías crear '));h.appendChild(el('span','gt','primero'));h.appendChild(document.createTextNode('?'));d.appendChild(h);
-    var l=el('p','lead rise','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos reales sobre la oportunidad del producto digital: economía de creadores, educación online e IA, en el mundo y en Latinoamérica.');l.style.setProperty('--d','.16s');d.appendChild(l);
+    var l=el('p','lead rise','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos reales sobre la oportunidad del producto digital: economía de creadores y educación online, en el mundo y en Latinoamérica.');l.style.setProperty('--d','.16s');d.appendChild(l);
     var f=el('div','facts rise');f.style.setProperty('--d','.24s');[['16','preguntas'],['6','datos con gráficos'],['0','promesas de ingresos']].forEach(function(x){var c=el('div','fact');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));f.appendChild(c)});d.appendChild(f);
     var b=el('button','btn rise','Empezar el test');b.style.setProperty('--d','.32s');b.type='button';b.addEventListener('click',function(){pos=0;ans=[];show()});d.appendChild(b);
     d.appendChild(el('p','hint','Tus respuestas sirven para armar tu resultado. En este prototipo no se guardan ni se envían.'));
