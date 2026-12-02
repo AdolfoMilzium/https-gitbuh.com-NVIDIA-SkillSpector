@@ -1,0 +1,189 @@
+<title>Test de Producto Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Concepto: quiz de una pregunta por pantalla, mobile-first. Identidad del ebook (azul noche + dorado). Tras la última pregunta, resultado personalizado por perfil x freno x ritmo. */
+:root{
+  --bg:#f2f4f9; --panel:#ffffff; --panel2:#e9edf5; --fg:#141a2b; --muted:#5a6580; --line:#d3d9e6;
+  --gold:#8f6b0f; --goldSoft:#f3e7c3; --onGold:#ffffff; --blue:#2447d6; --good:#0b7a68; --goodSoft:#d5f0ea; --bad:#b2402f; --badSoft:#f8dcd6;
+  --display:'Unbounded','Trebuchet MS',sans-serif; --body:'Lato','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#080b13; --panel:#10151f; --panel2:#171e2c; --fg:#eef1f8; --muted:#97a2bb; --line:#27304a;
+  --gold:#e0b94a; --goldSoft:#2a2410; --onGold:#14110a; --blue:#7d9bff; --good:#3dd6be; --goodSoft:#0d2b27; --bad:#ff8272; --badSoft:#33171a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#080b13; --panel:#10151f; --panel2:#171e2c; --fg:#eef1f8; --muted:#97a2bb; --line:#27304a;
+  --gold:#e0b94a; --goldSoft:#2a2410; --onGold:#14110a; --blue:#7d9bff; --good:#3dd6be; --goodSoft:#0d2b27; --bad:#ff8272; --badSoft:#33171a; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding-block:24px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.18em;color:var(--gold)}
+.proto{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--goldSoft);color:var(--gold)}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--gold)}
+.muted{color:var(--muted)}
+
+/* intro */
+.intro{display:grid;gap:20px;padding-top:8px}
+.intro h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800}
+.intro h1 span{color:var(--gold)}
+.intro .lead{color:var(--muted);font-size:1.08rem;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:.88rem}
+.btn{font:inherit;font-weight:900;font-size:1.02rem;padding:15px 26px;border-radius:12px;border:0;background:var(--gold);color:var(--onGold);cursor:pointer;justify-self:start;text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--panel2);color:var(--fg);border:1px solid var(--line);font-weight:700;font-size:.92rem;padding:10px 16px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{font-size:.86rem;color:var(--muted)}
+
+/* pregunta */
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .35s}
+.prog span{font-weight:900;font-size:.86rem;color:var(--muted);min-width:3.2em;text-align:right}
+.q h2{font-size:clamp(1.25rem,4.6vw,1.75rem);font-weight:800;margin-bottom:8px}
+.q .sub{color:var(--muted);margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;padding:16px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;font-weight:700;font-size:1rem;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.opt:hover{border-color:var(--gold)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--goldSoft)}
+.opt .k{font-family:var(--display);font-size:.78rem;color:var(--gold);padding-top:3px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;align-items:center}
+
+/* resultado */
+.res{display:grid;gap:20px}
+.badge{font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.res h1{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800}
+.res .desc{font-size:1.08rem;color:var(--muted);max-width:56ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;min-width:0}
+.card h3{font-size:1rem;font-weight:600}
+.card ul{margin:0;padding-left:1.15rem;display:grid;gap:7px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .l{font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-weight:900;margin-top:2px}
+.honest{border-color:var(--bad);background:var(--badSoft)}
+.honest h3{color:var(--bad)}
+.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.vid{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
+.vid .play{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--onGold);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.vid b{display:block}
+.toast{font-size:.9rem;font-weight:700;color:var(--gold);min-height:1.4em}
+.fine{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="top"><span class="brand">MILZIUM</span><span class="proto">Prototipo</span></div>
+  <div id="app" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  var PROFILES={
+    experto:{name:'El Experto Invisible',
+      desc:'Sabes hacer algo bien y otras personas ya te piden ayuda. Lo que te falta no es conocimiento: es un método para empaquetarlo y publicarlo sin perder tu voz.',
+      need:'Estás un paso adelante de la persona a la que ayudas, y ese paso es tu producto. No necesitas ser la mayor autoridad ni tener miles de seguidores para empezar.',
+      plan:['Haz tu inventario de habilidades en 20 minutos (Paso 1).','Elige un solo problema, para una sola persona, con un resultado claro.','Habla con 5 personas de tu entorno antes de escribir una sola página.']},
+    creador:{name:'El Creador en Marcha',
+      desc:'Ya tienes una audiencia o una marca personal. Te falta un producto propio que convierta esa atención en algo tuyo, validado antes de producirlo.',
+      need:'Tu audiencia es tu ventaja, pero lo primero es validar. Un producto bien hecho para un problema que nadie tiene se queda sin vender.',
+      plan:['Detecta las 3 preguntas que tu audiencia repite más.','Valida la promesa con una encuesta corta en tus historias.','Pasa rápido por los Pasos 1 y 2, y enfoca tu energía en el Paso 5.']},
+    explorador:{name:'El Explorador Curioso',
+      desc:'Te interesan los productos digitales y la IA, pero todavía no tienes claro qué ofrecer. Hay demasiadas opciones y ningún punto de partida.',
+      need:'No elijas el formato; elige el problema. Primero descubres qué sabes y qué le duele a otros, y después decides si es un ebook, una plantilla o un curso corto.',
+      plan:['Responde las 5 preguntas del ejercicio de inventario (Paso 1).','Anota 5 problemas posibles y revisa si otras personas ya pagan por algo parecido.','Elige uno solo y escríbelo en una frase: "Yo ayudo a ___ a lograr ___".']},
+    extra:{name:'El Buscador de Ingreso Extra',
+      desc:'Necesitas un ingreso complementario y quieres avanzar con orden. Es un objetivo legítimo, y se construye con un proceso y no con una fórmula.',
+      need:'Un primer producto se construye con pruebas pequeñas y ajustes semanales. Nadie puede garantizar una primera venta ni un plazo, pero sí puedes avanzar sin invertir dinero antes de validar.',
+      plan:['Empieza con herramientas gratuitas: tu inversión principal es el tiempo.','Valida primero con 5 conversaciones reales.','Mide 30 días y ajusta una sola variable a la vez.']}
+  };
+  var BLOCK={
+    empezar:{n:'No saber por dónde empezar',vid:['Video 1 · Elegir el problema que vale la pena resolver','https://www.youtube.com/watch?v=DRIvjaEL3kA'],tip:'Tu mejor primer paso es elegir bien el problema, antes de pensar en formato, portada o plataforma.'},
+    impostor:{n:'Sentir que no eres suficiente experto/a',vid:['Video 1 · Elegir el problema que vale la pena resolver','https://www.youtube.com/watch?v=DRIvjaEL3kA'],tip:'No necesitas ser el mayor experto. Necesitas haber obtenido un resultado, aunque sea pequeño, y poder explicarlo con ejemplos propios.'},
+    contenido:{n:'No saber cómo crear el contenido',vid:['Video 2 · De brief a capítulo con IA','https://www.youtube.com/watch?v=YmI7HV5pie8'],tip:'La IA hace el borrador y tú pones tu experiencia. Empieza por un brief corto y avanza un capítulo a la vez.'},
+    tecnica:{n:'La parte técnica: portada, plataforma y pagos',vid:['Video 4 · Publica tu producto y haz tu compra de prueba','https://www.youtube.com/watch?v=9yLA9joG0Ic'],tip:'Son pasos concretos y repetibles. Una compra de prueba antes de compartir tu enlace te ahorra la mayoría de los sustos.'},
+    mercado:{n:'El miedo a que nadie compre',vid:['Video 5 · Tu primer Reel con llamado a la acción','https://www.youtube.com/watch?v=obSCt7R7ilg'],tip:'Valida antes de producir y muestra tu producto con contenido constante. Si no hay ventas, el dato también es información.'},
+    tiempo:{n:'La falta de tiempo',vid:['Video 0 · Recorrido completo y plan de 30 días','https://www.youtube.com/watch?v=UqtRQyg6QYk'],tip:'El plan va por semanas y lo importante es el orden, no la velocidad. Adáptalo a tus horas reales.'}
+  };
+  var Q=[
+   {t:'¿Cuál describe mejor tu situación hoy?',o:[
+     ['Trabajo en una empresa (empleado/a)',{experto:2,extra:1}],['Soy independiente o freelancer',{experto:2,creador:1}],['Tengo un negocio o una marca personal',{creador:3}],['Estoy buscando trabajo o estudiando',{extra:2,explorador:2}],['Otra situación',{explorador:1}]]},
+   {t:'¿Hay algo que sabes hacer bien y por lo que otras personas te piden ayuda?',o:[
+     ['Sí, tengo algo muy claro',{experto:3}],['Tengo varias ideas pero no sé cuál elegir',{experto:1,explorador:2,creador:1}],['Todavía no lo tengo claro',{explorador:3,extra:1}]]},
+   {t:'¿Cuánta audiencia tienes hoy entre redes, WhatsApp y clientes?',o:[
+     ['Casi ninguna',{experto:1,explorador:1,extra:1}],['Menos de 1.000 personas',{experto:1,creador:1}],['Entre 1.000 y 10.000',{creador:3}],['Más de 10.000',{creador:3}]]},
+   {t:'¿Has vendido algo digital antes, como un ebook, una plantilla o un curso?',o:[
+     ['Nunca',{explorador:1,experto:1}],['Lo intenté y no funcionó',{creador:1,experto:1}],['Sí, he vendido algo',{creador:2}],['Vendo con regularidad',{creador:3}]]},
+   {t:'¿Qué es lo que más quieres lograr?',o:[
+     ['Un ingreso extra',{extra:3}],['Construir algo propio con lo que sé',{experto:3}],['Monetizar mi audiencia',{creador:3}],['Aprender a usar la IA para algo útil',{explorador:3}]]},
+   {t:'¿Qué es lo que más te frena hoy?',block:true,o:[
+     ['No sé por dónde empezar',{},'empezar'],['Siento que no soy suficiente experto/a',{experto:1},'impostor'],['No sé cómo crear el contenido',{},'contenido'],['La parte técnica: portada, plataforma, pagos',{},'tecnica'],['Me da miedo que nadie compre',{creador:1},'mercado'],['No tengo tiempo',{},'tiempo']]},
+   {t:'¿Qué tanto usas herramientas de IA como ChatGPT, Claude o Gemini?',o:[
+     ['Nunca las he usado',{},'ia0'],['Las he probado alguna vez',{},'ia1'],['Las uso seguido',{},'ia2']]},
+   {t:'¿Cuánto tiempo puedes dedicar por semana?',o:[
+     ['Menos de 2 horas',{},'t0'],['Entre 2 y 5 horas',{},'t1'],['Entre 5 y 10 horas',{},'t2'],['Más de 10 horas',{},'t3']]},
+   {t:'¿Qué esperas lograr en los próximos 30 días?',o:[
+     ['Tener mi primer producto publicado',{experto:1,explorador:1},'pub'],['Validar si mi idea tiene demanda',{experto:1,creador:1},'val'],['Conseguir mis primeros clientes',{creador:2},'cli'],['Ganar dinero rápido y sin esfuerzo',{extra:2},'rapido']]}
+  ];
+  var RITMO={t0:'Ritmo suave: 1 paso cada semana y media',t1:'Ritmo constante: el plan estándar de 30 días',t2:'Ritmo ágil: puedes adelantar el Paso 2 en la semana 1',t3:'Ritmo intensivo: puedes cerrar el producto en 2 semanas'};
+  var NIVEL={ia0:'Empezarás desde cero con la IA, y la guía tiene los prompts listos',ia1:'Ya la probaste, ahora aprenderás a darle un brief claro',ia2:'Ya la usas, ahora la pondrás a trabajar con método'};
+
+  var app=document.getElementById('app'), step=-1, ans=[];
+  var ORDER=['experto','creador','explorador','extra'];
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function clear(){while(app.firstChild)app.removeChild(app.firstChild)}
+
+  function intro(){
+    clear();var d=el('div','intro');
+    d.appendChild(el('p','eyebrow','Test gratuito · 2 minutos'));
+    var h=el('h1');h.appendChild(document.createTextNode('¿Qué producto digital deberías crear '));var s=el('span',null,'primero');h.appendChild(s);h.appendChild(document.createTextNode('?'));d.appendChild(h);
+    d.appendChild(el('p','lead','Responde 9 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene, según el método de la guía "Tu primer producto digital con IA".'));
+    var f=el('div','facts');['9 preguntas','Resultado personalizado','Sin promesas de ingresos'].forEach(function(x){f.appendChild(el('span','fact',x))});d.appendChild(f);
+    var b=el('button','btn','Empezar el test');b.type='button';b.addEventListener('click',function(){step=0;ans=[];question()});d.appendChild(b);
+    d.appendChild(el('p','hint','Tus respuestas sirven para armar tu resultado. En este prototipo no se guardan ni se envían.'));
+    app.appendChild(d);b.focus({preventScroll:true});
+  }
+
+  function question(){
+    clear();var q=Q[step];var w=el('div','q');
+    var p=el('div','prog');var bar=el('div','bar');var i=el('i');i.style.width=((step)/Q.length*100)+'%';bar.appendChild(i);p.appendChild(bar);p.appendChild(el('span',null,(step+1)+' de '+Q.length));w.appendChild(p);
+    w.appendChild(el('h2',null,q.t));w.appendChild(el('p','sub','Elige la opción que más se parece a ti.'));
+    var o=el('div','opts');o.setAttribute('role','group');
+    q.o.forEach(function(op,idx){
+      var b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',ans[step]===idx?'true':'false');
+      b.appendChild(el('span','k',String.fromCharCode(65+idx)));b.appendChild(el('span',null,op[0]));
+      b.addEventListener('click',function(){ans[step]=idx;requestAnimationFrame(function(){setTimeout(next,160)});[].forEach.call(o.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')});
+      o.appendChild(b)});
+    w.appendChild(o);
+    var n=el('div','nav');var back=el('button','btn ghost','← Volver');back.type='button';back.addEventListener('click',function(){if(step===0){intro()}else{step--;question()}});n.appendChild(back);w.appendChild(n);
+    app.appendChild(w);window.scrollTo(0,0);
+  }
+  function next(){if(step<Q.length-1){step++;question()}else{result()}}
+
+  function result(){
+    var sc={experto:0,creador:0,explorador:0,extra:0},tags={},blk='empezar';
+    ans.forEach(function(idx,qi){var op=Q[qi].o[idx];var s=op[1]||{};for(var k in s)sc[k]+=s[k];if(op[2]){if(Q[qi].block)blk=op[2];else tags[op[2]]=1}});
+    var best=ORDER.reduce(function(a,b){return sc[b]>sc[a]?b:a},ORDER[0]);
+    var P=PROFILES[best],B=BLOCK[blk];
+    var rit=['t3','t2','t1','t0'].filter(function(t){return tags[t]})[0]||'t1';
+    var niv=['ia0','ia1','ia2'].filter(function(t){return tags[t]})[0]||'ia1';
+    clear();var r=el('div','res');
+    r.appendChild(el('p','badge','Tu perfil'));r.appendChild(el('h1',null,P.name));r.appendChild(el('p','desc',P.desc));
+    var cols=el('div','cols');
+    [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
+    if(tags.rapido){var h=el('div','card honest');h.appendChild(el('h3',null,'Una aclaración honesta'));h.appendChild(el('p',null,'Marcaste que esperas ganar dinero rápido y sin esfuerzo. Esta guía no promete eso: nadie puede garantizar una venta ni un plazo. Sí te da un proceso ordenado para construir un primer producto y medir en 30 días. Si eso es lo que buscas, sigue adelante.'));r.appendChild(h)}
+    var c1=el('div','card');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));r.appendChild(c1);
+    var c2=el('div','card');c2.appendChild(el('h3',null,'Tu primera semana'));var ul=el('ul');P.plan.forEach(function(x){ul.appendChild(el('li',null,x))});c2.appendChild(ul);r.appendChild(c2);
+    var c3=el('div','card next');c3.appendChild(el('h3',null,'Tu siguiente paso: mira este video'));
+    var a=el('a','vid');a.href=B.vid[1];a.target='_blank';a.rel='noopener';var pl=el('span','play','▶');pl.setAttribute('aria-hidden','true');a.appendChild(pl);var tx=el('span');tx.appendChild(el('b',null,B.vid[0]));tx.appendChild(el('span','muted','Dura menos de un minuto. Se abre en YouTube.'));a.appendChild(tx);c3.appendChild(a);
+    var cta=el('button','btn','Quiero la guía completa');cta.type='button';var ts=el('p','toast');cta.addEventListener('click',function(){ts.textContent='Aquí irá tu enlace de venta cuando lo conectemos.'});c3.appendChild(cta);c3.appendChild(ts);r.appendChild(c3);
+    var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
+    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
+    app.appendChild(r);window.scrollTo(0,0);
+  }
+  intro();
+})();
+</script>
