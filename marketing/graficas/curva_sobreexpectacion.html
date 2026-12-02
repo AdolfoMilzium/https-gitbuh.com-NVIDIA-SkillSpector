@@ -1,0 +1,79 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Curva de sobreexpectación</title>
+<style>
+@font-face{font-family:'Unbounded';font-weight:800;src:url('file:///tmp/claude-0/-home-user-https-gitbuh-com-NVIDIA-SkillSpector/61a2bca9-a3ad-5045-a1c6-0a9571db3d03/scratchpad/cover/Unbounded-800.ttf')}
+@font-face{font-family:'Lato';font-weight:400;src:url('file:///tmp/claude-0/-home-user-https-gitbuh-com-NVIDIA-SkillSpector/61a2bca9-a3ad-5045-a1c6-0a9571db3d03/scratchpad/videos/fuentes/Lato-Regular.ttf')}
+@font-face{font-family:'Lato';font-weight:700;src:url('file:///tmp/claude-0/-home-user-https-gitbuh-com-NVIDIA-SkillSpector/61a2bca9-a3ad-5045-a1c6-0a9571db3d03/scratchpad/videos/fuentes/Lato-Bold.ttf')}
+@font-face{font-family:'Lato';font-weight:900;src:url('file:///tmp/claude-0/-home-user-https-gitbuh-com-NVIDIA-SkillSpector/61a2bca9-a3ad-5045-a1c6-0a9571db3d03/scratchpad/videos/fuentes/Lato-Black.ttf')}
+*{margin:0;padding:0}
+html,body{width:1600px;height:1080px;background:#fff}
+body.dark{--bg:#060910;--panel:#10151f;--fg:#eef1f8;--muted:#9aa5bf;--line:#2b3550;--gold:#e0b94a;--gold2:#f6dc8a;--teal:#3dd6be;--tealD:#14997f;--box:#0e1422}
+body.light{--bg:#ffffff;--panel:#f3f5fa;--fg:#141a2b;--muted:#5a6580;--line:#cfd6e6;--gold:#a67c1a;--gold2:#8f6b0f;--teal:#0b7a68;--tealD:#0b7a68;--box:#f3f5fa}
+svg{display:block;background:var(--bg)}
+text{font-family:'Lato',sans-serif;fill:var(--fg)}
+.d{font-family:'Unbounded',sans-serif;font-weight:800}
+.m{fill:var(--muted)}
+.g{fill:var(--gold)} .g2{fill:var(--gold2)} .t{fill:var(--teal)}
+</style></head>
+<body class="dark">
+<svg id="s" width="1600" height="1080" viewBox="0 0 1600 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glowG" cx="0.1" cy="0" r="1"><stop offset="0" stop-color="#e0b94a" stop-opacity=".16"/><stop offset="1" stop-color="#e0b94a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold2)"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="1600" height="1080" fill="var(--bg)"/>
+  <rect id="glow" width="1100" height="700" fill="url(#glowG)"/>
+
+  <text x="70" y="70" class="g" font-size="20" font-weight="900" letter-spacing="4">MILZIUM · MERCADO DE PRODUCTOS DIGITALES</text>
+  <text x="70" y="128" class="d" font-size="40">El ebook es un mercado maduro y estable.</text>
+  <text x="70" y="182" class="d g" font-size="40">El producto digital sigue creciendo.</text>
+  <text x="70" y="226" class="m" font-size="24">Ciclo de sobreexpectación aplicado al ebook y al producto digital</text>
+
+  <!-- ejes -->
+  <line x1="110" y1="290" x2="110" y2="770" stroke="var(--line)" stroke-width="2"/>
+  <line x1="110" y1="770" x2="1520" y2="770" stroke="var(--line)" stroke-width="2"/>
+  <text transform="translate(66 530) rotate(-90)" text-anchor="middle" class="m" font-size="22">Expectativas</text>
+
+  <!-- curva -->
+  <path d="M110,768 C190,768 280,330 430,330 C590,330 640,708 800,708 C940,708 990,550 1120,520 C1230,498 1320,490 1500,490" fill="none" stroke="var(--gold)" stroke-width="12" opacity=".25" filter="url(#soft)"/>
+  <path d="M110,768 C190,768 280,330 430,330 C590,330 640,708 800,708 C940,708 990,550 1120,520 C1230,498 1320,490 1500,490" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- fases -->
+  <g font-size="22" text-anchor="middle" class="m">
+    <g stroke="var(--line)" stroke-width="2"><line x1="170" y1="770" x2="170" y2="780"/><line x1="430" y1="770" x2="430" y2="780"/><line x1="800" y1="770" x2="800" y2="780"/><line x1="1120" y1="770" x2="1120" y2="780"/><line x1="1400" y1="770" x2="1400" y2="780"/></g>
+    <text x="170" y="812" class="m">Detonante</text>
+    <text x="430" y="812" class="m">Pico de</text><text x="430" y="840" class="m">expectativas</text><text x="430" y="868" class="m">infladas</text>
+    <text x="800" y="812" class="m">Valle de la</text><text x="800" y="840" class="m">desilusión</text>
+    <text x="1120" y="812" class="m">Pendiente de</text><text x="1120" y="840" class="m">iluminación</text>
+    <text x="1400" y="812" class="m">Meseta de</text><text x="1400" y="840" class="m">productividad</text>
+  </g>
+  <text x="430" y="304" text-anchor="middle" class="t" font-size="24" font-weight="900">"Dinero fácil"</text>
+
+  <!-- producto digital en la pendiente -->
+  <rect x="740" y="300" width="380" height="150" rx="18" fill="var(--box)" stroke="var(--gold)" stroke-width="2.5"/>
+  <text x="764" y="338" class="g" font-size="17" font-weight="900" letter-spacing="2">PRODUCTO DIGITAL · LATAM</text>
+  <text x="764" y="378" class="d" font-size="26">En crecimiento</text>
+  <text x="764" y="414" class="m" font-size="21">Economía de creadores ×9 hacia 2033</text>
+  <text x="764" y="440" class="m" font-size="17">Proyección de Hotmart</text>
+  <line x1="1060" y1="450" x2="1112" y2="506" stroke="var(--gold)" stroke-width="2.5"/>
+  <circle cx="1120" cy="520" r="15" fill="var(--gold)"/><circle cx="1120" cy="520" r="26" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".5"/>
+
+  <!-- ebook en la meseta -->
+  <rect x="1160" y="300" width="400" height="150" rx="18" fill="var(--box)" stroke="var(--teal)" stroke-width="2.5"/>
+  <text x="1184" y="338" class="t" font-size="17" font-weight="900" letter-spacing="2">EBOOK DE CONSUMO</text>
+  <text x="1184" y="378" class="d" font-size="26">Maduro y estable</text>
+  <text x="1184" y="414" class="m" font-size="21">USD 15 a 22 mil M · crece 1 a 3 % al año</text>
+  <text x="1184" y="440" class="m" font-size="17">Mercado mundial 2025 · Bookwire 2025: +1,5 %</text>
+  <line x1="1400" y1="450" x2="1400" y2="476" stroke="var(--teal)" stroke-width="2.5"/>
+  <circle cx="1400" cy="491" r="15" fill="var(--teal)"/><circle cx="1400" cy="491" r="26" fill="none" stroke="var(--teal)" stroke-width="2" opacity=".5"/>
+
+  <!-- lectura -->
+  <rect x="70" y="900" width="1460" height="100" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="70" y="900" width="6" height="100" rx="3" fill="var(--gold)"/>
+  <text x="100" y="940" font-size="23" font-weight="700">Meseta de productividad: mercado establecido, con demanda comprobada y crecimiento bajo y estable.</text>
+  <text x="100" y="978" class="m" font-size="23">La oportunidad está en un problema específico y en los formatos y regiones que aún crecen, no en llegar primero al formato.</text>
+
+  <text x="70" y="1038" class="m" font-size="16">Elaboración propia con el estilo del ciclo de sobreexpectación (Hype Cycle) de Gartner. No es una ubicación publicada por Gartner: las posiciones son una lectura orientativa.</text>
+  <text x="70" y="1060" class="m" font-size="16">Datos: Best Writing, Statista/Ken Research, Mordor Intelligence (mercado mundial de ebooks 2025 y ritmo de crecimiento); Bookwire 2025 (ebook en español); Hotmart (economía de creadores).</text>
+</svg>
+</body></html>
