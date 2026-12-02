@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Lato:wght@400;700;900&display=swap">
 <style>
-/* Concepto: quiz de una pregunta por pantalla, mobile-first. Identidad del ebook (azul noche + dorado). Tras la última pregunta, resultado personalizado por perfil x freno x ritmo. */
+/* Concepto: quiz de una pregunta por pantalla, mobile-first. Cada 3 preguntas aparece una tarjeta con datos reales del mercado de ebooks (global y Latinoamérica) con gráficos en SVG. Resultado final por perfil x freno x ritmo. */
 :root{
   --bg:#f2f4f9; --panel:#ffffff; --panel2:#e9edf5; --fg:#141a2b; --muted:#5a6580; --line:#d3d9e6;
   --gold:#8f6b0f; --goldSoft:#f3e7c3; --onGold:#ffffff; --blue:#2447d6; --good:#0b7a68; --goodSoft:#d5f0ea; --bad:#b2402f; --badSoft:#f8dcd6;
@@ -26,7 +26,6 @@ p{margin:0}
 .eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--gold)}
 .muted{color:var(--muted)}
 
-/* intro */
 .intro{display:grid;gap:20px;padding-top:8px}
 .intro h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800}
 .intro h1 span{color:var(--gold)}
@@ -38,11 +37,10 @@ p{margin:0}
 .btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .hint{font-size:.86rem;color:var(--muted)}
 
-/* pregunta */
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .bar{flex:1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);transition:width .35s}
-.prog span{font-weight:900;font-size:.86rem;color:var(--muted);min-width:3.2em;text-align:right}
+.prog span{font-weight:900;font-size:.86rem;color:var(--muted);min-width:5.5em;text-align:right}
 .q h2{font-size:clamp(1.25rem,4.6vw,1.75rem);font-weight:800;margin-bottom:8px}
 .q .sub{color:var(--muted);margin-bottom:22px}
 .opts{display:grid;gap:10px}
@@ -52,6 +50,35 @@ p{margin:0}
 .opt .k{font-family:var(--display);font-size:.78rem;color:var(--gold);padding-top:3px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;align-items:center}
 
+/* tarjetas de datos */
+.data{display:grid;gap:18px}
+.data h2{font-size:clamp(1.3rem,4.8vw,1.85rem);font-weight:800}
+.data .lead{color:var(--muted)}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:grid;gap:8px;min-width:0}
+.chartbox h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-family:var(--body);font-weight:900}
+.chartbox svg{width:100%;max-width:520px;height:auto;display:block;margin-inline:auto}
+.src{font-size:.78rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-size:1.25rem;color:var(--gold)}
+.stat span{font-size:.84rem;color:var(--muted)}
+.mean{border:1px solid var(--gold);background:var(--goldSoft);border-radius:14px;padding:16px 18px;display:grid;gap:6px}
+.mean b{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.yours{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 12px 12px 0;font-size:.95rem}
+.disc{font-size:.8rem;color:var(--muted)}
+/* svg */
+svg text{font-family:var(--body)}
+.ax{stroke:var(--line);stroke-width:1}
+.tx{fill:var(--muted);font-size:11.5px} .tx2{fill:var(--muted);font-size:10.5px}
+.tv{fill:var(--fg);font-size:12px;font-weight:700}
+.tl{fill:var(--fg);font-size:12px}
+.t-teal{fill:var(--good);font-size:12px;font-weight:900} .t-blue{fill:var(--blue);font-size:12px;font-weight:900}
+.f-gold{fill:var(--gold)} .f-teal{fill:var(--good)} .f-blue{fill:var(--blue)} .f-dim{fill:var(--line)} .f-bad{fill:var(--bad)} .f-track{fill:var(--panel2)}
+.s-gold{stroke:var(--gold)} .s-teal{stroke:var(--good)} .s-blue{stroke:var(--blue)}
+.hi{stroke:var(--fg);stroke-width:2}
+
 /* resultado */
 .res{display:grid;gap:20px}
 .badge{font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -60,7 +87,7 @@ p{margin:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;min-width:0}
 .card h3{font-size:1rem;font-weight:600}
 .card ul{margin:0;padding-left:1.15rem;display:grid;gap:7px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .tile .l{font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tile .v{font-weight:900;margin-top:2px}
@@ -82,6 +109,8 @@ p{margin:0}
 
 <script>
 (function(){
+  var NS='http://www.w3.org/2000/svg';
+  /* ---------- perfiles, frenos, textos ---------- */
   var PROFILES={
     experto:{name:'El Experto Invisible',
       desc:'Sabes hacer algo bien y otras personas ya te piden ayuda. Lo que te falta no es conocimiento: es un método para empaquetarlo y publicarlo sin perder tu voz.',
@@ -108,80 +137,287 @@ p{margin:0}
     mercado:{n:'El miedo a que nadie compre',vid:['Video 5 · Tu primer Reel con llamado a la acción','https://www.youtube.com/watch?v=obSCt7R7ilg'],tip:'Valida antes de producir y muestra tu producto con contenido constante. Si no hay ventas, el dato también es información.'},
     tiempo:{n:'La falta de tiempo',vid:['Video 0 · Recorrido completo y plan de 30 días','https://www.youtube.com/watch?v=UqtRQyg6QYk'],tip:'El plan va por semanas y lo importante es el orden, no la velocidad. Adáptalo a tus horas reales.'}
   };
+  var RITMO={t0:'Ritmo suave: 1 paso cada semana y media',t1:'Ritmo constante: el plan estándar de 30 días',t2:'Ritmo ágil: puedes adelantar el Paso 2 en la semana 1',t3:'Ritmo intensivo: puedes cerrar el producto en 2 semanas'};
+  var NIVEL={ia0:'Empezarás desde cero con la IA, y la guía tiene los prompts listos',ia1:'Ya la probaste, ahora aprenderás a darle un brief claro',ia2:'Ya la usas, ahora la pondrás a trabajar con método'};
+  var AREA={a_fin:'Finanzas personales',a_salud:'Salud y bienestar',a_edu:'Educación y estudio',a_neg:'Negocios y emprendimiento',a_tec:'Tecnología e IA',a_crea:'Creatividad y diseño',a_otro:'Por definir con el Paso 1'};
+  var PAIS={co:'Colombia',mx:'México',ar:'Argentina',cl:'Chile',pe:'Perú',es:'España',lat:'Otro país de Latinoamérica',otro:'Otro país'};
+  var INV={i0:'Empezarás con herramientas gratuitas',i1:'Una inversión pequeña, de hasta 50 USD',i2:'Puedes pagar planes de herramientas (50 a 200 USD)',i3:'Margen para invertir, pero solo después de validar'};
+
+  /* ---------- 16 preguntas ---------- */
   var Q=[
    {t:'¿Cuál describe mejor tu situación hoy?',o:[
      ['Trabajo en una empresa (empleado/a)',{experto:2,extra:1}],['Soy independiente o freelancer',{experto:2,creador:1}],['Tengo un negocio o una marca personal',{creador:3}],['Estoy buscando trabajo o estudiando',{extra:2,explorador:2}],['Otra situación',{explorador:1}]]},
+   {t:'¿En qué país vives?',sub:'Lo usamos para mostrarte datos de tu mercado.',o:[
+     ['Colombia',{},'co'],['México',{},'mx'],['Argentina',{},'ar'],['Chile',{},'cl'],['Perú',{},'pe'],['España',{},'es'],['Otro país de Latinoamérica',{},'lat'],['Otro país',{},'otro']]},
    {t:'¿Hay algo que sabes hacer bien y por lo que otras personas te piden ayuda?',o:[
      ['Sí, tengo algo muy claro',{experto:3}],['Tengo varias ideas pero no sé cuál elegir',{experto:1,explorador:2,creador:1}],['Todavía no lo tengo claro',{explorador:3,extra:1}]]},
    {t:'¿Cuánta audiencia tienes hoy entre redes, WhatsApp y clientes?',o:[
      ['Casi ninguna',{experto:1,explorador:1,extra:1}],['Menos de 1.000 personas',{experto:1,creador:1}],['Entre 1.000 y 10.000',{creador:3}],['Más de 10.000',{creador:3}]]},
    {t:'¿Has vendido algo digital antes, como un ebook, una plantilla o un curso?',o:[
      ['Nunca',{explorador:1,experto:1}],['Lo intenté y no funcionó',{creador:1,experto:1}],['Sí, he vendido algo',{creador:2}],['Vendo con regularidad',{creador:3}]]},
+   {t:'¿Qué formato te imaginas para tu primer producto?',o:[
+     ['Un ebook o una guía en PDF',{experto:1},'f_ebook'],['Plantillas o recursos descargables',{creador:1},'f_plant'],['Un curso corto en video',{creador:1},'f_curso'],['No lo sé todavía',{explorador:2},'f_nose']]},
    {t:'¿Qué es lo que más quieres lograr?',o:[
      ['Un ingreso extra',{extra:3}],['Construir algo propio con lo que sé',{experto:3}],['Monetizar mi audiencia',{creador:3}],['Aprender a usar la IA para algo útil',{explorador:3}]]},
    {t:'¿Qué es lo que más te frena hoy?',block:true,o:[
      ['No sé por dónde empezar',{},'empezar'],['Siento que no soy suficiente experto/a',{experto:1},'impostor'],['No sé cómo crear el contenido',{},'contenido'],['La parte técnica: portada, plataforma, pagos',{},'tecnica'],['Me da miedo que nadie compre',{creador:1},'mercado'],['No tengo tiempo',{},'tiempo']]},
+   {t:'¿Sobre qué área te gustaría ayudar a otras personas?',o:[
+     ['Finanzas personales',{},'a_fin'],['Salud y bienestar',{},'a_salud'],['Educación y estudio',{},'a_edu'],['Negocios y emprendimiento',{creador:1},'a_neg'],['Tecnología e IA',{},'a_tec'],['Creatividad y diseño',{},'a_crea'],['Todavía no lo sé',{explorador:2},'a_otro']]},
+   {t:'¿Qué tanto crees que la gente paga por información digital?',o:[
+     ['Creo que casi nadie paga',{explorador:1},'b0'],['Algunos sí, pero es difícil destacar',{},'b1'],['Sí, si resuelves un problema concreto',{experto:1,creador:1},'b2']]},
+   {t:'¿Has comprado antes cursos o guías digitales?',o:[
+     ['Nunca',{explorador:1},'c0'],['Sí, y los terminé',{creador:1},'c1'],['Sí, pero casi no los terminé',{},'c2']]},
+   {t:'¿Cuánto podrías invertir para empezar?',o:[
+     ['Nada por ahora',{extra:2},'i0'],['Hasta 50 USD',{extra:1},'i1'],['Entre 50 y 200 USD',{},'i2'],['Más de 200 USD',{creador:1},'i3']]},
    {t:'¿Qué tanto usas herramientas de IA como ChatGPT, Claude o Gemini?',o:[
      ['Nunca las he usado',{},'ia0'],['Las he probado alguna vez',{},'ia1'],['Las uso seguido',{},'ia2']]},
    {t:'¿Cuánto tiempo puedes dedicar por semana?',o:[
      ['Menos de 2 horas',{},'t0'],['Entre 2 y 5 horas',{},'t1'],['Entre 5 y 10 horas',{},'t2'],['Más de 10 horas',{},'t3']]},
+   {t:'¿Dónde mostrarías tu producto?',o:[
+     ['En Instagram',{},'p_ig'],['En TikTok',{},'p_tt'],['Por WhatsApp o a mis contactos',{},'p_wa'],['Todavía no lo sé',{},'p_no']]},
    {t:'¿Qué esperas lograr en los próximos 30 días?',o:[
      ['Tener mi primer producto publicado',{experto:1,explorador:1},'pub'],['Validar si mi idea tiene demanda',{experto:1,creador:1},'val'],['Conseguir mis primeros clientes',{creador:2},'cli'],['Ganar dinero rápido y sin esfuerzo',{extra:2},'rapido']]}
   ];
-  var RITMO={t0:'Ritmo suave: 1 paso cada semana y media',t1:'Ritmo constante: el plan estándar de 30 días',t2:'Ritmo ágil: puedes adelantar el Paso 2 en la semana 1',t3:'Ritmo intensivo: puedes cerrar el producto en 2 semanas'};
-  var NIVEL={ia0:'Empezarás desde cero con la IA, y la guía tiene los prompts listos',ia1:'Ya la probaste, ahora aprenderás a darle un brief claro',ia2:'Ya la usas, ahora la pondrás a trabajar con método'};
+  /* secuencia: 3 preguntas, 1 tarjeta de datos */
+  var SEQ=[];for(var i=0;i<Q.length;i++){SEQ.push({q:i});if((i+1)%3===0&&i<Q.length-1)SEQ.push({d:(i+1)/3-1})}
+  SEQ.push({d:5});
 
-  var app=document.getElementById('app'), step=-1, ans=[];
-  var ORDER=['experto','creador','explorador','extra'];
+  /* ---------- utilidades DOM y SVG ---------- */
+  var app=document.getElementById('app'), pos=-1, ans=[];
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function clear(){while(app.firstChild)app.removeChild(app.firstChild)}
+  function S(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+  function svg(w,h,label){var s=S('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':label});return s}
+  function text(p,x,y,t,cls,anchor){var e=S('text',{x:x,y:y,'class':cls,'text-anchor':anchor||'start'},t);p.appendChild(e);return e}
+  function lines(p,x,y,t,cls,anchor){String(t).split('\n').forEach(function(l,i,a){text(p,x,y+(i-(a.length-1)/2)*13,l,cls,anchor)})}
+  function fmt(n,d){return Number(n).toFixed(d==null?1:d).replace('.',',')}
+  function tagsOf(){var t={};ans.forEach(function(idx,qi){var op=Q[qi].o[idx];if(op&&op[2]&&!Q[qi].block)t[op[2]]=1});return t}
+  function pick(tags,keys,def){for(var i=0;i<keys.length;i++)if(tags[keys[i]])return keys[i];return def}
 
+  /* barras horizontales: rows [{l,v,c,hi,note}] */
+  function hbar(rows,max,label,unit){
+    var W=380,rh=36,H=rows.length*rh+10,x0=128,len=186,s=svg(W,H,label);
+    s.appendChild(S('line',{x1:x0,y1:2,x2:x0,y2:H-6,'class':'ax'}));
+    rows.forEach(function(r,i){var y=8+i*rh,w=Math.max(3,r.v/max*len);
+      lines(s,x0-8,y+10,r.l,'tl','end');
+      var b=S('rect',{x:x0,y:y,width:w,height:20,rx:3,'class':'f-'+(r.c||'gold')+(r.hi?' hi':'')});s.appendChild(b);
+      text(s,x0+w+6,y+14.5,fmt(r.v,r.d==null?1:r.d)+(unit||''),'tv');
+      if(r.note)text(s,x0+8,y+14.5,r.note,'tx')});
+    return s}
+  /* barras verticales: cols [{l,v,c,hi}], min,max,ticks */
+  function vbar(cols,min,max,ticks,label,unit,dec){
+    var W=380,H=200,px0=38,px1=372,py0=18,py1=150,s=svg(W,H,label);
+    function Y(v){return py1-(v-min)/(max-min)*(py1-py0)}
+    ticks.forEach(function(t){s.appendChild(S('line',{x1:px0,y1:Y(t),x2:px1,y2:Y(t),'class':'ax'}));text(s,px0-6,Y(t)+4,fmt(t,0),'tx','end')});
+    s.appendChild(S('line',{x1:px0,y1:Y(0),x2:px1,y2:Y(0),stroke:'currentColor','style':'stroke:var(--muted)'}));
+    var n=cols.length,slot=(px1-px0)/n,bw=Math.min(52,slot*.55);
+    cols.forEach(function(c,i){var cx=px0+slot*(i+.5),y=Y(Math.max(c.v,0)),h=Math.abs(Y(c.v)-Y(0));
+      s.appendChild(S('rect',{x:cx-bw/2,y:c.v>=0?y:Y(0),width:bw,height:Math.max(2,h),rx:2,'class':'f-'+(c.v<0?'bad':(c.c||'gold'))+(c.hi?' hi':'')}));
+      text(s,cx,c.v>=0?y-5:Y(c.v)+14,fmt(c.v,dec==null?0:dec)+(unit||''),'tv','middle');
+      lines(s,cx,py1+18,c.l,'tl','middle')});
+    return s}
+  /* barras de porcentaje: rows [{l,p,c}] */
+  function pbar(rows,label){
+    var W=380,rh=52,H=rows.length*rh,s=svg(W,H,label);
+    rows.forEach(function(r,i){var y=i*rh;text(s,0,y+14,r.l,'tl');
+      s.appendChild(S('rect',{x:0,y:y+22,width:340,height:18,rx:4,'class':'f-track'}));
+      s.appendChild(S('rect',{x:0,y:y+22,width:340*r.p/100,height:18,rx:4,'class':'f-'+(r.c||'gold')}));
+      text(s,340*r.p/100+6,y+36,fmt(r.p,0)+' %','tv')});
+    return s}
+  /* líneas: series [{n,c,pts:[[x,y]...],pos:'top'|'bot'}] */
+  function lineChart(series,xmin,xmax,ymax,xt,label){
+    var W=380,H=230,px0=38,px1=352,py0=16,py1=186,s=svg(W,H,label);
+    function X(v){return px0+(v-xmin)/(xmax-xmin)*(px1-px0)}function Y(v){return py1-v/ymax*(py1-py0)}
+    for(var t=0;t<=ymax;t+=5){s.appendChild(S('line',{x1:px0,y1:Y(t),x2:px1,y2:Y(t),'class':'ax'}));text(s,px0-6,Y(t)+4,String(t),'tx','end')}
+    xt.forEach(function(v){text(s,X(v),py1+18,String(v),'tl','middle')});
+    series.forEach(function(se){
+      s.appendChild(S('polyline',{points:se.pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' '),fill:'none','class':'s-'+se.c,'stroke-width':2.5}));
+      se.pts.forEach(function(p){s.appendChild(S('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,'class':'f-'+se.c}));
+        text(s,X(p[0]),Y(p[1])+(se.pos==='top'?-10:19),fmt(p[1]),'tv','middle')})});
+    return s}
+  /* curva de desaceleración */
+  function curve(label){
+    var W=380,H=230,px0=34,py0=16,py1=170,s=svg(W,H,label);
+    function Y(v){return py1-v/24*(py1-py0)}
+    [0,10,20].forEach(function(t){s.appendChild(S('line',{x1:px0,y1:Y(t),x2:372,y2:Y(t),'class':'ax'}));text(s,px0-6,Y(t)+4,t+' %','tx','end')});
+    var x1=70,x2=200,x3=318;
+    s.appendChild(S('path',{d:'M'+x1+','+Y(20)+' C'+(x1+60)+','+Y(20)+' '+(x2-60)+','+Y(2)+' '+x2+','+Y(2)+' L'+x3+','+Y(3.5),fill:'none','class':'s-gold','stroke-width':3}));
+    s.appendChild(S('path',{d:'M'+x2+','+Y(2)+' L'+x3+','+Y(3.5),fill:'none','class':'s-teal','stroke-width':3,'stroke-dasharray':'5 4'}));
+    s.appendChild(S('circle',{cx:x1,cy:Y(20),r:5.5,'class':'f-gold'}));text(s,x1+10,Y(20)-8,'Más de 20 %','tv');
+    s.appendChild(S('circle',{cx:x2,cy:Y(2),r:5.5,'class':'f-gold'}));text(s,x2,Y(2)-12,'1 a 3 %','tv','middle');
+    s.appendChild(S('rect',{x:x3-5,y:Y(4.6)-5,width:10,height:10,'class':'f-teal'}));text(s,x3+8,Y(4.6)-12,'4,6 % Mordor','tv','end');
+    s.appendChild(S('rect',{x:x3-5,y:Y(2.5)-5,width:10,height:10,'class':'f-blue'}));text(s,x3+8,Y(2.5)+20,'2,5 % Statista/Ken','tv','end');
+    text(s,x1,py1+20,'Hace una década','tl','middle');text(s,x2,py1+20,'Años recientes','tl','middle');text(s,x3,py1+20,'Proyección','tl','middle');
+    return s}
+
+  /* curva de Gartner (ciclo de sobreexpectación): forma esquemática */
+  function hype(label){
+    var W=380,H=262,s=svg(W,H,label),base=178;
+    s.appendChild(S('line',{x1:26,y1:base,x2:372,y2:base,'class':'ax'}));
+    s.appendChild(S('line',{x1:26,y1:14,x2:26,y2:base,'class':'ax'}));
+    var yl=text(s,12,98,'Expectativas','tx','middle');yl.setAttribute('transform','rotate(-90 12 98)');
+    s.appendChild(S('path',{d:'M26,176 C46,176 66,40 104,40 C144,40 152,160 192,160 C226,160 236,112 268,106 C295,100 315,98 366,98',fill:'none','class':'s-gold','stroke-width':3}));
+    [[38,'Detonante'],[104,'Pico de\nexpectativas\ninfladas'],[192,'Valle de la\ndesilusión'],[268,'Pendiente de\niluminación'],[338,'Meseta de\nproductividad']].forEach(function(p){
+      s.appendChild(S('line',{x1:p[0],y1:base,x2:p[0],y2:base+5,'class':'ax'}));
+      var ls=p[1].split('\n');ls.forEach(function(l,i){text(s,p[0],base+18+i*12.5,l,'tx2','middle')})});
+    /* agentes de IA: cerca del pico */
+    s.appendChild(S('circle',{cx:104,cy:40,r:6,'class':'f-teal'}));text(s,104,24,'Agentes de IA','t-teal','middle');
+    /* IA generativa: en el valle */
+    s.appendChild(S('line',{x1:192,y1:150,x2:192,y2:76,stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'3 3'}));
+    s.appendChild(S('circle',{cx:192,cy:160,r:6,'class':'f-blue'}));
+    text(s,164,66,'IA generativa','t-blue','start');text(s,164,79,'(en el valle)','tx','start');
+    return s}
+
+  /* ---------- tarjetas de datos ---------- */
+  function box(title,svgEl,src,legend){var b=el('div','chartbox');b.appendChild(el('h3',null,title));
+    if(legend){var l=el('div','legend');legend.forEach(function(x){var s=el('span');var i=el('i');i.style.background='var(--'+x[0]+')';s.appendChild(i);s.appendChild(document.createTextNode(x[1]));l.appendChild(s)});b.appendChild(l)}
+    b.appendChild(svgEl);if(src)b.appendChild(el('p','src','Fuente: '+src));return b}
+  function stats(list){var g=el('div','stats');list.forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,x[0]));s.appendChild(el('span',null,x[1]));g.appendChild(s)});return g}
+  function mean(txt){var m=el('div','mean');m.appendChild(el('b',null,'Qué significa para ti'));m.appendChild(el('p',null,txt));return m}
+  function yours(txt){return txt?el('p','yours',txt):null}
+  function country(){var t=tagsOf();return pick(t,['co','mx','ar','cl','pe','es','lat','otro'],'otro')}
+  var DISC='Cifras de informes públicos consultados en 2026. Son estimaciones y varían según la metodología. Describen la industria, no lo que ganará un autor individual.';
+
+  var CARDS=[
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'El mercado mundial del ebook mueve entre 15 y 22 mil millones de dólares'));
+     c.appendChild(el('p','lead','Es un mercado grande y maduro. Las firmas no coinciden en el número exacto porque cada una define distinto qué cuenta como "ebook".'));
+     c.appendChild(box('Mercado mundial de ebooks 2025 · estimaciones (USD miles de millones)',hbar([
+       {l:'Best Writing',v:14.9},{l:'Ken Research /\nStatista',v:15.4},{l:'Mordor\nIntelligence',v:18.0},{l:'Knowledge\nSourcing',v:21.9},{l:'Fortune Business\nInsights',v:50.6,c:'dim'}],55,'Estimaciones del mercado mundial de ebooks en 2025'),
+       'Best Writing, Ken Research/Statista, Mordor Intelligence, Knowledge Sourcing y Fortune Business Insights. La barra gris usa una definición más amplia (incluye segmentos educativos y profesionales) y proyecta un crecimiento cercano al 17 % anual: trátala con cautela.'));
+     c.appendChild(mean('Hay mercado, pero compites por nicho. A esta escala no se compite contra todos: se gana resolviendo un problema concreto para un público concreto.'));
+     c.appendChild(el('p','disc',DISC));return c},
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Las curvas: el mercado ya no crece como antes y la IA salió del pico de expectativas'));
+     c.appendChild(el('p','lead','El mercado del ebook pasó de crecer a más de 20 % anual a un ritmo de 1 a 3 %. Y según la curva de Gartner, la IA generativa ya dejó atrás su pico de expectativas.'));
+     c.appendChild(box('Crecimiento anual del mercado mundial de ebooks',curve('Curva de crecimiento anual del mercado de ebooks'),
+       'Best Writing (compilación) para la década y el período reciente; Statista/Ken Research (2,5 %) y Mordor (4,6 %) para la proyección 2026-2031. La altura de los puntos es aproximada para mostrar la forma de la curva.'));
+     c.appendChild(box('Proyección de ingresos mundiales (USD miles de millones)',lineChart([
+       {n:'Mordor',c:'teal',pos:'top',pts:[[2025,18.0],[2026,18.9],[2031,23.6]]},
+       {n:'Statista/Ken',c:'gold',pos:'bot',pts:[[2025,15.4],[2026,15.7],[2031,17.7]]}],2024.5,2031.5,25,[2025,2026,2031],'Proyección de ingresos 2025, 2026 y 2031 según dos fuentes'),
+       'Statista / Ken Research y Mordor Intelligence.',[['gold','Statista / Ken Research'],['good','Mordor Intelligence']]));
+     c.appendChild(box('La curva de Gartner: dónde está hoy la IA',hype('Ciclo de sobreexpectación de Gartner con la IA generativa en el valle y los agentes de IA cerca del pico'),
+       'Gartner, ciclo de sobreexpectación (Hype Cycle). IA generativa en el valle de la desilusión: Hype Cycle de IA Generativa 2025 y Gartner Insights (junio de 2025). Agentes de IA cerca del pico: Hype Cycle de IA 2025, según cobertura de prensa especializada. La forma de la curva es esquemática; no pude confirmar las posiciones exactas de la edición 2026.'));
+     c.appendChild(mean('No es un mercado en explosión: es uno estable donde se gana por nicho, calidad y distribución. Y en el valle de la desilusión deja de ganar la novedad y gana el método: usar la IA con criterio, ejemplos propios y verificación. Es la tesis de la guía.'));
+     c.appendChild(el('p','disc',DISC));return c},
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Los creadores independientes ya son una parte muy visible del mercado'));
+     c.appendChild(el('p','lead','Una parte creciente de las ventas ocurre fuera de las editoriales tradicionales. Eso abre la puerta, y también sube la competencia.'));
+     c.appendChild(stats([['USD 3.600 M','mercado de autopublicación en EE. UU. (2025)'],['USD 64,3 M','fondo global mensual de Kindle Select (abril 2026)']]));
+     c.appendChild(box('Autopublicación, en porcentajes',pbar([
+       {l:'El ebook dentro del segmento de autopublicación (EE. UU.)',p:66,c:'gold'},{l:'Libros de Kindle Unlimited que son autopublicados',p:85,c:'teal'}],'Porcentaje de ebooks en autopublicación y de libros autopublicados en Kindle Unlimited'),
+       'Grand View Research (autopublicación EE. UU.) y Best Writing (compilación).'));
+     c.appendChild(mean('La competencia es alta y la mayoría de los libros autopublicados vende pocas unidades. Por eso pesan un problema específico, una promesa clara y contenido propio para mostrar tu producto.'));
+     c.appendChild(el('p','disc',DISC));return c},
+   function(){var c=el('div','data'),k=country();
+     c.appendChild(el('h2',null,'En español y en Latinoamérica el crecimiento se estabilizó'));
+     c.appendChild(el('p','lead','Tras años de alzas del 6 al 12 %, el ebook en español crece hoy a un ritmo bajo. Y cada año hay más títulos compitiendo por el mismo lector.'));
+     c.appendChild(box('Ebooks en español · crecimiento 2023 (%)',vbar([
+       {l:'México',v:12,c:'blue',hi:k==='mx'},{l:'Lat. Latina',v:9,c:'blue',hi:/^(co|ar|cl|pe|lat)$/.test(k)},{l:'España',v:8,c:'blue',hi:k==='es'},{l:'EE. UU.',v:2,c:'blue'}],0,14,[0,7,14],'Crecimiento de ebooks en español en 2023'),
+       'Informe Bookwire 2023. Ventas de editoriales distribuidas por Bookwire.'));
+     c.appendChild(box('Ebooks en español · crecimiento 2025 (%)',vbar([
+       {l:'Mercado\ntotal',v:1.5,c:'teal'},{l:'España',v:3,c:'teal',hi:k==='es'},{l:'Lat. Latina',v:3,c:'teal',hi:/^(co|ar|cl|pe|lat)$/.test(k)},{l:'México',v:-1,hi:k==='mx'}],-2,4,[-2,0,2,4],'Crecimiento de ebooks en español en 2025',' %',1),
+       'Informe Bookwire 2025. Cifras aproximadas según el informe.'));
+     c.appendChild(stats([['+16 %','más títulos disponibles en Latinoamérica en 2025'],['+9 %','más títulos para lectores hispanos en 2025']]));
+     var nota={mx:'Tu país en los gráficos: México crecía un 12 % en 2023 y en 2025 aparece con -1 %, según Bookwire (ventas de editoriales distribuidas).',es:'Tu país en los gráficos: España creció un 8 % en 2023 y un 3 % en 2025.',co:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Colombia en estas fuentes.',ar:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Argentina en estas fuentes.',cl:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Chile en estas fuentes.',pe:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025. No hay una cifra específica de Perú en estas fuentes.',lat:'Tu región en los gráficos: Latinoamérica, con 9 % en 2023 y 3 % en 2025.',otro:''}[k];
+     var y=yours(nota);if(y)c.appendChild(y);
+     c.appendChild(mean('Hay más oferta que demanda nueva. Para destacar no basta con publicar: hace falta un nicho claro y una forma constante de mostrar tu producto.'));
+     c.appendChild(el('p','disc',DISC+' Los informes de Bookwire miden sobre todo ventas de editoriales.'));return c},
+   function(){var c=el('div','data'),k=country();
+     c.appendChild(el('h2',null,'Tamaño por país y el precio donde se concentran las ventas'));
+     c.appendChild(el('p','lead','En Latinoamérica el mercado editorial es mucho menor que el global, pero los reportes no miden los infoproductos que se venden directo en plataformas como Hotmart.'));
+     c.appendChild(box('Ingresos de ebooks de consumo 2024 (USD millones)',hbar([
+       {l:'España\n(referencia)',v:92.6,c:'gold',hi:k==='es'},{l:'América Central',v:34.1,c:'teal'},{l:'Brasil',v:31.5,c:'teal'},{l:'Colombia',v:3.7,c:'teal',hi:k==='co'}],100,'Ingresos de ebooks de consumo en 2024 por país'),
+       'Statista Market Insights (estimaciones, consultadas en 2026). Los nombres de las regiones son los de la fuente.'));
+     c.appendChild(box('Mercado de servicios de libros en línea en Latinoamérica (USD millones)',vbar([
+       {l:'2025',v:467,c:'gold'},{l:'2034 (proyección)',v:957,c:'teal'}],0,1000,[0,500,1000],'Mercado de servicios de libros en línea en Latinoamérica 2025 y proyección 2034',' M'),
+       'Deep Market Insights. Definición más amplia: incluye ebooks como segmento principal.'));
+     c.appendChild(box('Precio de los ebooks de editoriales latinoamericanas · 2025',pbar([{l:'Ventas en el rango de 5 a 12,99 euros',p:56.6,c:'gold'}],'Porcentaje de ventas en el rango de 5 a 12,99 euros'),
+       'Datos de la industria para ebooks de editoriales latinoamericanas en 2025.'));
+     var nota={co:'Tu país en el gráfico: Colombia, con unos USD 3,7 millones en 2024 (estimación). Es un mercado pequeño, así que conviene pensar el producto para todo el público hispanohablante y no solo para tu país.',es:'Tu país en el gráfico: España, la referencia más grande del español, con unos USD 92,6 millones en 2024.',mx:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',ar:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',cl:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',pe:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',lat:'Tu país no aparece por separado en este gráfico. Usa la referencia de Latinoamérica.',otro:''}[k];
+     var y=yours(nota);if(y)c.appendChild(y);
+     c.appendChild(mean('El tramo de 5 a 13 euros concentra las ventas. Piensa tu precio de entrada en ese orden de magnitud y valídalo con tu público antes de fijarlo.'));
+     c.appendChild(el('p','disc',DISC));return c},
+   function(){var c=el('div','data'),k=country();
+     c.appendChild(el('h2',null,'La demanda de educación digital y de IA crece con fuerza'));
+     c.appendChild(el('p','lead','Cada vez más personas aprenden online y pagan por productos de conocimiento. Son las cifras más recientes de reportes públicos y de plataformas del sector.'));
+     c.appendChild(box('Mercado mundial de e-learning 2025 · estimaciones (USD miles de millones)',hbar([
+       {l:'DIResearch',v:245.7,c:'teal',d:0},{l:'Arizton',v:325,c:'teal',d:0},{l:'Research and\nMarkets',v:349.3,c:'teal',d:0},{l:'IMARC',v:369.7,c:'teal',d:0}],400,'Estimaciones del mercado mundial de e-learning en 2025'),
+       'DIResearch, Arizton (cerca de 325), Research and Markets e IMARC. Las firmas definen distinto el alcance y varios informes son páginas comerciales: los crecimientos proyectados van de 7 % a 19 % anual.'));
+     c.appendChild(box('E-learning en Latinoamérica (USD miles de millones)',vbar([
+       {l:'2024',v:30.5,c:'gold'},{l:'2030\n(proyección)',v:52.1,c:'teal'}],0,60,[0,20,40,60],'Mercado de e-learning en Latinoamérica 2024 y proyección 2030','',1),
+       'Research and Markets (vía BusinessWire, octubre de 2025): crecimiento cercano a 9,3 % anual. Otra firma, MarketDataForecast, estima unos USD 32,5 mil millones en 2025.'));
+     c.appendChild(stats([['+425 %','matrículas en cursos de IA generativa en Latinoamérica en un año: la mayor alza de cualquier región (Coursera, 2025)'],['+700 %','cursos y productos de IA en Hotmart Latinoamérica entre 2023 y 2025 (datos de Hotmart)'],['8,7 M','compradores en Hotmart Latinoamérica desde su fundación en la región (datos de Hotmart)'],['74 %','de los productores en crecimiento de Hotmart tienen menos de 50 mil seguidores (datos de Hotmart)']]));
+     var nota={co:'Tu país: según Hotmart, Colombia lidera la base regional de productores, seguida por México, Argentina y Perú.',mx:'Tu país: México lidera el alza de matrículas de IA generativa en Latinoamérica (+356 %, según prensa que cita el reporte de Coursera) y es el segundo país en base de productores de Hotmart.',ar:'Tu país: Argentina es el tercero en base regional de productores de Hotmart, después de Colombia y México.',pe:'Tu país: Perú es el cuarto en base regional de productores de Hotmart, y el país latinoamericano mejor ubicado en el ranking de matrículas de IA generativa de Coursera.',cl:'Tu país: Chile forma parte del grupo de países que, según Hotmart, concentra el 85 % de los creadores hispanohablantes.',es:'España no aparece en estas cifras de Latinoamérica.',lat:'',otro:''}[k];
+     var y=yours(nota);if(y)c.appendChild(y);
+     c.appendChild(mean('Hay demanda real de aprender, sobre todo de IA, y también más oferta. La demanda no garantiza ventas a cada creador: se gana con un problema específico, una promesa clara y contenido para mostrarlo. Y no hace falta una audiencia enorme: la mayoría de los productores en crecimiento de Hotmart tiene menos de 50 mil seguidores.'));
+     c.appendChild(el('p','disc','Cifras de informes de mercado, del Global Skills Report 2025 de Coursera y de Hotmart, que es parte interesada. Los tamaños de mercado varían mucho según la definición. La demanda de aprendizaje no equivale a ingresos para un autor individual.'));return c}
+  ];
+
+  /* ---------- pantallas ---------- */
+  function answered(){var n=0;ans.forEach(function(a){if(a!=null)n++});return n}
+  function progress(label){var p=el('div','prog');var bar=el('div','bar');var i=el('i');i.style.width=(answered()/Q.length*100)+'%';bar.appendChild(i);p.appendChild(bar);p.appendChild(el('span',null,label));return p}
   function intro(){
     clear();var d=el('div','intro');
-    d.appendChild(el('p','eyebrow','Test gratuito · 2 minutos'));
-    var h=el('h1');h.appendChild(document.createTextNode('¿Qué producto digital deberías crear '));var s=el('span',null,'primero');h.appendChild(s);h.appendChild(document.createTextNode('?'));d.appendChild(h);
-    d.appendChild(el('p','lead','Responde 9 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene, según el método de la guía "Tu primer producto digital con IA".'));
-    var f=el('div','facts');['9 preguntas','Resultado personalizado','Sin promesas de ingresos'].forEach(function(x){f.appendChild(el('span','fact',x))});d.appendChild(f);
-    var b=el('button','btn','Empezar el test');b.type='button';b.addEventListener('click',function(){step=0;ans=[];question()});d.appendChild(b);
+    d.appendChild(el('p','eyebrow','Test gratuito · 3 minutos'));
+    var h=el('h1');h.appendChild(document.createTextNode('¿Qué producto digital deberías crear '));h.appendChild(el('span',null,'primero'));h.appendChild(document.createTextNode('?'));d.appendChild(h);
+    d.appendChild(el('p','lead','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos reales del mercado de ebooks y de la demanda de educación digital, globales y de Latinoamérica.'));
+    var f=el('div','facts');['16 preguntas','6 datos con gráficos','Sin promesas de ingresos'].forEach(function(x){f.appendChild(el('span','fact',x))});d.appendChild(f);
+    var b=el('button','btn','Empezar el test');b.type='button';b.addEventListener('click',function(){pos=0;ans=[];show()});d.appendChild(b);
     d.appendChild(el('p','hint','Tus respuestas sirven para armar tu resultado. En este prototipo no se guardan ni se envían.'));
     app.appendChild(d);b.focus({preventScroll:true});
   }
-
-  function question(){
-    clear();var q=Q[step];var w=el('div','q');
-    var p=el('div','prog');var bar=el('div','bar');var i=el('i');i.style.width=((step)/Q.length*100)+'%';bar.appendChild(i);p.appendChild(bar);p.appendChild(el('span',null,(step+1)+' de '+Q.length));w.appendChild(p);
-    w.appendChild(el('h2',null,q.t));w.appendChild(el('p','sub','Elige la opción que más se parece a ti.'));
+  function show(){var s=SEQ[pos];if(s.q!=null)question(s.q);else dataCard(s.d)}
+  function back(){if(pos<=0){intro()}else{pos--;show()}}
+  function next(){if(pos<SEQ.length-1){pos++;show()}else{result()}}
+  function navBar(nextLabel){var n=el('div','nav');var b=el('button','btn ghost','← Volver');b.type='button';b.addEventListener('click',back);n.appendChild(b);
+    if(nextLabel){var c=el('button','btn',nextLabel);c.type='button';c.addEventListener('click',next);n.appendChild(c)}return n}
+  function question(qi){
+    clear();var q=Q[qi];var w=el('div','q');
+    w.appendChild(progress('Pregunta '+(qi+1)+' de '+Q.length));
+    w.appendChild(el('h2',null,q.t));w.appendChild(el('p','sub',q.sub||'Elige la opción que más se parece a ti.'));
     var o=el('div','opts');o.setAttribute('role','group');
     q.o.forEach(function(op,idx){
-      var b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',ans[step]===idx?'true':'false');
+      var b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',ans[qi]===idx?'true':'false');
       b.appendChild(el('span','k',String.fromCharCode(65+idx)));b.appendChild(el('span',null,op[0]));
-      b.addEventListener('click',function(){ans[step]=idx;requestAnimationFrame(function(){setTimeout(next,160)});[].forEach.call(o.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')});
+      b.addEventListener('click',function(){ans[qi]=idx;[].forEach.call(o.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');setTimeout(next,170)});
       o.appendChild(b)});
-    w.appendChild(o);
-    var n=el('div','nav');var back=el('button','btn ghost','← Volver');back.type='button';back.addEventListener('click',function(){if(step===0){intro()}else{step--;question()}});n.appendChild(back);w.appendChild(n);
+    w.appendChild(o);w.appendChild(navBar(null));
     app.appendChild(w);window.scrollTo(0,0);
   }
-  function next(){if(step<Q.length-1){step++;question()}else{result()}}
+  function dataCard(k){
+    clear();var w=el('div');
+    w.appendChild(progress('Dato '+(k+1)+' de '+CARDS.length));
+    w.appendChild(el('p','eyebrow','Dato '+(k+1)+' de '+CARDS.length+' · Datos del mercado'));
+    var c=CARDS[k]();c.style.marginTop='8px';w.appendChild(c);
+    w.appendChild(navBar(k===CARDS.length-1?'Ver mi resultado':'Seguir con el test'));
+    app.appendChild(w);window.scrollTo(0,0);
+  }
 
+  /* ---------- resultado ---------- */
   function result(){
     var sc={experto:0,creador:0,explorador:0,extra:0},tags={},blk='empezar';
-    ans.forEach(function(idx,qi){var op=Q[qi].o[idx];var s=op[1]||{};for(var k in s)sc[k]+=s[k];if(op[2]){if(Q[qi].block)blk=op[2];else tags[op[2]]=1}});
+    ans.forEach(function(idx,qi){var op=Q[qi].o[idx];if(!op)return;var s=op[1]||{};for(var k in s)sc[k]+=s[k];if(op[2]){if(Q[qi].block)blk=op[2];else tags[op[2]]=1}});
+    var ORDER=['experto','creador','explorador','extra'];
     var best=ORDER.reduce(function(a,b){return sc[b]>sc[a]?b:a},ORDER[0]);
     var P=PROFILES[best],B=BLOCK[blk];
-    var rit=['t3','t2','t1','t0'].filter(function(t){return tags[t]})[0]||'t1';
-    var niv=['ia0','ia1','ia2'].filter(function(t){return tags[t]})[0]||'ia1';
+    var rit=pick(tags,['t3','t2','t1','t0'],'t1'),niv=pick(tags,['ia0','ia1','ia2'],'ia1'),inv=pick(tags,['i0','i1','i2','i3'],'i0'),area=pick(tags,Object.keys(AREA),'a_otro'),pais=pick(tags,Object.keys(PAIS),'otro');
     clear();var r=el('div','res');
     r.appendChild(el('p','badge','Tu perfil'));r.appendChild(el('h1',null,P.name));r.appendChild(el('p','desc',P.desc));
     var cols=el('div','cols');
-    [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
+    [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]],['Tu área para empezar',AREA[area]],['Tu mercado',PAIS[pais]],['Tu inversión inicial',INV[inv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
     if(tags.rapido){var h=el('div','card honest');h.appendChild(el('h3',null,'Una aclaración honesta'));h.appendChild(el('p',null,'Marcaste que esperas ganar dinero rápido y sin esfuerzo. Esta guía no promete eso: nadie puede garantizar una venta ni un plazo. Sí te da un proceso ordenado para construir un primer producto y medir en 30 días. Si eso es lo que buscas, sigue adelante.'));r.appendChild(h)}
-    var c1=el('div','card');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));r.appendChild(c1);
+    var c1=el('div','card');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));
+    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. Los datos que viste muestran un mercado de entre 15 y 22 mil millones de dólares, con mucha competencia. La demanda existe; tu trabajo es elegir un nicho concreto.'));
+    if(tags.c2)c1.appendChild(el('p',null,'Compraste cursos que casi no terminaste. Esta guía es corta y va por pasos, con una lista de verificación al final de cada uno.'));
+    if(tags.i0||tags.i1)c1.appendChild(el('p',null,'Puedes empezar con planes gratuitos: tu inversión principal es el tiempo, y conviene no invertir más antes de validar.'));
+    r.appendChild(c1);
     var c2=el('div','card');c2.appendChild(el('h3',null,'Tu primera semana'));var ul=el('ul');P.plan.forEach(function(x){ul.appendChild(el('li',null,x))});c2.appendChild(ul);r.appendChild(c2);
     var c3=el('div','card next');c3.appendChild(el('h3',null,'Tu siguiente paso: mira este video'));
     var a=el('a','vid');a.href=B.vid[1];a.target='_blank';a.rel='noopener';var pl=el('span','play','▶');pl.setAttribute('aria-hidden','true');a.appendChild(pl);var tx=el('span');tx.appendChild(el('b',null,B.vid[0]));tx.appendChild(el('span','muted','Dura menos de un minuto. Se abre en YouTube.'));a.appendChild(tx);c3.appendChild(a);
     var cta=el('button','btn','Quiero la guía completa');cta.type='button';var ts=el('p','toast');cta.addEventListener('click',function(){ts.textContent='Aquí irá tu enlace de venta cuando lo conectemos.'});c3.appendChild(cta);c3.appendChild(ts);r.appendChild(c3);
     var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
-    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
+    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos y describen la industria, no lo que ganará un autor individual. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
     app.appendChild(r);window.scrollTo(0,0);
   }
   intro();
