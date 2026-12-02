@@ -20,15 +20,23 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     var r = d.resultado || {};
     var sh = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
-    // Evita duplicados por reenvío: mismo correo en los últimos 10 minutos.
+    // Mismo correo en los últimos 30 minutos = la misma persona (primero envía
+    // nombre y correo, luego opcionalmente su WhatsApp). No crea otra fila:
+    // completa país y WhatsApp en la fila existente.
     var last = sh.getLastRow();
     if (last > 1) {
-      var recent = sh.getRange(Math.max(2, last - 20), 1, Math.min(21, last - 1), 3).getValues();
+      var startRow = Math.max(2, last - 20);
+      var recent = sh.getRange(startRow, 1, last - startRow + 1, 3).getValues();
       var now = new Date().getTime();
-      for (var i = 0; i < recent.length; i++) {
+      for (var i = recent.length - 1; i >= 0; i--) {
         var t = new Date(recent[i][0]).getTime();
-        if (String(recent[i][2]).toLowerCase() === String(d.correo).toLowerCase() && now - t < 10 * 60 * 1000) {
-          return ContentService.createTextOutput(JSON.stringify({ ok: true, duplicado: true })).setMimeType(ContentService.MimeType.JSON);
+        if (String(recent[i][2]).toLowerCase() === String(d.correo).toLowerCase() && now - t < 30 * 60 * 1000) {
+          if (d.whatsapp) {
+            var row = startRow + i;
+            sh.getRange(row, 4).setValue(d.pais || '');
+            sh.getRange(row, 5).setNumberFormat('@').setValue(d.whatsapp);
+          }
+          return ContentService.createTextOutput(JSON.stringify({ ok: true, actualizado: !!d.whatsapp })).setMimeType(ContentService.MimeType.JSON);
         }
       }
     }

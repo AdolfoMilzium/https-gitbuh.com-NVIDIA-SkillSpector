@@ -562,7 +562,7 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
     var l=el('p','lead rise','Responde el test y recibe tu ruta personalizada: tu perfil de creador, lo que más te frena y tu primera semana, junto con la guía paso a paso para crearlo, publicarlo y mostrarlo, incluso con una audiencia pequeña.');l.style.setProperty('--d','.16s');d.appendChild(l);
     var f=el('div','facts rise');f.style.setProperty('--d','.24s');[['×9','economía de creadores hispana en Latinoamérica hacia 2033'],['11-13 %','crece al año el e-learning y las plataformas de cursos'],['74 %','de los productores en crecimiento tienen menos de 50 mil seguidores']].forEach(function(x){var c=el('div','fact');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));f.appendChild(c)});d.appendChild(f);
     var b=el('button','btn rise','Descubrir mi ruta');b.style.setProperty('--d','.32s');b.type='button';b.addEventListener('click',function(){pos=0;ans=[];show()});d.appendChild(b);
-    d.appendChild(el('p','hint','Fuentes: Hotmart (proyección de una plataforma con interés comercial), Arizton y Stratistics MRC. Tus respuestas sirven para armar tu resultado. En este prototipo no se guardan ni se envían.'));
+    d.appendChild(el('p','hint','Fuentes: Hotmart (proyección de una plataforma con interés comercial), Arizton y Stratistics MRC. Tus respuestas sirven para armar tu resultado.'+(LEAD_WEBHOOK?'':' En este prototipo no se guardan ni se envían.')));
     app.appendChild(d);
   }
   function show(){var s=SEQ[pos];if(s.q!=null)question(s.q);else dataCard(s.d)}
@@ -596,48 +596,38 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
     if(!LEAD_WEBHOOK)return;
     try{fetch(LEAD_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}).catch(function(){})}catch(e){}
   }
-  function leadForm(ctx){
-    var opener=document.activeElement;
+  function gateForm(ctx,cb){
     var ov=el('div','ld');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fm-t');
-    var bx=el('div','ld-box fm-box');var h=el('h2',null,'¿A quién le preparamos la guía?');h.id='fm-t';bx.appendChild(h);
-    bx.appendChild(el('p','ld-sub','Solo 3 datos y la preparamos para ti.'));
+    var bx=el('div','ld-box fm-box');var h=el('h2',null,'Tu ruta personalizada está lista');h.id='fm-t';bx.appendChild(h);
+    bx.appendChild(el('p','ld-sub','¿A dónde la enviamos? La ves ahora mismo y también te llega a tu correo.'));
     var f=el('form','fm');f.noValidate=true;
     function field(id,label,type,ac,ph){var d=el('div');var l=el('label',null,label);l.htmlFor=id;var i=el('input');i.id=id;i.type=type;i.name=id;i.autocomplete=ac;if(ph)i.placeholder=ph;i.required=true;var e=el('div','err');e.id=id+'-e';i.setAttribute('aria-describedby',e.id);d.appendChild(l);d.appendChild(i);d.appendChild(e);return d}
     f.appendChild(field('f-nom','Nombre','text','given-name','Tu nombre'));
     f.appendChild(field('f-mail','Correo electrónico','email','email','tucorreo@ejemplo.com'));
-    var qc=(function(){var m={co:'co',mx:'mx',ar:'ar',cl:'cl',pe:'pe',es:'es',lat:'',otro:'otro'};return m[ctx.paisKey]||''})();
-    var dw=el('div');var lw=el('label',null,'WhatsApp');lw.htmlFor='f-wa';var ph=el('div','phone');
-    var sel=el('select');sel.id='f-pais';sel.name='pais';sel.autocomplete='country-name';sel.setAttribute('aria-label','País y código de WhatsApp');
-    var o0=el('option',null,'País');o0.value='';sel.appendChild(o0);
-    CTRY.forEach(function(c){var o=el('option',null,c[2]?c[1]+' +'+c[2]:c[1]);o.value=c[0];if(c[0]===qc)o.selected=true;sel.appendChild(o)});
-    var wi=el('input');wi.id='f-wa';wi.type='tel';wi.name='whatsapp';wi.autocomplete='tel-national';wi.inputMode='tel';wi.placeholder='Tu número';wi.required=true;
-    var ew=el('div','err');ew.id='f-wa-e';wi.setAttribute('aria-describedby','f-wa-e');
-    ph.appendChild(sel);ph.appendChild(wi);dw.appendChild(lw);dw.appendChild(ph);dw.appendChild(ew);f.appendChild(dw);
-    var cw=el('label','chk');var cb=el('input');cb.type='checkbox';cb.id='f-ok';cw.appendChild(cb);cw.appendChild(el('span',null,'Acepto recibir mi guía y mensajes relacionados por correo y WhatsApp. Puedo darme de baja cuando quiera.'));
+    var cw=el('label','chk');var cb2=el('input');cb2.type='checkbox';cb2.id='f-ok';cw.appendChild(cb2);cw.appendChild(el('span',null,'Acepto recibir mi guía y mensajes relacionados por correo. Puedo darme de baja cuando quiera.'));
     var ek=el('div','err');ek.id='f-ok-e';f.appendChild(cw);f.appendChild(ek);
-    var act=el('div','fm-actions');var go=el('button','btn','Preparar mi guía');go.type='submit';var cn=el('button','btn ghost','Ahora no');cn.type='button';act.appendChild(go);act.appendChild(cn);f.appendChild(act);
+    var act=el('div','fm-actions');var go=el('button','btn','Ver mi ruta');go.type='submit';var bk=el('button','btn ghost','← Volver');bk.type='button';act.appendChild(go);act.appendChild(bk);f.appendChild(act);
     if(!LEAD_WEBHOOK)f.appendChild(el('p','fm-note','Prototipo: tus datos no se envían ni se guardan.'));
     bx.appendChild(f);ov.appendChild(bx);document.body.appendChild(ov);
-    function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',onKey);if(opener&&opener.focus)opener.focus()}
-    function onKey(e){if(e.key==='Escape')close();if(e.key==='Tab'){var q=[].slice.call(ov.querySelectorAll('input,select,button')).filter(function(x){return !x.disabled});if(!q.length)return;var a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
-    document.addEventListener('keydown',onKey);cn.addEventListener('click',close);
+    function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',onKey)}
+    function onKey(e){if(e.key==='Tab'){var q=[].slice.call(ov.querySelectorAll('input,button')).filter(function(x){return !x.disabled});if(!q.length)return;var a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+    document.addEventListener('keydown',onKey);
+    bk.addEventListener('click',function(){close();show()});
     setTimeout(function(){var n=document.getElementById('f-nom');if(n)n.focus()},60);
     function bad(id,msg){var i=document.getElementById(id),e=document.getElementById(id+'-e');if(i)i.classList.toggle('bad',!!msg);e.textContent=msg||'';e.classList.toggle('on',!!msg);return !!msg}
-    function clr(e){var t=e.target;if(!t||!t.id)return;var er=document.getElementById(t.id+'-e');if(t.classList)t.classList.remove('bad');if(er){er.textContent='';er.classList.remove('on')}if(t===cb){ek.textContent='';ek.classList.remove('on')}}
+    function clr(e){var t=e.target;if(!t||!t.id)return;var er=document.getElementById(t.id+'-e');if(t.classList)t.classList.remove('bad');if(er){er.textContent='';er.classList.remove('on')}if(t===cb2){ek.textContent='';ek.classList.remove('on')}}
     f.addEventListener('input',clr);f.addEventListener('change',clr);
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var nom=document.getElementById('f-nom').value.trim(),mail=document.getElementById('f-mail').value.trim(),pais=sel.value,wa=wi.value.replace(/[\s().-]/g,'');
+      var nom=document.getElementById('f-nom').value.trim(),mail=document.getElementById('f-mail').value.trim();
       var errs=[];
       errs.push(bad('f-nom',nom.length<2?'Escribe tu nombre.':''));
       errs.push(bad('f-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?'':'Escribe un correo válido, por ejemplo nombre@correo.com.'));
-      var wmsg=!pais?'Selecciona tu país.':(/^\d{6,14}$/.test(wa)?'':'Escribe solo los números de tu WhatsApp, sin el código del país.');
-      errs.push(bad('f-wa',wmsg));sel.classList.toggle('bad',!pais);
-      var okc=cb.checked;ek.textContent=okc?'':'Para enviarte la guía necesitamos tu autorización.';ek.classList.toggle('on',!okc);
-      if(errs.some(Boolean)||!okc){var first=f.querySelector('input.bad,select.bad');if(first)first.focus();else cb.focus();return}
-      var c=CTRY.filter(function(x){return x[0]===pais})[0];
-      var lead={nombre:cap(nom),correo:mail.toLowerCase(),pais:c[1],whatsapp:(c[2]?'+'+c[2]:'')+wa,consentimiento:true,fecha:new Date().toISOString(),resultado:ctx};
-      sendLead(lead);close();guideLoading(lead);
+      var okc=cb2.checked;ek.textContent=okc?'':'Para enviarte la guía necesitamos tu autorización.';ek.classList.toggle('on',!okc);
+      if(errs.some(Boolean)||!okc){var first=f.querySelector('input.bad');if(first)first.focus();else cb2.focus();return}
+      var c=CTRY.filter(function(x){return x[0]===ctx.paisKey})[0];
+      var lead={nombre:cap(nom),correo:mail.toLowerCase(),pais:c?c[1]:(ctx.paisKey==='lat'?'Latinoamérica':''),whatsapp:'',consentimiento:true,fecha:new Date().toISOString(),etapa:'resultado',resultado:ctx};
+      sendLead(lead);close();cb(lead);
     });
   }
   function guideLoading(lead){
@@ -680,15 +670,17 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
   }
 
   /* ---------- resultado ---------- */
-  function result(){
+  function result(lead){
     var sc={experto:0,creador:0,explorador:0,extra:0},tags={},blk='empezar';
     ans.forEach(function(idx,qi){var op=Q[qi].o[idx];if(!op)return;var s=op[1]||{};for(var k in s)sc[k]+=s[k];if(op[2]){if(Q[qi].block)blk=op[2];else tags[op[2]]=1}});
     var ORDER=['experto','creador','explorador','extra'];
     var best=ORDER.reduce(function(a,b){return sc[b]>sc[a]?b:a},ORDER[0]);
     var P=PROFILES[best],B=BLOCK[blk];
     var rit=pick(tags,['t3','t2','t1','t0'],'t1'),niv=pick(tags,['ia0','ia1','ia2'],'ia1'),inv=pick(tags,['i0','i1','i2','i3'],'i0'),area=pick(tags,Object.keys(AREA),'a_otro'),pais=pick(tags,Object.keys(PAIS),'otro');
+    var ctx={perfil:P.name,bloque:B.n,ritmo:RITMO[rit],nivel_ia:NIVEL[niv],area:AREA[area],mercado:PAIS[pais],inversion:INV[inv],paisKey:pais};
+    if(!lead){gateForm(ctx,function(l){result(l)});return}
     clear();var r=el('div','res');
-    var pf=el('div','profile rise');pf.appendChild(el('p','badge','Tu perfil'));pf.appendChild(el('h1','gt',P.name));pf.appendChild(el('p','desc',P.desc));r.appendChild(pf);
+    var pf=el('div','profile rise');pf.appendChild(el('p','badge',lead.nombre.split(' ')[0]+', tu perfil'));pf.appendChild(el('h1','gt',P.name));pf.appendChild(el('p','desc',P.desc));r.appendChild(pf);
     var total=ORDER.reduce(function(a,k){return a+sc[k]},0)||1;
     var aff=el('div','chartbox rise');aff.style.setProperty('--d','.12s');aff.appendChild(el('h3',null,'Tu afinidad con cada perfil'));
     aff.appendChild(pbar(ORDER.slice().sort(function(a,b){return sc[b]-sc[a]}).map(function(k,i){return {l:PROFILES[k].name,p:sc[k]/total*100,c:i===0?'gold':'dim',glow:i===0}}),'Reparto de tus respuestas entre los cuatro perfiles'));
@@ -705,7 +697,7 @@ h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8
     var c3=el('div','card next rise');c3.appendChild(el('h3',null,'Tu siguiente paso: mira este video'));
     var a=el('a','vid');a.href=B.vid[1];a.target='_blank';a.rel='noopener';var pl=el('span','play','▶');pl.setAttribute('aria-hidden','true');a.appendChild(pl);var tx=el('span');tx.appendChild(el('b',null,B.vid[0]));tx.appendChild(el('span','muted','Dura menos de un minuto. Se abre en YouTube.'));a.appendChild(tx);c3.appendChild(a);
     r.appendChild(c3);
-    var c4=el('div','card next rise');c4.appendChild(el('p','badge','Tu ruta completa'));c4.appendChild(el('h3',null,'La guía «Tu primer producto digital con IA»'));c4.appendChild(el('p',null,'Es la guía paso a paso que te lleva de elegir un problema a publicar tu producto y mostrarlo. Lo que viste en tu resultado, aplicado en orden y sin adivinar:'));var gu=el('ul');['5 pasos: elegir el problema, crear el contenido con IA, diseñar la portada, subirlo a una plataforma y crear contenido para mostrarlo','Plan de 30 días y caso práctico, de la idea al lanzamiento','Los 12 errores más comunes y cómo evitarlos, con una checklist al final de cada paso','Biblioteca de prompts y 6 videos explicativos para seguir cada paso'].forEach(function(x){gu.appendChild(el('li',null,x))});c4.appendChild(gu);var cta=el('button','btn','Quiero la guía completa');cta.type='button';cta.addEventListener('click',function(){leadForm({perfil:P.name,bloque:B.n,ritmo:RITMO[rit],nivel_ia:NIVEL[niv],area:AREA[area],mercado:PAIS[pais],inversion:INV[inv],paisKey:pais})});c4.appendChild(cta);r.appendChild(c4);
+    var c4=el('div','card next rise');c4.appendChild(el('p','badge','Tu ruta completa'));c4.appendChild(el('h3',null,'La guía «Tu primer producto digital con IA»'));c4.appendChild(el('p',null,'Es la guía paso a paso que te lleva de elegir un problema a publicar tu producto y mostrarlo. Lo que viste en tu resultado, aplicado en orden y sin adivinar:'));var gu=el('ul');['5 pasos: elegir el problema, crear el contenido con IA, diseñar la portada, subirlo a una plataforma y crear contenido para mostrarlo','Plan de 30 días y caso práctico, de la idea al lanzamiento','Los 12 errores más comunes y cómo evitarlos, con una checklist al final de cada paso','Biblioteca de prompts y 6 videos explicativos para seguir cada paso'].forEach(function(x){gu.appendChild(el('li',null,x))});c4.appendChild(gu);var wb=el('div','fm wa-opt');var wl=el('label',null,'¿La quieres también por WhatsApp? (opcional)');wl.htmlFor='r-wa';wb.appendChild(wl);var ph=el('div','phone');var sel=el('select');sel.id='r-pais';sel.setAttribute('aria-label','País y código de WhatsApp');var o0=el('option',null,'País');o0.value='';sel.appendChild(o0);CTRY.forEach(function(c){var o=el('option',null,c[2]?c[1]+' +'+c[2]:c[1]);o.value=c[0];if(c[0]===pais)o.selected=true;sel.appendChild(o)});var wi=el('input');wi.id='r-wa';wi.type='tel';wi.autocomplete='tel-national';wi.inputMode='tel';wi.placeholder='Tu número';wi.setAttribute('aria-describedby','r-wa-e');ph.appendChild(sel);ph.appendChild(wi);wb.appendChild(ph);var we=el('div','err');we.id='r-wa-e';wb.appendChild(we);wb.appendChild(el('p','fm-note','Si lo agregas, aceptas recibir mensajes por WhatsApp. Puedes omitirlo.'));function wclr(){wi.classList.remove('bad');sel.classList.remove('bad');we.textContent='';we.classList.remove('on')}wi.addEventListener('input',wclr);sel.addEventListener('change',wclr);c4.appendChild(wb);var cta=el('button','btn','Quiero la guía completa');cta.type='button';cta.addEventListener('click',function(){var w=wi.value.replace(/[\s().-]/g,'');if(w){var m=!sel.value?'Selecciona tu país.':(/^\d{6,14}$/.test(w)?'':'Escribe solo los números, sin el código del país.');if(m){we.textContent=m;we.classList.add('on');(sel.value?wi:sel).classList.add('bad');(sel.value?wi:sel).focus();return}var c=CTRY.filter(function(x){return x[0]===sel.value})[0];lead.pais=c[1];lead.whatsapp=(c[2]?'+'+c[2]:'')+w;lead.etapa='whatsapp';lead.fecha=new Date().toISOString();sendLead(lead)}guideLoading(lead)});c4.appendChild(cta);r.appendChild(c4);
     var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
     r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos. Los ejemplos de la guía son ilustrativos y los resultados dependen de cada persona.'));
     app.appendChild(r);window.scrollTo(0,0);
