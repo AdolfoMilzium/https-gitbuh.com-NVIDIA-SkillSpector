@@ -107,9 +107,9 @@ svg text{font-family:var(--body)}
 .ax{stroke:rgba(255,255,255,.09);stroke-width:1}
 .tx{fill:var(--muted);font-size:11.5px} .tx2{fill:var(--muted);font-size:10.5px}
 .tv{fill:#fff;font-size:12px;font-weight:700}
-.tl{fill:var(--soft);font-size:12px}
+.tl{fill:var(--soft);font-size:12px} .tvd{fill:#1a1405;font-size:12px;font-weight:900}
 .t-gold{fill:var(--gold2);font-size:11.5px;font-weight:900} .t-teal{fill:var(--teal);font-size:12px;font-weight:900} .t-blue{fill:var(--blue);font-size:12px;font-weight:900}
-.f-gold{fill:url(#gGold)} .f-teal{fill:url(#gTeal)} .f-blue{fill:url(#gBlue)} .f-bad{fill:url(#gBad)} .f-dim{fill:url(#gDim)} .f-track{fill:rgba(255,255,255,.07)}
+.f-gold{fill:url(#gGold)} .f-teal{fill:url(#gTeal)} .f-blue{fill:url(#gBlue)} .f-bad{fill:url(#gBad)} .f-dim{fill:url(#gDim)} .f-vio{fill:url(#gVio)} .f-track{fill:rgba(255,255,255,.07)}
 .s-gold{stroke:var(--gold)} .s-teal{stroke:var(--teal)} .s-blue{stroke:var(--blue)}
 .hi{stroke:#fff;stroke-width:2}
 .bx{transform-box:fill-box;transform-origin:left center;animation:growX .8s cubic-bezier(.2,.7,.2,1) both}
@@ -127,6 +127,19 @@ svg text{font-family:var(--body)}
 .ph span{font-size:.88rem;color:var(--muted)}
 .ph.now{background:linear-gradient(90deg,rgba(224,185,74,.16),rgba(224,185,74,.03));}
 .ph.now i{background:var(--gold);color:var(--onGold);border-color:var(--gold)}
+
+.cmpwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.cmp{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:grid;gap:12px;align-content:start}
+.cmp h3{font-family:var(--body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900}
+.cmp.gold{border-color:var(--lineGold)} .cmp.gold h3{color:var(--gold)}
+.cmp.yes{border-color:rgba(61,214,190,.4)} .cmp.yes h3{color:var(--teal)}
+.cmp.no{border-color:rgba(255,130,114,.4)} .cmp.no h3{color:var(--coral)}
+.cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.cmp li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:.98rem;color:var(--soft);line-height:1.5}
+.cmp li::before{content:"\2713";color:var(--teal);font-weight:900}
+.cmp.gold li::before{content:"\2022";color:var(--gold)}
+.cmp.no li::before{content:"\2715";color:var(--coral)}
+h3.sec{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-top:8px;text-wrap:balance}
 
 /* resultado */
 .res{display:grid;gap:20px}
@@ -161,6 +174,7 @@ svg text{font-family:var(--body)}
   <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff0d8"/><stop offset="1" stop-color="#14997f"/></linearGradient>
   <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcff"/><stop offset="1" stop-color="#4a68d8"/></linearGradient>
   <linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa090"/><stop offset="1" stop-color="#c9503f"/></linearGradient>
+  <linearGradient id="gVio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb8ff"/><stop offset="1" stop-color="#7d55d8"/></linearGradient>
   <linearGradient id="gDim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6785"/><stop offset="1" stop-color="#3a4460"/></linearGradient>
 </defs></svg>
 <div class="bg" aria-hidden="true"></div>
@@ -307,7 +321,34 @@ svg text{font-family:var(--body)}
     s.appendChild(S('line',{x1:268,y1:100,x2:268,y2:90,stroke:'rgba(255,255,255,.5)','stroke-width':1}));
     text(s,268,72,'Economía de creadores','tv','middle');text(s,268,85,'en Latinoamérica (hoy)','tv','middle');
     return s}
-  function phases(list,now){var g=el('div','phases rise');g.style.setProperty('--d','.3s');list.forEach(function(x,i){var r=el('div','ph'+(i===now?' now':''));r.appendChild(el('i',null,String(i+1)));var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));r.appendChild(d);g.appendChild(r)});return g}
+  function phases(list,now){var g=el('div','phases rise');g.style.setProperty('--d','.3s');list.forEach(function(x,i){var r=el('div','ph'+(i===now?' now':''));r.appendChild(el('i',null,x[2]||String(i+1)));var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));r.appendChild(d);g.appendChild(r)});return g}
+  function compare(list){var w=el('div','cmpwrap rise');w.style.setProperty('--d','.2s');
+    list.forEach(function(x){var b=el('div','cmp '+x[2]);b.appendChild(el('h3',null,x[0]));var u=el('ul');x[1].forEach(function(i){u.appendChild(el('li',null,i))});b.appendChild(u);w.appendChild(b)});return w}
+  function ganttChart(rows,label){
+    var W=380,rh=46,H=rows.length*rh+36,x0=134,len=232,s=svg(W,H,label);
+    function X(d){return x0+(d-1)/30*len}
+    [1,7,14,21,30].forEach(function(d){var x=X(d);s.appendChild(S('line',{x1:x,y1:2,x2:x,y2:rows.length*rh+2,'class':'ax'}));text(s,x,rows.length*rh+22,String(d),'tx','middle')});
+    text(s,x0-8,rows.length*rh+22,'Día','tx','end');
+    rows.forEach(function(r,i){var y=6+i*rh,w=(r.b-r.a+1)/30*len;
+      lines(s,x0-10,y+11,r.l,'tl','end');
+      s.appendChild(delay(S('rect',{x:X(r.a),y:y,width:w,height:22,rx:11,'class':'bx f-'+r.c}),i));
+      var lab='días '+r.a+' a '+r.b;
+      if(r.b>=22)text(s,X(r.a)-8,y+16,lab,'tv','end');else text(s,X(r.a)+w+8,y+16,lab,'tv')});
+    return s}
+  function hypeEbook(label){
+    var W=380,H=276,s=svg(W,H,label),base=188;
+    s.appendChild(S('line',{x1:26,y1:base,x2:372,y2:base,'class':'ax'}));
+    s.appendChild(S('line',{x1:26,y1:14,x2:26,y2:base,'class':'ax'}));
+    var yl=text(s,12,100,'Expectativas','tx','middle');yl.setAttribute('transform','rotate(-90 12 100)');
+    s.appendChild(S('path',{d:'M26,186 C46,186 66,42 104,42 C144,42 152,168 192,168 C226,168 236,116 268,110 C295,104 315,102 366,102',fill:'none','class':'draw s-gold glow','stroke-width':3.5,pathLength:1,'stroke-linecap':'round'}));
+    [[38,'Detonante'],[104,'Pico de\nexpectativas\ninfladas'],[192,'Valle de la\ndesilusión'],[268,'Pendiente de\niluminación'],[338,'Meseta de\nproductividad']].forEach(function(p){
+      s.appendChild(S('line',{x1:p[0],y1:base,x2:p[0],y2:base+5,'class':'ax'}));
+      p[1].split('\n').forEach(function(l,i){text(s,p[0],base+18+i*12.5,l,'tx2','middle')})});
+    text(s,104,26,'"Dinero fácil"','t-teal','middle');
+    s.appendChild(delay(S('circle',{cx:330,cy:103,r:7.5,'class':'pt f-teal glow'}),0,1.1));
+    s.appendChild(S('line',{x1:330,y1:94,x2:330,y2:84,stroke:'rgba(255,255,255,.5)','stroke-width':1}));
+    text(s,372,62,'Ebook de consumo:','tv','end');text(s,372,76,'maduro y estable','t-teal','end');
+    return s}
   function growthChart(series,label){
     var W=380,H=262,px0=44,px1=352,py0=16,py1=200,xmin=2023,xmax=2033,ymax=1000,s=svg(W,H,label);
     function X(v){return px0+(v-xmin)/(xmax-xmin)*(px1-px0)}function Y(v){return py1-v/ymax*(py1-py0)}
@@ -366,90 +407,100 @@ svg text{font-family:var(--body)}
   function yours(txt){if(!txt)return null;var y=el('p','yours rise',txt);y.style.setProperty('--d','.35s');return y}
   function hero(val,cap,count){var h=el('div','heroStat rise');var v=el('div','big gt',val);if(count)v.setAttribute('data-count',val);h.appendChild(v);h.appendChild(el('p','cap',cap));return h}
   function country(){var t=tagsOf();return pick(t,['co','mx','ar','cl','pe','es','lat','otro'],'otro')}
-  var DISC='Cifras de informes públicos consultados en 2026. Son estimaciones y varían según la metodología. Describen la industria, no lo que ganará un autor individual.';
-
+  var DISC='Cifras de informes públicos consultados en 2026 por la guía (ver «Recursos y fuentes»). Son estimaciones, se actualizan y varían según la metodología. Describen a la industria, no lo que ganará un autor individual.';
   var CARDS=[
-   /* 1 · economía de creadores */
+   /* 1 · lo que cambió con la IA y lo que no (págs. 3-4 de la guía) */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'La economía de los creadores casi se duplica en cuatro años'));
-     c.appendChild(el('p','lead','Cada vez más personas convierten lo que saben en productos digitales: ebooks, cursos, plantillas y comunidades. Goldman Sachs estima que esta economía pasa de unos 250 a unos 480 mil millones de dólares entre 2023 y 2027.'));
-     c.appendChild(hero('~480 mil M','dólares: tamaño que Goldman Sachs proyecta para la economía global de creadores en 2027, casi el doble de 2023.'));
-     c.appendChild(box('Economía global de creadores (USD miles de millones)',vbar([
-       {l:'2023',v:250,c:'gold'},{l:'2027\n(proyección)',v:480,c:'teal'}],0,500,[0,250,500],'Economía global de creadores en 2023 y proyección para 2027'),
-       'Goldman Sachs Research (pronóstico de 2023): cerca de USD 250 mil millones en 2023, con un crecimiento anual compuesto cercano a 14 % hasta 2027. Otras firmas miden con definiciones distintas y dan cifras diferentes.',null,1));
-     c.appendChild(stats([['50 M','creadores en el mundo, con un crecimiento esperado de 10 % a 20 % anual durante cinco años (Goldman Sachs)'],['~14 %','crecimiento anual estimado de la economía de creadores entre 2022 y 2027 (Goldman Sachs)']]));
-     c.appendChild(mean('El conocimiento empaquetado en productos digitales ya es una economía de cientos de miles de millones de dólares, y se proyecta que casi se duplique. Entrar hoy es entrar a un mercado que todavía se está expandiendo.'));
-     c.appendChild(el('p','disc','Proyección de una firma de inversión. Que el mercado crezca no garantiza resultados individuales: según Goldman Sachs, alrededor del 4 % de los creadores gana más de USD 100.000 al año. La diferencia la marcan el nicho, la promesa y la constancia.'));return c},
-   /* 2 · curva de sobreexpectación aplicada al producto digital + curvas de crecimiento */
-   function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'La curva de la sobreexpectación: el producto digital entra en su etapa de crecimiento'));
-     c.appendChild(el('p','lead','Todo mercado nuevo pasa por una curva: entusiasmo, ajuste y crecimiento sostenido. Esta es esa curva aplicada al producto digital, y debajo las proyecciones que la respaldan.'));
-     c.appendChild(hero('×2 a ×9','veces que se proyecta que crezca cada mercado: de casi el doble en la economía global de creadores a nueve veces en Latinoamérica.'));
-     c.appendChild(box('El ciclo de la sobreexpectación aplicado al producto digital',hypeDP('Curva de sobreexpectación del producto digital con la economía de creadores de Latinoamérica en la pendiente de iluminación'),
-       'Gráfico de elaboración propia, con el estilo del ciclo de sobreexpectación (Hype Cycle) de Gartner. No es una ubicación publicada por Gartner, que no publica en abierto una posición para esta categoría. La ubicación de la economía de creadores en Latinoamérica es una lectura orientativa basada en las proyecciones de crecimiento (×9 hacia 2033) y en la descripción de Hotmart de un mercado que entra en fase de escala.',null,1));
-     c.appendChild(phases([
-       ['Detonante','Aparecen las plataformas y los primeros creadores que venden lo que saben.'],
-       ['Pico de expectativas infladas','Entran muchos atraídos por promesas de dinero fácil.'],
-       ['Valle de la desilusión','Se retiran quienes esperaban resultados rápidos y queda quien entrega valor real.'],
-       ['Pendiente de iluminación','El mercado aprende qué funciona: un nicho claro, validación y método. Aquí se abre la ventana de oportunidad.'],
-       ['Meseta de productividad','Mercado establecido, con reglas claras y beneficios para quienes lo hacen bien.']],3));
-     c.appendChild(box('Curvas de crecimiento proyectado (índice, año base = 100)',growthChart([
-       {c:'gold',y0:2024,y1:2033,m:9,t:'×9 en 2033'},{c:'teal',y0:2023,y1:2027,m:1.92,t:'×1,9'},{c:'blue',y0:2025,y1:2031,m:2.05,t:'×2'}],'Curvas de crecimiento proyectado de la economía de creadores en Latinoamérica y global, y del e-learning mundial'),
-       'Hotmart (economía de creadores hispanohablante de Latinoamérica, ×9 hacia 2033), Goldman Sachs (economía global de creadores, de unos 250 a unos 480 mil millones de dólares entre 2023 y 2027) y Arizton (e-learning mundial, de 325 a 665 mil millones entre 2025 y 2031). Cada curva une la cifra inicial y la final publicadas con un crecimiento anual constante. Las definiciones y los plazos son distintos: compara las formas, no los valores.',[['gold','Creadores en Latinoamérica (Hotmart)'],['teal','Creadores global (Goldman Sachs)'],['blue','E-learning mundial (Arizton)']],2));
-     c.appendChild(mean('El ruido de las promesas de dinero fácil ya no es lo que mueve este mercado: hoy premia a quien aporta método, un nicho claro y un producto validado. Y las proyecciones dicen que el crecimiento sigue. Llegar en esta etapa es llegar cuando ya se sabe qué funciona.'));
-     c.appendChild(el('p','disc','La ubicación en la curva es una lectura orientativa, no un dato medido. Las proyecciones vienen de una firma de inversión, una firma de investigación y una plataforma del sector (parte interesada). Describen mercados, no lo que ganará una persona en particular: los resultados dependen de tu tema, tu oferta y tu constancia.'));return c},
-   /* 3 · demanda de aprender */
-   function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'La demanda por aprender online se duplica'));
-     c.appendChild(el('p','lead','Tres firmas proyectan que el mercado mundial de educación digital se duplica o más en pocos años, y Latinoamérica crece en la misma dirección.'));
-     c.appendChild(hero('×2 a ×2,8','veces que se proyecta que crezca el mercado mundial de e-learning según tres firmas, con horizontes entre 2030 y 2034.'));
-     c.appendChild(box('Mercado mundial de e-learning: hoy y proyección (USD miles de millones)',pairbar([
-       {l:'Arizton',a:{v:325,t:'2025'},b:{v:665,t:'2031'}},{l:'Grand View\nResearch',a:{v:299.7,t:'2024'},b:{v:842.6,t:'2030'}},{l:'IMARC',a:{v:369.7,t:'2025'},b:{v:731.8,t:'2034'}}],900,'Mercado mundial de e-learning actual y proyectado según tres firmas'),
-       'Arizton, Grand View Research (citada por Hopp) e IMARC (vía Research and Markets). Cada firma define distinto el alcance y usa un horizonte distinto. Algunas fuentes son páginas comerciales: tómalas como orientación.',[['gold','Año base'],['teal','Proyección']],1));
-     c.appendChild(box('E-learning en Latinoamérica (USD miles de millones)',vbar([
-       {l:'2024',v:30.5,c:'gold'},{l:'2030\n(proyección)',v:52.1,c:'teal'}],0,60,[0,20,40,60],'Mercado de e-learning en Latinoamérica 2024 y proyección 2030','',1),
-       'Research and Markets (vía BusinessWire, octubre de 2025): crecimiento cercano a 9,3 % anual.',null,2));
-     c.appendChild(stats([['+425 %','matrículas en cursos de IA generativa en Latinoamérica en un año: la mayor alza de cualquier región (Coursera, 2025)']]));
-     c.appendChild(mean('La gente ya está pagando por aprender. Un producto digital que enseña algo concreto y útil se apoya en una demanda que crece en todo el mundo y se acelera en Latinoamérica.'));
-     c.appendChild(el('p','disc','Cifras de informes de mercado y del Global Skills Report 2025 de Coursera. La demanda de aprendizaje no equivale a ingresos para un autor individual.'));return c},
-   /* 4 · Latinoamérica: creadores */
+     c.appendChild(el('h2',null,'La IA cambió el tiempo de producir. No cambió lo difícil.'));
+     c.appendChild(el('p','lead','Un producto digital es un archivo o un acceso que resuelve un problema concreto y que puedes vender muchas veces sin fabricarlo de nuevo: un ebook, un curso corto, una plantilla, una guía en PDF.'));
+     c.appendChild(hero('Semanas → días','lo que antes tomaba semanas de redacción, diseño y edición hoy se puede avanzar en días, con ayuda de la IA.'));
+     c.appendChild(compare([
+       ['Lo que cambió',['El costo y el tiempo de producir.','Un primer borrador se avanza en días, no en semanas.'],'gold'],
+       ['Lo que no cambió',['Elegir un problema que importe.','Entregar un resultado real.','Encontrar a las personas que lo necesitan.'],'gold']]));
+     c.appendChild(compare([
+       ['Sí es',['Un método paso a paso para sacar un primer producto, validado y publicado.','Un proceso donde la IA acelera y tú aportas criterio, experiencia y revisión.','Un negocio que se construye con pruebas pequeñas y mejora semana a semana.'],'yes'],
+       ['No es',['Una fórmula para «ganar dinero rápido» ni una promesa de ingresos.','Un sistema para publicar contenido genérico generado en masa.','Una apuesta única que sale bien o mal a la primera.'],'no']]));
+     c.appendChild(mean('Lo que la guía te da es el método para hacer bien la parte difícil, con la IA acelerando la producción. No promete que ahora sea fácil ganar dinero, y esa claridad es lo que la hace creíble.'));
+     c.appendChild(el('p','disc','Contenido de la sección «Antes de empezar: la promesa realista» de la guía.'));return c},
+   /* 2 · el mercado en cifras (págs. 6-9) */
    function(){var c=el('div','data'),k=country();
-     c.appendChild(el('h2',null,'En Latinoamérica la economía de creadores se multiplicaría por nueve'));
-     c.appendChild(el('p','lead','Un estudio de Hotmart proyecta que la economía de creadores hispanohablante de la región crece cerca de 27 % al año hasta 2033, con compradores que ya compran entre países.'));
-     c.appendChild(hero('×9','crecimiento proyectado de la economía de creadores hispanohablante de Latinoamérica hacia 2033 (Hotmart, estudio de 2025).'));
-     c.appendChild(box('Economía de creadores en Latinoamérica hispanohablante (USD miles de millones)',vbar([
-       {l:'2024',v:10.8,c:'gold'},{l:'2033\n(proyección)',v:98,c:'teal'}],0,100,[0,50,100],'Economía de creadores en Latinoamérica en 2024 y proyección para 2033','',1),
-       'Hotmart proyecta una multiplicación por nueve hacia 2033. Las cifras en dólares (cerca de 10,8 mil millones en 2024 y cerca de 98 mil millones en 2033) las atribuyen medios a Grand View Research y no son de Hotmart. Hotmart es parte interesada.',null,1));
-     c.appendChild(stats([['8,7 M','compradores en Hotmart Latinoamérica desde su fundación en la región'],['+50 %','de las transacciones de Hotmart en la región ocurren entre países distintos: tu mercado es toda Latinoamérica'],['34 %','de los productores tiene 3 o más productos activos'],['+700 %','cursos y productos de IA en Hotmart Latinoamérica entre 2023 y 2025'],['74 %','de los productores en crecimiento tienen menos de 50 mil seguidores']]));
-     var nota={co:'Tu país: según Hotmart, Colombia lidera la base regional de productores, seguida por México, Argentina y Perú.',mx:'Tu país: México lidera el alza de matrículas de IA generativa en Latinoamérica (+356 %, según prensa que cita el reporte de Coursera) y es el segundo país en base de productores de Hotmart.',ar:'Tu país: Argentina es el tercero en base regional de productores de Hotmart, después de Colombia y México.',pe:'Tu país: Perú es el cuarto en base regional de productores de Hotmart, y el país latinoamericano mejor ubicado en el ranking de matrículas de IA generativa de Coursera.',cl:'Tu país: Chile forma parte del grupo de países que, según Hotmart, concentra el 85 % de los creadores hispanohablantes.',es:'España no aparece en estas cifras de Latinoamérica.',lat:'',otro:''}[k];
+     c.appendChild(el('h2',null,'Hay mercado, pero se gana por nicho, calidad y distribución'));
+     c.appendChild(el('p','lead','El mercado mundial de ebooks de consumo es grande y maduro. Crece, pero ya no a los ritmos de hace una década: es un mercado estable, no uno en explosión.'));
+     c.appendChild(hero('15 a 22','mil millones de dólares movió el mercado mundial de ebooks de consumo en 2025, según la mayoría de las firmas consultadas por la guía.'));
+     c.appendChild(box('Mercado mundial de ebooks 2025 · estimaciones (USD miles de millones)',hbar([
+       {l:'Best Writing',v:14.9},{l:'Ken Research /\nStatista',v:15.4},{l:'Mordor\nIntelligence',v:18.0},{l:'Knowledge\nSourcing',v:21.9},{l:'Fortune Business\nInsights',v:50.6,c:'dim'}],55,'Estimaciones del mercado mundial de ebooks en 2025'),
+       'Best Writing, Ken Research/Statista, Mordor Intelligence, Knowledge Sourcing y Fortune Business Insights. La barra gris usa una definición más amplia (incluye segmentos educativos y profesionales): trátala con cautela.',null,1));
+     c.appendChild(box('Dónde está el ebook en el ciclo de sobreexpectación',hypeEbook('Curva de sobreexpectación con el ebook de consumo en la meseta de productividad, como mercado maduro y estable'),
+       'Gráfico de elaboración propia con el estilo del ciclo de sobreexpectación (Hype Cycle) de Gartner. No es una ubicación publicada por Gartner. La posición del ebook es una lectura de los datos de la guía: mercado grande, con crecimiento que bajó de más de 20 % anual hace una década a entre 1 % y 3 %.',null,2));
+     c.appendChild(box('Ebooks en español · crecimiento 2025 (%)',vbar([
+       {l:'Mercado\ntotal',v:1.5,c:'teal'},{l:'España',v:3,c:'teal',hi:k==='es'},{l:'Lat. Latina',v:3,c:'teal',hi:/^(co|ar|cl|pe|lat)$/.test(k)},{l:'México',v:-1,hi:k==='mx'}],-2,4,[-2,0,2,4],'Crecimiento de ebooks en español en 2025',' %',1),
+       'Informe Bookwire 2025. Cifras aproximadas según el informe. Miden sobre todo ventas de editoriales.',null,3));
+     c.appendChild(stats([['56,6 %','de las ventas de ebooks de editoriales latinoamericanas están entre 5 y 12,99 euros (2025)'],['+16 %','más títulos disponibles en Latinoamérica en 2025: más oferta compitiendo por el mismo lector']]));
+     var nota={co:'Tu país: Colombia aparece con unos USD 3,7 millones en ebooks de consumo en 2024 (estimación de Statista). Los infoproductos que se venden directo en plataformas como Hotmart probablemente no están en estos informes.',mx:'Tu país: México aparece con -1 % en 2025 según Bookwire (ventas de editoriales distribuidas). Esas cifras no reflejan lo que se vende directo en plataformas.',es:'Tu país: España es la referencia más grande del español, con unos USD 92,6 millones en ebooks de consumo en 2024.',ar:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',cl:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',pe:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',lat:'Tu región: Latinoamérica. Los informes miden sobre todo editoriales, y los infoproductos que se venden directo en plataformas como Hotmart probablemente no quedan reflejados.',otro:''}[k];
      var y=yours(nota);if(y)c.appendChild(y);
-     c.appendChild(mean('No necesitas una audiencia enorme ni vender solo en tu país. La región entera es tu mercado, y la mayoría de los productores que crecen empezó con menos de 50 mil seguidores.'));
-     c.appendChild(el('p','disc','Datos de Hotmart, que es una plataforma y por lo tanto parte interesada, difundidos por prensa. Conviene verificarlos en el informe original antes de citarlos. Las notas varían en algunas cifras, por ejemplo la proporción de compras entre países.'));return c},
-   /* 5 · modelo probado, barrera baja */
+     c.appendChild(mean('Hay mercado, pero compites por nicho. Las guías, plantillas y mini cursos sobre un problema concreto no compiten con las novelas de las grandes editoriales: compiten por resolver algo puntual. El precio de entrada importa y el tramo de 5 a 13 euros concentra las ventas.'));
+     c.appendChild(el('p','disc',DISC));return c},
+   /* 3 · el camino: 5 pasos y 30 días (págs. 10-45) */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'Vender conocimiento digital es un modelo probado y con baja barrera de entrada'));
-     c.appendChild(el('p','lead','Crear una vez y vender muchas veces ya es una industria con plataformas especializadas, millones de compradores y una parte creciente de creadores independientes.'));
-     c.appendChild(hero('85 %','de los libros de Kindle Unlimited son autopublicados: el creador independiente ya es parte central del mercado (Best Writing).',true));
-     c.appendChild(box('Plataformas de venta de productos digitales y cursos (USD miles de millones)',vbar([
-       {l:'2025',v:2.7,c:'gold'},{l:'2032\n(proyección)',v:5.8,c:'teal'}],0,6,[0,2,4,6],'Mercado de plataformas de venta de productos digitales y cursos 2025 y proyección 2032','',1),
-       'Stratistics MRC: crecimiento cercano a 11,3 % anual hasta 2032. Es un segmento estrecho, el de las plataformas, no el total de ventas de productos digitales.',null,1));
-     c.appendChild(box('Un mercado ya probado, en porcentajes',pbar([
-       {l:'El ebook dentro del segmento de autopublicación (EE. UU.)',p:66,c:'gold'},{l:'Libros de Kindle Unlimited que son autopublicados',p:85,c:'teal'},{l:'Ventas de ebooks de editoriales latinoamericanas entre 5 y 12,99 euros',p:56.6,c:'blue',d:1}],'Porcentajes de autopublicación y de ventas en el rango de precio de entrada'),
-       'Grand View Research (autopublicación en EE. UU.), Best Writing (compilación) y datos de la industria de ebooks de editoriales latinoamericanas en 2025.',null,2));
-     c.appendChild(stats([['15 a 22 mil M','dólares: lo que mueve el mercado mundial de ebooks de consumo en 2025, según 4 de 5 firmas'],['USD 64,3 M','fondo global mensual de Kindle Select (abril 2026)']]));
-     c.appendChild(mean('El formato ebook es solo la puerta de entrada. El modelo ya está probado: se paga por un resultado claro, y el precio de entrada es accesible. Además puedes empezar con herramientas gratuitas, así que tu inversión principal es tu tiempo.'));
-     c.appendChild(el('p','disc','Cifras de informes públicos consultados en 2026, que son estimaciones. Hay mucha oferta: por eso importan un problema específico, una promesa clara y contenido propio para mostrar tu producto.'));return c},
-   /* 6 · por qué ahora */
+     c.appendChild(el('h2',null,'Del problema a tu primera publicación en 30 días'));
+     c.appendChild(el('p','lead','La guía ordena todo en cinco pasos y cuatro semanas. Lo importante es el orden, no la velocidad: adáptalo a tu tiempo.'));
+     c.appendChild(hero('30 días','de la idea a tu primera publicación: 5 pasos, cada uno con su tiempo sugerido, su herramienta clave y lo que logras.'));
+     c.appendChild(box('El plan de 30 días, paso a paso',ganttChart([
+       {l:'1 · Elige el\nproblema',a:1,b:7,c:'gold'},{l:'2 · Crea\ncon IA',a:8,b:14,c:'teal'},{l:'3 · Diseña\nla portada',a:15,b:17,c:'blue'},{l:'4 · Publica\ny vende',a:18,b:21,c:'bad'},{l:'5 · Muestra con\ncontenido',a:22,b:30,c:'vio'}],'Plan de 30 días con las fechas de cada uno de los cinco pasos'),
+       'Plan de 30 días de la guía: semana 1 problema y validación, semana 2 contenido con IA, semana 3 diseño y plataforma, semana 4 lanzamiento y contenido.',null,1));
+     c.appendChild(phases([
+       ['Paso 1 · Elige el problema','Herramienta clave: conversaciones reales con tu público. Logras una promesa clara en una sola frase.','1'],
+       ['Paso 2 · Crea con IA','Herramienta clave: un asistente de IA (Claude, ChatGPT o Gemini). Logras la versión 1.0 lista para diseñar.','2'],
+       ['Paso 3 · Diseña la portada','Herramienta clave: Canva o Express, con plantillas listas. Logras una portada legible incluso en miniatura.','3'],
+       ['Paso 4 · Publica y vende','Herramienta clave: Hotmart o Shopify. Logras un producto en línea con la compra de prueba hecha.','4'],
+       ['Paso 5 · Muestra con contenido','Herramienta clave: tu celular y un editor, por ejemplo CapCut. Logras constancia con un llamado a la acción claro.','5']],-1));
+     c.appendChild(stats([['Semana 1','Promesa validada: 10 conversaciones y 3 competidores analizados'],['Semana 2','Producto v1.0: un PDF de 22 páginas y una plantilla'],['Semana 3','Tienda lista: página publicada y compra de prueba hecha'],['Semana 4','Lanzamiento: 12 piezas de contenido publicadas']]));
+     c.appendChild(el('p','yours','Es el caso ilustrativo de Marcela, empleada de oficina con unas 6 horas a la semana, que lanza un primer producto sencillo en 30 días y sin inversión grande. Los números son ejemplos para mostrar el método, no resultados reales ni una promesa.'));
+     c.appendChild(mean('Sabes qué hacer cada semana y qué debes tener al terminar cada paso. Y si al día 30 no hay ventas, la guía te dice qué revisar y en qué orden.'));
+     c.appendChild(el('p','disc','Contenido de las secciones «Plan de 30 días» y «Caso práctico» de la guía.'));return c},
+   /* 4 · errores y dudas frecuentes (págs. 47-48) */
    function(){var c=el('div','data');
-     c.appendChild(el('h2',null,'Por qué ahora: todas las curvas apuntan hacia arriba'));
-     c.appendChild(el('p','lead','Resumen de lo que viste: producir es cada vez más barato y rápido, la demanda de aprender crece y los compradores ya están en toda la región. Estas son las proyecciones de crecimiento de cada segmento.'));
-     c.appendChild(hero('5 de 5','proyecciones de crecimiento que viste apuntan hacia arriba: economía de creadores global y regional, e-learning mundial y regional, y plataformas de productos digitales.'));
-     c.appendChild(box('Crecimiento anual proyectado por segmento (%)',hbar([
-       {l:'Creadores en\nLatinoamérica',v:27,c:'gold',d:0},{l:'Creadores\nglobal',v:14,c:'teal',d:0},{l:'E-learning\nmundial',v:12.7,c:'blue'},{l:'Plataformas de\nproductos digitales',v:11.3,c:'blue'},{l:'E-learning en\nLatinoamérica',v:9.3,c:'blue'}],55,'Crecimiento anual proyectado de cinco segmentos relacionados con el producto digital',' %'),
-       'Hotmart (creadores en Latinoamérica, hasta 2033); Goldman Sachs (creadores, 2022-2027); Arizton (e-learning mundial; otras firmas dan de 7,7 % a 19 %); Stratistics MRC; Research and Markets. Las métricas y los horizontes son distintos: es una comparación orientativa.',null,1));
-     c.appendChild(stats([['1','Producir es cada vez más barato y rápido: lo que tomaba semanas de redacción y diseño hoy se avanza en días.'],['2','La demanda de aprender online crece, sobre todo en IA y en Latinoamérica.'],['3','Hay plataformas, compradores y un mercado de toda la región disponibles para un creador sin audiencia enorme.']]));
-     c.appendChild(mean('Es una oportunidad grande y creciente. El momento favorece a quien empieza con método: un problema concreto, una promesa clara y un producto sencillo que valide antes de escalar.'));
-     c.appendChild(el('p','disc','Proyecciones de firmas de investigación y de plataformas del sector. Describen el crecimiento de los mercados, no lo que ganará una persona en particular: los resultados dependen de tu tema, tu oferta y tu constancia.'));return c}
+     c.appendChild(el('h2',null,'Los 12 errores más comunes, y cómo evitarlos'));
+     c.appendChild(el('p','lead','Cada paso de la guía termina con una lista de qué evitar y una checklist para saber si ya puedes avanzar.'));
+     c.appendChild(hero('12','errores comunes al crear y vender un primer producto digital, cada uno con su causa y su forma de evitarlo.',true));
+     c.appendChild(phases([
+       ['No validar','Habla con 5 a 10 personas antes de producir.','1'],
+       ['Público demasiado amplio','Define una persona concreta.','2'],
+       ['Producto gigante','Resuelve una sola cosa, bien.','3'],
+       ['Contenido genérico','Agrega ejemplos, voz y experiencia propias.','4'],
+       ['Promesas de ingresos','Promete proceso y aprendizaje, no dinero.','8'],
+       ['Rendirse pronto','Mide 30 días y ajusta una variable a la vez.','12']],-1));
+     c.appendChild(stats([['5','listas de «qué evitar en este paso», una por cada paso'],['5','checklists para avanzar, una por cada paso']]));
+     c.appendChild(el('h3','sec','Las dudas que casi todos tienen antes de empezar'));
+     c.appendChild(phases([
+       ['¿Necesito una audiencia grande para vender?','No es obligatorio, pero sí necesitas alguien a quien mostrárselo. Con una audiencia pequeña y bien enfocada, y un producto que resuelve un problema claro, puedes empezar.','?'],
+       ['¿Y si ya existen productos parecidos?','Es buena señal: hay demanda. Diferénciate por público, enfoque, formato o por tu experiencia concreta.','?'],
+       ['¿Cuánto debo invertir para empezar?','Puedes comenzar con planes gratuitos. La inversión principal es tu tiempo. Más adelante podrías pagar planes de herramientas o publicidad, pero no antes de validar.','?'],
+       ['¿Cuánto tarda en llegar la primera venta?','No hay una cifra fiable: depende del tema, la audiencia, la oferta y la constancia. Por eso la guía propone medir durante 30 días y ajustar, sin prometer plazos.','?']],-1));
+     c.appendChild(mean('Muchas dudas de compra ya están respondidas: no necesitas una audiencia enorme ni invertir mucho para empezar, y vas a saber cuáles son los errores que más hacen fracasar un primer producto antes de cometerlos.'));
+     c.appendChild(el('p','disc','Contenido de las secciones «Los 12 errores más comunes» y «Preguntas frecuentes» de la guía.'));return c},
+   /* 5 · qué incluye la guía (índice) */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Todo lo que incluye la guía'));
+     c.appendChild(el('p','lead','Es un recorrido completo, con un caso de principio a fin y herramientas para cada tarea, en el orden en que las vas a necesitar.'));
+     c.appendChild(hero('61','páginas con los 5 pasos, un caso práctico completo, el plan de 30 días y anexos de apoyo.',true));
+     c.appendChild(box('Páginas por sección de la guía',hbar([
+       {l:'Antes de empezar',v:3,d:0},{l:'Mercado en cifras',v:4,d:0,c:'teal'},{l:'Paso 1 · Problema',v:6,d:0},{l:'Paso 2 · Crea con IA',v:7,d:0},{l:'Paso 3 · Portada',v:6,d:0},{l:'Paso 4 · Publica',v:7,d:0},{l:'Paso 5 · Contenido',v:7,d:0},{l:'Caso práctico',v:2,d:0,c:'teal'},{l:'Plan de 30 días',v:2,d:0,c:'teal'},{l:'Errores y preguntas',v:2,d:0,c:'teal'},{l:'Biblioteca de prompts',v:9,d:0,c:'blue'},{l:'Glosario y recursos',v:3,d:0,c:'blue'}],10,'Número de páginas de cada sección de la guía'),
+       'Según el índice de la guía. Además incluye la portada, el índice y la contraportada.',null,1));
+     c.appendChild(stats([['46','prompts listos para copiar, uno por cada tarea de la guía (de P-00 a P-45)'],['6','videos explicativos: el recorrido completo y uno por cada paso'],['13','ilustraciones que resumen los métodos'],['5','checklists para avanzar, una por cada paso']]));
+     c.appendChild(mean('No compras información suelta: compras un orden. Cada tarea tiene su herramienta, su prompt y su criterio para saber si ya puedes avanzar al siguiente paso.'));
+     c.appendChild(el('p','disc','Contenido y numeración según el índice y los anexos de la guía.'));return c},
+   /* 6 · para quién es y qué esperar */
+   function(){var c=el('div','data');
+     c.appendChild(el('h2',null,'Antes de decidir: para quién es esta guía'));
+     c.appendChild(el('p','lead','La guía es un método, no una fórmula. Está hecha con una regla: primero validas y luego produces.'));
+     c.appendChild(hero('Primero valida','Un producto bien hecho para un problema que nadie tiene se queda sin vender. Un producto sencillo para un problema real se vende.'));
+     c.appendChild(compare([
+       ['Es para ti si…',['Sabes resolver algo y otras personas ya te piden ayuda, o quieres descubrirlo con el inventario de habilidades del Paso 1.','Puedes dedicar unas horas por semana durante 30 días.','Quieres publicar un primer producto sencillo, validado y sin una gran inversión.'],'yes'],
+       ['No es para ti si…',['Buscas ganar dinero rápido: la guía no promete ingresos ni plazos.','Quieres publicar contenido genérico generado en masa.','No piensas hablar con tu público antes de producir.'],'no']]));
+     c.appendChild(el('p','yours','Qué esperar: una primera venta no está garantizada, porque depende del tema, la oferta y la constancia. Si al día 30 no hay ventas, revisa en este orden: promesa, público, página de ventas y volumen de contenido. Cambia una variable a la vez.'));
+     c.appendChild(mean('Estás decidiendo con la información completa: qué recibes, cuánto tiempo pide, a quién le sirve y qué no promete. Si encajas con el perfil, la guía te da el camino ordenado para llegar a tu primer producto publicado.'));
+     c.appendChild(el('p','disc','Contenido de la guía «Tu primer producto digital con IA»: «Antes de empezar», «Plan de 30 días» y «Los 12 errores más comunes». Los ejemplos son ilustrativos y no son una promesa de ingresos.'));return c}
   ];
 
   /* cuenta numérica animada */
@@ -469,8 +520,8 @@ svg text{font-family:var(--body)}
     clear();var d=el('div','intro');
     d.appendChild(el('p','eyebrow rise','Test gratuito · 3 minutos'));
     var h=el('h1','rise');h.style.setProperty('--d','.08s');h.appendChild(document.createTextNode('¿Qué producto digital deberías crear '));h.appendChild(el('span','gt','primero'));h.appendChild(document.createTextNode('?'));d.appendChild(h);
-    var l=el('p','lead rise','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos reales sobre la oportunidad del producto digital: economía de creadores y educación online, en el mundo y en Latinoamérica.');l.style.setProperty('--d','.16s');d.appendChild(l);
-    var f=el('div','facts rise');f.style.setProperty('--d','.24s');[['16','preguntas'],['6','datos con gráficos'],['0','promesas de ingresos']].forEach(function(x){var c=el('div','fact');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));f.appendChild(c)});d.appendChild(f);
+    var l=el('p','lead rise','Responde 16 preguntas y descubre tu perfil de creador, lo que más te frena y el primer paso que te conviene. En el camino verás 6 datos clave sobre el mercado y sobre la guía «Tu primer producto digital con IA», para que decidas con información completa.');l.style.setProperty('--d','.16s');d.appendChild(l);
+    var f=el('div','facts rise');f.style.setProperty('--d','.24s');[['16','preguntas'],['6','datos clave'],['0','promesas de ingresos']].forEach(function(x){var c=el('div','fact');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));f.appendChild(c)});d.appendChild(f);
     var b=el('button','btn rise','Empezar el test');b.style.setProperty('--d','.32s');b.type='button';b.addEventListener('click',function(){pos=0;ans=[];show()});d.appendChild(b);
     d.appendChild(el('p','hint','Tus respuestas sirven para armar tu resultado. En este prototipo no se guardan ni se envían.'));
     app.appendChild(d);
@@ -495,7 +546,7 @@ svg text{font-family:var(--body)}
   }
   function dataCard(k){
     clear();var w=el('div');
-    w.appendChild(track('Dato '+(k+1)+' de '+CARDS.length,'Datos del mercado'));
+    w.appendChild(track('Dato '+(k+1)+' de '+CARDS.length,'Antes de decidir'));
     var c=CARDS[k]();w.appendChild(c);
     w.appendChild(dock(k===CARDS.length-1?'Ver mi resultado':'Seguir con el test'));
     app.appendChild(w);window.scrollTo(0,0);countUp(w);
@@ -519,7 +570,7 @@ svg text{font-family:var(--body)}
     [['Lo que más te frena',B.n],['Tu ritmo recomendado',RITMO[rit]],['Tu punto de partida con IA',NIVEL[niv]],['Tu área para empezar',AREA[area]],['Tu mercado',PAIS[pais]],['Tu inversión inicial',INV[inv]]].forEach(function(x){var t=el('div','tile');t.appendChild(el('div','l',x[0]));t.appendChild(el('div','v',x[1]));cols.appendChild(t)});r.appendChild(cols);
     if(tags.rapido){var h=el('div','card honest rise');h.appendChild(el('h3',null,'Una aclaración honesta'));h.appendChild(el('p',null,'Marcaste que esperas ganar dinero rápido y sin esfuerzo. Esta guía no promete eso: nadie puede garantizar una venta ni un plazo. Sí te da un proceso ordenado para construir un primer producto y medir en 30 días. Si eso es lo que buscas, sigue adelante.'));r.appendChild(h)}
     var c1=el('div','card rise');c1.appendChild(el('h3',null,'Lo que necesitas saber'));c1.appendChild(el('p',null,P.need));c1.appendChild(el('p',null,B.tip));
-    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. Los datos que viste muestran una economía de creadores que se proyecta casi al doble entre 2023 y 2027, y compradores en toda Latinoamérica. La demanda existe; tu trabajo es elegir un nicho concreto.'));
+    if(tags.b0)c1.appendChild(el('p',null,'Dijiste que casi nadie paga por información digital. El mercado de ebooks mueve entre 15 y 22 mil millones de dólares al año y hay guías, plantillas y cursos que la gente ya paga. Hay demanda, y también mucha oferta: por eso la guía insiste en elegir un problema concreto.'));
     if(tags.c2)c1.appendChild(el('p',null,'Compraste cursos que casi no terminaste. Esta guía es corta y va por pasos, con una lista de verificación al final de cada uno.'));
     if(tags.i0||tags.i1)c1.appendChild(el('p',null,'Puedes empezar con planes gratuitos: tu inversión principal es el tiempo, y conviene no invertir más antes de validar.'));
     r.appendChild(c1);
@@ -528,7 +579,7 @@ svg text{font-family:var(--body)}
     var a=el('a','vid');a.href=B.vid[1];a.target='_blank';a.rel='noopener';var pl=el('span','play','▶');pl.setAttribute('aria-hidden','true');a.appendChild(pl);var tx=el('span');tx.appendChild(el('b',null,B.vid[0]));tx.appendChild(el('span','muted','Dura menos de un minuto. Se abre en YouTube.'));a.appendChild(tx);c3.appendChild(a);
     var cta=el('button','btn','Quiero la guía completa');cta.type='button';var ts=el('p','toast');cta.addEventListener('click',function(){ts.textContent='Aquí irá tu enlace de venta cuando lo conectemos.'});c3.appendChild(cta);c3.appendChild(ts);r.appendChild(c3);
     var re=el('button','btn ghost','Repetir el test');re.type='button';re.addEventListener('click',intro);r.appendChild(re);
-    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones y proyecciones de informes públicos y de plataformas del sector, y describen los mercados, no lo que ganará una persona en particular. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
+    r.appendChild(el('p','fine','Resultado orientativo basado en tus respuestas. Las cifras de mercado son estimaciones de informes públicos consultados por la guía y describen a la industria, no lo que ganará una persona en particular. Los ejemplos de la guía son ilustrativos y no son una promesa de ingresos: los resultados dependen de tu tema, tu oferta y tu constancia.'));
     app.appendChild(r);window.scrollTo(0,0);
   }
   intro();
