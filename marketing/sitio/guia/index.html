@@ -174,6 +174,11 @@ details li{margin-block:4px}
 .bn p{margin:8px 0 0;color:var(--soft);font-size:.95rem}
 .bn.feat{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center;padding:30px 28px;border-color:var(--gold);background:linear-gradient(120deg,rgba(224,185,74,.22),rgba(109,139,255,.1))}
 .bn.feat .play{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f6dc8a,#e0b94a);color:var(--onGold);font-size:1.5rem;padding-left:4px;box-shadow:0 0 0 9px rgba(224,185,74,.16),0 12px 36px rgba(224,185,74,.3)}
+.bn.feat{border-width:2px;box-shadow:0 0 0 1px rgba(246,220,138,.25),0 22px 70px rgba(224,185,74,.22)}
+.bn.feat .sp{position:absolute;top:0;right:0;z-index:2;padding:8px 18px 8px 20px;border-radius:0 0 0 16px;font-weight:900;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--onGold);background:linear-gradient(90deg,#f6dc8a,#e0b94a,#f6dc8a);background-size:200% 100%;animation:spsh 3.4s linear infinite}
+@keyframes spsh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.bn.feat .sp{animation:none}}
+@media (max-width:640px){.bn.feat[data-r]{padding-top:54px}.bn.feat .sp{left:0;border-radius:0 0 14px 14px;text-align:center}}
 .bn.feat h3{font-size:clamp(1.1rem,3.4vw,1.5rem)}
 .bn.feat .sub{display:block;margin-top:6px;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
 .bn.feat .ws-det[hidden]{display:none}
@@ -407,7 +412,7 @@ footer p{margin:6px 0}
     <div class="bn" data-r><span class="k">Bono 2</span><h3>Biblioteca de prompts</h3><p>Más de 40 prompts para copiar y adaptar, en el orden en que los vas a necesitar, con un bloque de contexto para que la IA escriba con tu voz.</p></div>
     <div class="bn" data-r><span class="k">Bono 3</span><h3>Checklists y hojas de trabajo</h3><p>Una checklist de avance y una hoja “Mi problema, mi contenido, mi diseño, mi publicación” por cada paso, y la lista de los 12 errores.</p></div>
     <div class="bn" data-r><span class="k">Bono 4</span><h3>Tu ruta personalizada</h3><p id="b4">El resultado de tu test: tu perfil de creador, lo que más te frena y tu primera semana de acción.</p></div>
-    <div class="bn feat" data-r><div class="play" aria-hidden="true">▶</div><div><span class="k">Bono 5 · Clase workshop</span><h3>Tu primer producto digital: la clase workshop</h3><span class="sub">De 0 a tu primer producto</span><p>Una clase práctica que recorre el camino de la guía de principio a fin: empiezas desde cero y terminas con tu primer producto digital listo para publicar. Ves cada paso aplicado y lo llevas a tu propio tema.</p><p class="ws-det" id="wsdet" hidden></p></div></div>
+    <div class="bn feat" data-r><span class="sp">★ Bono súper especial</span><div class="play" aria-hidden="true">▶</div><div><span class="k">Bono 5 · Clase workshop</span><h3>Tu primer producto digital: la clase workshop</h3><span class="sub">De 0 a tu primer producto</span><p>Una clase práctica que recorre el camino de la guía de principio a fin: empiezas desde cero y terminas con tu primer producto digital listo para publicar. Ves cada paso aplicado y lo llevas a tu propio tema.</p><p class="ws-det" id="wsdet" hidden></p></div></div>
   </div>
 </div></section>
 
@@ -435,7 +440,7 @@ footer p{margin:6px 0}
       <li><span><span class="bt">Bono 2:</span> Biblioteca de más de 40 prompts</span></li>
       <li><span><span class="bt">Bono 3:</span> Checklists y hojas de trabajo de cada paso</span></li>
       <li><span><span class="bt">Bono 4:</span> Tu ruta personalizada del test</span></li>
-      <li><span><span class="bt">Bono 5:</span> Clase workshop «Tu primer producto digital», de 0 a tu primer producto</span></li>
+      <li><span><span class="bt">Bono 5 súper especial:</span> Clase workshop en vivo «Tu primer producto digital», de 0 a tu primer producto</span></li>
     </ul>
     <div class="price" id="price"></div>
     <a class="btn" href="#oferta" data-buy>Quiero la guía completa</a>
