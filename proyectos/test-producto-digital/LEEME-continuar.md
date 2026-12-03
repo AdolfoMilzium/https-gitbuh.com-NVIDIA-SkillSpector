@@ -36,3 +36,6 @@ Repositorio: https://github.com/AdolfoMilzium/https-gitbuh.com-NVIDIA-SkillSpect
 ## Mensaje para pegar en el otro chat
 > Continúo un proyecto: un test de producto digital de Milzium Academy con un túnel 3D de fondo (oro y azul). Te adjunto `fuente.html` (código editable, con el marcador `<!--TUNEL_BUNDLE-->`), `tunel-fondo.js` (el túnel ya empaquetado) y `pagina-tunel.html` (el resultado). El túnel se controla con `TunelFondo.iniciar({...})` y `irA(i)` por estaciones, como explica `LEEME-continuar.md`. No cambies la lógica del test salvo que te lo pida. Quiero seguir con: [escribe aquí lo que quieres cambiar].
 > Si necesitas el motor: https://github.com/AdolfoMilzium/https-gitbuh.com-NVIDIA-SkillSpector (rama `ccr-9b21def2-8ebof2`, carpeta `motor/src` y `proyectos/test-producto-digital`).
+
+## Guardado de leads (Google Sheets)
+`LEAD_WEBHOOK` en `fuente.html` apunta a la implementación de Apps Script `AKfycbxB5I8q…/exec`. Estado: el acceso es público, pero el script aún debe tener la función `doPost` (código en el chat) y desplegarse como **Nueva versión**. Comprobación: un POST debe devolver `ok`, no «Script function not found: doPost».
