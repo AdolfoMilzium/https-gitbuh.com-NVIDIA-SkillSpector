@@ -31,5 +31,30 @@
       "url": "https://cdn.coverr.co/user-content/zMHjn1r1HURS/images/y2dosCUITZcG/D6NGRbhFOKCyoBWsRdvbo_892f730e9b0743e694e7cfa2927ea454.jpg"
     }
   },
-  "gastado_creditos_coverr": 1600
+  "gastado_creditos_coverr": 1600,
+  "escenas_claras": {
+    "modelo": "seedream-5-0-flash",
+    "aspectRatio": "square",
+    "precio_por_imagen": 200,
+    "aprobado": "hasta 4 imágenes (≈800 créditos de Coverr)",
+    "imagenes": {
+      "experto": {
+        "taskId": "hCsnNg2awDkh",
+        "estado": "listo"
+      },
+      "creador": {
+        "taskId": "7jqsG0Bs99vw",
+        "estado": "listo"
+      },
+      "explorador": {
+        "taskId": "pK9TrfRb84uI",
+        "estado": "listo"
+      },
+      "extra": {
+        "taskId": "JnS0hOWtBXlF",
+        "estado": "listo"
+      }
+    },
+    "gastado_creditos_coverr": 800
+  }
 }
