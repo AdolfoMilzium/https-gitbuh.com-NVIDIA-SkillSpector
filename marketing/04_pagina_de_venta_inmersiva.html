@@ -172,6 +172,13 @@ details li{margin-block:4px}
 .bn:hover::before{opacity:1}
 .bn .k{display:inline-block;font-weight:900;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--onGold);background:var(--gold);border-radius:99px;padding:4px 11px;margin-bottom:12px}
 .bn p{margin:8px 0 0;color:var(--soft);font-size:.95rem}
+.bn.feat{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center;padding:30px 28px;border-color:var(--gold);background:linear-gradient(120deg,rgba(224,185,74,.22),rgba(109,139,255,.1))}
+.bn.feat .play{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f6dc8a,#e0b94a);color:var(--onGold);font-size:1.5rem;padding-left:4px;box-shadow:0 0 0 9px rgba(224,185,74,.16),0 12px 36px rgba(224,185,74,.3)}
+.bn.feat h3{font-size:clamp(1.1rem,3.4vw,1.5rem)}
+.bn.feat .sub{display:block;margin-top:6px;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.bn.feat .ws-det[hidden]{display:none}
+.bn.feat .ws-det{display:inline-block;margin:12px 0 0;padding:5px 12px;border:1px solid var(--lineGold);border-radius:99px;font-size:.84rem;font-weight:700;color:var(--gold2)}
+@media (max-width:640px){.bn.feat{grid-template-columns:1fr;padding:24px 20px}.bn.feat .play{width:56px;height:56px}}
 
 /* ---------- prueba social ---------- */
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:28px}
@@ -400,6 +407,7 @@ footer p{margin:6px 0}
     <div class="bn" data-r><span class="k">Bono 2</span><h3>Biblioteca de prompts</h3><p>Más de 40 prompts para copiar y adaptar, en el orden en que los vas a necesitar, con un bloque de contexto para que la IA escriba con tu voz.</p></div>
     <div class="bn" data-r><span class="k">Bono 3</span><h3>Checklists y hojas de trabajo</h3><p>Una checklist de avance y una hoja “Mi problema, mi contenido, mi diseño, mi publicación” por cada paso, y la lista de los 12 errores.</p></div>
     <div class="bn" data-r><span class="k">Bono 4</span><h3>Tu ruta personalizada</h3><p id="b4">El resultado de tu test: tu perfil de creador, lo que más te frena y tu primera semana de acción.</p></div>
+    <div class="bn feat" data-r><div class="play" aria-hidden="true">▶</div><div><span class="k">Bono 5 · Clase workshop</span><h3>Tu primer producto digital: la clase workshop</h3><span class="sub">De 0 a tu primer producto</span><p>Una clase práctica que recorre el camino de la guía de principio a fin: empiezas desde cero y terminas con tu primer producto digital listo para publicar. Ves cada paso aplicado y lo llevas a tu propio tema.</p><p class="ws-det" id="wsdet" hidden></p></div></div>
   </div>
 </div></section>
 
@@ -427,6 +435,7 @@ footer p{margin:6px 0}
       <li><span><span class="bt">Bono 2:</span> Biblioteca de más de 40 prompts</span></li>
       <li><span><span class="bt">Bono 3:</span> Checklists y hojas de trabajo de cada paso</span></li>
       <li><span><span class="bt">Bono 4:</span> Tu ruta personalizada del test</span></li>
+      <li><span><span class="bt">Bono 5:</span> Clase workshop «Tu primer producto digital», de 0 a tu primer producto</span></li>
     </ul>
     <div class="price" id="price"></div>
     <a class="btn" href="#oferta" data-buy>Quiero la guía completa</a>
@@ -492,7 +501,8 @@ var CONFIG={
   PRECIO:null,           /* ej. 17 */
   PRECIO_ANTES:null,     /* ej. 37 (opcional, para mostrar tachado) */
   MONEDA:'USD',
-  GARANTIA_DIAS:null     /* ej. 7 */
+  GARANTIA_DIAS:null,    /* ej. 7 */
+  WORKSHOP_DETALLE:''    /* opcional, se muestra en el bono del workshop. Ej.: 'Clase en video · 90 minutos' o 'En vivo · 15 de enero, 7 pm' */
 };
 var TESTIMONIOS=[
   /* { nombre:'Nombre Apellido', detalle:'Ciudad · a qué se dedica', texto:'Testimonio real, con permiso de la persona.' } */
@@ -507,6 +517,7 @@ var DOLORES=[
   ['Ya compré cursos que no terminé o que prometían demasiado.','Quieres algo corto, claro y con pasos.'],
   ['No quiero perder plata en algo que no sé si funciona.','Prefieres validar antes de invertir.']
 ];
+if(CONFIG.WORKSHOP_DETALLE){var wd=document.getElementById('wsdet');wd.textContent=CONFIG.WORKSHOP_DETALLE;wd.hidden=false}
 var P=document.getElementById('pains');
 DOLORES.forEach(function(d,i){var c=el('div','pain');c.appendChild(el('span','pn',(i<9?'0':'')+(i+1)+' / 08'));c.appendChild(el('q',null,d[0]));c.appendChild(el('small',null,d[1]));P.appendChild(c)});
 
