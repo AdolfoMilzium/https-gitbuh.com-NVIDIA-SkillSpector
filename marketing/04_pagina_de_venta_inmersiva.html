@@ -94,6 +94,11 @@ html.fx #intro{display:grid}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
 .facts li{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:.86rem;color:var(--soft)}
 .facts b{color:var(--gold2)}
+.mine{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mine[hidden]{display:none}
+.mine>div{border:1px solid var(--lineGold);background:linear-gradient(120deg,rgba(224,185,74,.12),rgba(255,255,255,.03));border-radius:14px;padding:10px 14px;min-width:0}
+.mine span{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--gold)}
+.mine b{display:block;font-size:.95rem;color:var(--fg);font-weight:700}
 .cover{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:640/906}
 .cover .glow{position:absolute;inset:6% -14% -8%;background:radial-gradient(closest-side,rgba(224,185,74,.45),transparent);filter:blur(34px)}
 .cover .rings{position:absolute;inset:-12%;pointer-events:none}
@@ -296,13 +301,14 @@ footer p{margin:6px 0}
 <!-- 1 · PROMESA -->
 <section class="hero" id="inicio"><div class="w">
   <div class="txt">
-    <p class="eyebrow" data-h>Guía paso a paso + 6 videos</p>
+    <p class="eyebrow" id="eb" data-h>Guía paso a paso + 6 videos</p>
     <h1 data-hsplit>Convierte lo que ya sabes en tu <span class="gt">primer producto digital</span>, publicado y listo para mostrar</h1>
     <p class="lead" data-h>La guía que te lleva de elegir tu problema a publicar en una plataforma de ventas y mostrar tu producto, en un plan de 30 días. La IA hace el trabajo pesado. Tú pones la experiencia.</p>
     <div class="cta-row" data-h>
       <a class="btn" href="#oferta" data-buy>Quiero la guía completa</a>
       <p class="micro">Entrega digital · PDF de 61 páginas</p>
     </div>
+    <div class="mine" id="mine" data-h hidden><div id="m1"><span>Tu perfil</span><b></b></div><div id="m2"><span>Lo que más te frena</span><b></b></div><div id="m3"><span>Tu ritmo</span><b></b></div></div>
     <ul class="facts" data-h>
       <li><b>5</b> pasos</li><li><b>30</b> días de plan</li><li><b>+40</b> prompts listos</li><li><b>6</b> videos</li>
     </ul>
@@ -393,7 +399,7 @@ footer p{margin:6px 0}
     <div class="bn" data-r><span class="k">Bono 1</span><h3>Serie de 6 videos explicativos</h3><p>Un video corto por cada paso, más el recorrido completo de la idea a tu primera venta. Los abres desde la guía.</p></div>
     <div class="bn" data-r><span class="k">Bono 2</span><h3>Biblioteca de prompts</h3><p>Más de 40 prompts para copiar y adaptar, en el orden en que los vas a necesitar, con un bloque de contexto para que la IA escriba con tu voz.</p></div>
     <div class="bn" data-r><span class="k">Bono 3</span><h3>Checklists y hojas de trabajo</h3><p>Una checklist de avance y una hoja “Mi problema, mi contenido, mi diseño, mi publicación” por cada paso, y la lista de los 12 errores.</p></div>
-    <div class="bn" data-r><span class="k">Bono 4</span><h3>Tu ruta personalizada</h3><p>El resultado de tu test: tu perfil de creador, lo que más te frena y tu primera semana de acción.</p></div>
+    <div class="bn" data-r><span class="k">Bono 4</span><h3>Tu ruta personalizada</h3><p id="b4">El resultado de tu test: tu perfil de creador, lo que más te frena y tu primera semana de acción.</p></div>
   </div>
 </div></section>
 
@@ -455,7 +461,7 @@ footer p{margin:6px 0}
     </div>
   </div>
   <div class="final">
-    <h2 data-split>Tu primer producto digital empieza con el primer paso</h2>
+    <h2 id="fin" data-split>Tu primer producto digital empieza con el primer paso</h2>
     <p style="margin-top:26px" data-r><a class="btn" href="#oferta" data-buy>Quiero la guía completa</a></p>
   </div>
 </div></section>
@@ -522,6 +528,19 @@ var toast=null,oferta=document.getElementById('oferta');
   else{a.addEventListener('click',function(ev){ev.preventDefault();
     if(toast)toast.remove();toast=el('div','toast','Aquí irá tu enlace de pago cuando lo conectemos.');toast.setAttribute('role','status');document.body.appendChild(toast);setTimeout(function(){if(toast){toast.remove();toast=null}},2800)})}
 });
+
+/* Saludo por nombre: el test (mismo dominio) deja el nombre y el perfil en el navegador. Sin datos, la página queda igual. */
+(function personalizar(){
+  var d=null;try{d=JSON.parse(sessionStorage.getItem('milzium_lead')||localStorage.getItem('milzium_lead')||'null')}catch(e){}
+  if(!d||!d.nombre)return;
+  var n=String(d.nombre).split(' ')[0].slice(0,30);
+  document.getElementById('eb').textContent=n+', tu guía está lista · paso a paso + 6 videos';
+  var m=document.getElementById('mine'),any=false;
+  [['m1',d.perfil],['m2',d.bloque],['m3',d.ritmo]].forEach(function(x){var b=document.getElementById(x[0]);if(x[1]){b.querySelector('b').textContent=String(x[1]).slice(0,80);any=true}else b.hidden=true});
+  if(any)m.hidden=false;
+  document.getElementById('b4').textContent='Tu resultado, '+n+': tu perfil de creador'+(d.perfil?' ('+d.perfil+')':'')+', lo que más te frena y tu primera semana de acción.';
+  document.getElementById('fin').textContent=n+', tu primer producto digital empieza con el primer paso';
+})();
 
 /* =====================================================================
    2 · EFECTOS INMERSIVOS (solo si hay librerías y no se pidió reducir movimiento)
