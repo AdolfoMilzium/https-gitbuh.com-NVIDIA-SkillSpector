@@ -536,10 +536,9 @@ if(CONFIG.PRECIO!=null){pr.appendChild(el('span','big',CONFIG.MONEDA+' '+CONFIG.
 else{pr.appendChild(el('span','big',CONFIG.MONEDA+' XX'));pr.appendChild(el('span','micro','Precio por definir · pago único'))}
 if(CONFIG.GARANTIA_DIAS){var g=document.getElementById('guar');g.hidden=false;g.appendChild(el('b',null,'Garantía de '+CONFIG.GARANTIA_DIAS+' días. '));g.appendChild(document.createTextNode('Si la guía no es para ti, pide el reembolso dentro de ese plazo en la plataforma de ventas.'))}
 
-/* Botones de compra: los de la oferta van al pago; los demás bajan a la oferta */
-var toast=null,oferta=document.getElementById('oferta');
+/* Botones de compra: todos van al pago */
+var toast=null;
 [].forEach.call(document.querySelectorAll('[data-buy]'),function(a){
-  if(!oferta.contains(a))return;
   if(CONFIG.BUY_URL){a.href=CONFIG.BUY_URL;a.target='_blank';a.rel='noopener'}
   else{a.addEventListener('click',function(ev){ev.preventDefault();
     if(toast)toast.remove();toast=el('div','toast','Aquí irá tu enlace de pago cuando lo conectemos.');toast.setAttribute('role','status');document.body.appendChild(toast);setTimeout(function(){if(toast){toast.remove();toast=null}},2800)})}
