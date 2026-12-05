@@ -418,15 +418,13 @@ footer p{margin:6px 0}
 
 <!-- 7 · PRUEBA SOCIAL -->
 <section id="prueba"><div class="w">
-  <div class="sec-head"><p class="eyebrow" data-r>Prueba social</p><h2 data-split>Lo que dicen quienes ya aplicaron el método</h2></div>
+  <div class="sec-head"><p class="eyebrow" data-r>La guía en cifras</p><h2 data-split>Lo que contiene la guía, de un vistazo</h2></div>
   <div class="trust">
     <div class="tt" data-r><b><span class="cnt" data-to="61">61</span></b><span>páginas de método</span></div>
     <div class="tt" data-r><b><span class="cnt" data-to="5">5</span></b><span>pasos con checklist</span></div>
     <div class="tt" data-r><b><span class="cnt" data-to="6">6</span></b><span>videos de apoyo</span></div>
     <div class="tt" data-r><b><span class="cnt" data-to="30">30</span></b><span>días de plan</span></div>
   </div>
-  <div class="tests" id="tests"></div>
-  <p class="draft" id="draftnote" hidden>Los recuadros punteados esperan testimonios reales de lectores, con su permiso. Se reemplazan en la lista TESTIMONIOS del archivo.</p>
 </div></section>
 
 <!-- 8 · OFERTA -->
@@ -509,9 +507,7 @@ var CONFIG={
   GARANTIA_DIAS:null,    /* ej. 7 */
   WORKSHOP_DETALLE:'Clase en vivo · el enlace se comparte por el grupo de WhatsApp'    /* opcional, se muestra en el bono del workshop. Ej.: 'Clase en video · 90 minutos' o 'En vivo · 15 de enero, 7 pm' */
 };
-var TESTIMONIOS=[
-  /* { nombre:'Nombre Apellido', detalle:'Ciudad · a qué se dedica', texto:'Testimonio real, con permiso de la persona.' } */
-];
+
 var DOLORES=[
   ['Sé hacer esto, pero no sé cómo convertirlo en un producto.','Tienes el conocimiento, pero no la estructura.'],
   ['Escribir un ebook me tomaría meses.','Crees que producir es lo difícil.'],
@@ -525,11 +521,6 @@ var DOLORES=[
 if(CONFIG.WORKSHOP_DETALLE){var wd=document.getElementById('wsdet');wd.textContent=CONFIG.WORKSHOP_DETALLE;wd.hidden=false}
 var P=document.getElementById('pains');
 DOLORES.forEach(function(d,i){var c=el('div','pain');c.appendChild(el('span','pn',(i<9?'0':'')+(i+1)+' / 08'));c.appendChild(el('q',null,d[0]));c.appendChild(el('small',null,d[1]));P.appendChild(c)});
-
-var T=document.getElementById('tests'),slots=3,draft=false;
-TESTIMONIOS.slice(0,6).forEach(function(t){var c=el('figure','ts');c.style.margin='0';c.setAttribute('data-r','');c.appendChild(el('blockquote',null,'“'+t.texto+'”'));var w=el('div','who');w.appendChild(el('span','av',(t.nombre||'?').charAt(0)));var d=el('div');d.appendChild(el('b',null,t.nombre));d.appendChild(document.createTextNode(t.detalle||''));w.appendChild(d);c.appendChild(w);T.appendChild(c)});
-for(var i=TESTIMONIOS.length;i<slots;i++){draft=true;var c=el('div','ts ph');c.setAttribute('data-r','');c.appendChild(el('blockquote',null,'Aquí va el testimonio real de un lector: qué le costaba antes y qué logró con la guía.'));var w=el('div','who');w.appendChild(el('span','av','?'));var d=el('div');d.appendChild(el('b',null,'Nombre y apellido'));d.appendChild(document.createTextNode('Ciudad · a qué se dedica'));w.appendChild(d);c.appendChild(w);T.appendChild(c)}
-if(draft)document.getElementById('draftnote').hidden=false;
 
 var pr=document.getElementById('price');
 if(CONFIG.PRECIO!=null){pr.appendChild(el('span','big',CONFIG.MONEDA+' '+CONFIG.PRECIO));if(CONFIG.PRECIO_ANTES!=null)pr.appendChild(el('span','old',CONFIG.MONEDA+' '+CONFIG.PRECIO_ANTES));pr.appendChild(el('span','micro','Pago único'))}
