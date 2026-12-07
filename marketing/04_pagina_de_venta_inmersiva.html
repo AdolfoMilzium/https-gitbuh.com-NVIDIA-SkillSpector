@@ -187,6 +187,20 @@ details li{margin-block:4px}
 @media (max-width:640px){.bn.feat{grid-template-columns:1fr;padding:24px 20px}.bn.feat .play{width:56px;height:56px}}
 
 
+/* realce bono 6 */
+#bonos .bn.feat{margin-top:18px;padding:44px 36px 36px;border-width:2px;border-color:#f6dc8a;background:radial-gradient(70% 120% at 0% 0%,rgba(246,220,138,.34),transparent 60%),linear-gradient(120deg,rgba(224,185,74,.34),rgba(109,139,255,.14));box-shadow:0 0 0 1px rgba(246,220,138,.45),0 0 60px rgba(224,185,74,.38),0 34px 100px rgba(224,185,74,.28);animation:bpulse 3.2s ease-in-out infinite}
+#bonos .bn.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 55%,#fff3c4 75%,#f6dc8a 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:bspin 5s linear infinite}
+@keyframes bspin{to{--a:360deg}}
+@keyframes bpulse{0%,100%{box-shadow:0 0 0 1px rgba(246,220,138,.45),0 0 44px rgba(224,185,74,.3),0 34px 100px rgba(224,185,74,.22)}50%{box-shadow:0 0 0 1px rgba(246,220,138,.7),0 0 84px rgba(224,185,74,.55),0 34px 110px rgba(224,185,74,.36)}}
+#bonos .bn.feat .sp{font-size:.82rem;padding:11px 24px 11px 26px}
+#bonos .bn.feat .play{width:96px;height:96px;font-size:2.2rem;padding-left:7px}
+#bonos .bn.feat h3{font-size:clamp(1.4rem,4.4vw,2.3rem);line-height:1.15}
+#bonos .bn.feat .k{font-size:.8rem;padding:6px 14px}
+#bonos .bn.feat .sub{font-size:.95rem;margin-top:8px}
+#bonos .bn.feat p{font-size:1.05rem}
+#bonos .bn.feat .ws-det{background:rgba(224,185,74,.14);border-color:#f6dc8a;font-size:.95rem}
+@media (max-width:640px){#bonos .bn.feat{padding:64px 20px 26px}#bonos .bn.feat .play{width:68px;height:68px;font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){#bonos .bn.feat,#bonos .bn.feat::after{animation:none}}
 /* ---------- video (VSL) ---------- */
 .vsl .vframe{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;border:2px solid var(--gold);border-radius:20px;overflow:hidden;background:#05070d;box-shadow:0 0 0 1px rgba(246,220,138,.25),0 26px 80px rgba(224,185,74,.2)}
 .vsl .vposter{all:unset;box-sizing:border-box;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;text-align:center;padding:20px;background:radial-gradient(60% 70% at 50% 45%,rgba(224,185,74,.22),transparent 70%),linear-gradient(160deg,#0d1424,#060910)}
@@ -459,7 +473,7 @@ footer p{margin:6px 0}
       <li><span><span class="bt">Bono 3:</span> Checklists y hojas de trabajo de cada paso</span></li>
       <li><span><span class="bt">Bono 4:</span> Tu ruta personalizada del test</span></li>
       <li><span><span class="bt">Bono 5:</span> Grupo de WhatsApp para compartir tus avances y publicar el enlace de tu libro, con aprobación del administrador</span></li>
-      <li><span><span class="bt">Bono 6 súper especial:</span> Workshop en vivo «Tu primer producto digital», de 0 a tu primer producto</span></li>
+      <li><span><span class="bt">★ Bono 6 súper especial:</span> Workshop en vivo «Tu primer producto digital», de 0 a tu primer producto</span></li>
     </ul>
     <div class="price" id="price"></div>
     <a class="btn" href="#oferta" data-buy>Quiero la guía completa</a>
