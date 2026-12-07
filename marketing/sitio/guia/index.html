@@ -185,6 +185,18 @@ details li{margin-block:4px}
 .bn.feat .ws-det{display:inline-block;margin:12px 0 0;padding:8px 14px;border:1px solid var(--lineGold);border-radius:14px;line-height:1.5;font-size:.84rem;font-weight:700;color:var(--gold2)}
 @media (max-width:640px){.bn.feat{grid-template-columns:1fr;padding:24px 20px}.bn.feat .play{width:56px;height:56px}}
 
+
+/* ---------- video (VSL) ---------- */
+.vsl .vframe{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;border:2px solid var(--gold);border-radius:20px;overflow:hidden;background:#05070d;box-shadow:0 0 0 1px rgba(246,220,138,.25),0 26px 80px rgba(224,185,74,.2)}
+.vsl .vposter{all:unset;box-sizing:border-box;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;text-align:center;padding:20px;background:radial-gradient(60% 70% at 50% 45%,rgba(224,185,74,.22),transparent 70%),linear-gradient(160deg,#0d1424,#060910)}
+.vsl .vposter:focus-visible{outline:3px solid var(--gold2);outline-offset:-6px}
+.vsl .vplay{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f6dc8a,#e0b94a);color:var(--onGold);font-size:2.1rem;padding-left:6px;box-shadow:0 0 0 12px rgba(224,185,74,.16),0 14px 44px rgba(224,185,74,.35);transition:transform .25s}
+.vsl .vposter:hover .vplay{transform:scale(1.07)}
+.vsl .vcap{font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.vsl .vtit{max-width:34ch;color:var(--fg);font-weight:700;font-size:clamp(1rem,2.6vw,1.35rem);line-height:1.3}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl .vcta{text-align:center;margin-top:28px}
+@media (max-width:640px){.vsl .vplay{width:68px;height:68px;font-size:1.6rem}.vsl .vframe{border-radius:16px}}
 /* ---------- prueba social ---------- */
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:28px}
 .tt{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px;text-align:center}
@@ -340,6 +352,12 @@ footer p{margin:6px 0}
 </div>
 <div class="scrollcue" aria-hidden="true">Desliza<i></i></div>
 </section>
+
+<section class="vsl" id="vsl" hidden><div class="w">
+  <div class="sec-head"><p class="eyebrow" data-r>Mira el video</p><h2 data-split>De la idea a tu primera venta, en 5 pasos</h2></div>
+  <div class="vframe" id="vframe" data-r><button type="button" class="vposter" id="vposter" aria-label="Reproducir el video"><span class="vplay" aria-hidden="true">▶</span><span class="vtit">Tu primer producto digital con IA</span><span class="vcap">Reproducir video</span></button></div>
+  <p class="vcta" data-r><a class="btn" href="#oferta" data-buy>Quiero la guía completa</a></p>
+</div></section>
 
 <div class="marq" aria-hidden="true"><div class="mq" id="mq">
   <span>Elige el problema</span><span>Crea con IA</span><span>Diseña la portada</span><span>Publica y vende</span><span>Muéstralo</span>
@@ -505,6 +523,7 @@ var CONFIG={
   PRECIO_ANTES:null,     /* ej. 37 (opcional, para mostrar tachado) */
   MONEDA:'USD',
   GARANTIA_DIAS:null,    /* ej. 7 */
+  VIDEO_ID:'VKZSUvXoZ3o',  /* id del video de YouTube (lo que va despues de v= en el enlace). Vacio = sin video */
   WORKSHOP_DETALLE:'En vivo por Zoom · Sábado 26 de diciembre · hora de Colombia · 10:00 a. m. a 12:00 m. · Receso de 12:00 a 1:00 p. m. · Continuamos de 1:00 a 2:00 p. m. · Al comprar, Hotmart te envía el acceso al grupo de WhatsApp, donde se comparte el enlace de Zoom'    /* opcional, se muestra en el bono del workshop. Ej.: 'Clase en video · 90 minutos' o 'En vivo · 15 de enero, 7 pm' */
 };
 
@@ -518,6 +537,7 @@ var DOLORES=[
   ['Ya compré cursos que no terminé o que prometían demasiado.','Quieres algo corto, claro y con pasos.'],
   ['No quiero perder plata en algo que no sé si funciona.','Prefieres validar antes de invertir.']
 ];
+if(CONFIG.VIDEO_ID){var vs=document.getElementById('vsl');vs.hidden=false;document.getElementById('vposter').addEventListener('click',function(){var f=document.getElementById('vframe'),ifr=document.createElement('iframe');ifr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(CONFIG.VIDEO_ID)+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';ifr.title='Video: Tu primer producto digital con IA';ifr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';ifr.allowFullscreen=true;f.textContent='';f.appendChild(ifr)})}
 if(CONFIG.WORKSHOP_DETALLE){var wd=document.getElementById('wsdet');wd.textContent=CONFIG.WORKSHOP_DETALLE;wd.hidden=false}
 var P=document.getElementById('pains');
 DOLORES.forEach(function(d,i){var c=el('div','pain');c.appendChild(el('span','pn',(i<9?'0':'')+(i+1)+' / 08'));c.appendChild(el('q',null,d[0]));c.appendChild(el('small',null,d[1]));P.appendChild(c)});
