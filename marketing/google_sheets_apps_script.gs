@@ -36,6 +36,7 @@ function doPost(e) {
             sh.getRange(row, 4).setValue(d.pais || '');
             sh.getRange(row, 5).setNumberFormat('@').setValue(d.whatsapp);
           }
+          enviarABrevo_(d, r);
           return ContentService.createTextOutput(JSON.stringify({ ok: true, actualizado: !!d.whatsapp })).setMimeType(ContentService.MimeType.JSON);
         }
       }
@@ -57,6 +58,7 @@ function doPost(e) {
     ]);
     // Formato texto para que "+57..." no se convierta en fórmula o número.
     sh.getRange(sh.getLastRow(), 5).setNumberFormat('@').setValue(d.whatsapp || '');
+    enviarABrevo_(d, r);
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
@@ -67,4 +69,36 @@ function doPost(e) {
 
 function doGet() {
   return ContentService.createTextOutput('Webhook de leads activo.');
+}
+
+/**
+ * Envía el lead a Brevo (lista de leads del test). Si Brevo falla, la fila de la hoja
+ * ya quedó guardada: el error solo se registra y no interrumpe nada.
+ * La clave de Brevo NO va en el código: Configuración del proyecto > Propiedades del
+ * script: BREVO_API_KEY (obligatoria) y BREVO_LIST_ID (número de la lista).
+ */
+function enviarABrevo_(d, r) {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var key = props.getProperty('BREVO_API_KEY');
+    var lista = parseInt(props.getProperty('BREVO_LIST_ID'), 10);
+    if (!key || !lista || !d.correo) return;
+    var attrs = {
+      FIRSTNAME: String(d.nombre || '').split(' ')[0],
+      PERFIL: r.perfil || '',
+      BLOQUE: r.bloque || '',
+      RITMO: r.ritmo || '',
+      PAIS: d.pais || ''
+    };
+    if (d.whatsapp) attrs.WHATSAPP = String(d.whatsapp);
+    UrlFetchApp.fetch('https://api.brevo.com/v3/contacts', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'api-key': key, accept: 'application/json' },
+      payload: JSON.stringify({ email: String(d.correo).toLowerCase(), attributes: attrs, listIds: [lista], updateEnabled: true }),
+      muteHttpExceptions: true
+    });
+  } catch (err) {
+    console.error('Brevo: ' + err);
+  }
 }
