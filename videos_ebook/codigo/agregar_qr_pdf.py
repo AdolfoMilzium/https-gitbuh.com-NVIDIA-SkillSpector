@@ -39,15 +39,17 @@ for p, vid in IDS.items():
     # --- direccion escrita, a la derecha del boton
     c.setFillColorRGB(.16, .17, .22)
     c.setFont('LatoR', 6.0)
-    c.drawString(364, H - (627 + dy) - 0.5, 'O copia el enlace:')
-    txt = 'youtube.com/watch?v=' + vid
+    c.drawString(364, H - (624 + dy), 'Desde el celular, escribe:')
+    txt = 'tuprimerproductodigital.com/videos'
     fs = 7.0
     while pdfmetrics.stringWidth(txt, 'LatoB', fs) > 116: fs -= .1
     c.setFont('LatoB', fs)
-    c.drawString(364, H - (636.5 + dy), txt)
+    c.drawString(364, H - (633.5 + dy), txt)
+    c.setFont('LatoR', 6.0)
+    c.drawString(364, H - (642 + dy), 'o escanea el QR con otro dispositivo')
     # zona clicable en QR y texto
     c.linkURL(url, (qx0, ty, qx0 + tile, ty + tile), relative=0, thickness=0)
-    c.linkURL(url, (362, H - (640 + dy), 482, H - (620 + dy)), relative=0, thickness=0)
+    c.linkURL('https://tuprimerproductodigital.com/videos', (362, H - (645 + dy), 482, H - (620 + dy)), relative=0, thickness=0)
     c.save(); buf.seek(0)
     w.pages[p - 1].merge_page(PdfReader(buf).pages[0])
 w.add_metadata({'/Title': 'Tu primer producto digital con IA', '/Author': 'Adolfo Milano'})
