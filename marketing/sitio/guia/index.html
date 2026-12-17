@@ -322,6 +322,18 @@ footer p{margin:6px 0}
    Si las librerías no cargan a tiempo, se apagan y la página queda estática y completa. */
 (function(){var r=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('fx');setTimeout(function(){if(!window.__fxListo)r.classList.remove('fx')},9000)}})();
 </script>
+<script>
+/* === META PIXEL === Pega tu ID de Pixel (solo numeros) entre las comillas. Mientras este vacio no se carga nada. */
+var META_PIXEL_ID='';
+(function(){
+  if(!/^[0-9]{8,20}$/.test(META_PIXEL_ID))return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',META_PIXEL_ID);fbq('track','PageView');
+  fbq('track','ViewContent',{content_name:'Guia Tu primer producto digital con IA',value:27,currency:'USD'});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-buy]');if(a)fbq('track','InitiateCheckout',{content_name:'Guia Tu primer producto digital con IA',value:27,currency:'USD'})},true);
+})();
+function mtrack(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
+</script>
 </head>
 <body>
 
