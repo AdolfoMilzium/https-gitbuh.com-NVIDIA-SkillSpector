@@ -40,7 +40,7 @@ SPECS = {
   (8.16,10.0,'6 VIDEOS EXPLICATIVOS',['6']),(10.04,13.7,'PLAN DE 30 DÍAS PARA SABER QUÉ HACER CADA SEMANA',['30']),(13.72,17.05,'ENTRADA AL WORKSHOP EN VIVO DEL 26 DE DICIEMBRE',['WORKSHOP','26']),
   (17.16,19.4,'TODO POR USD 27',['USD','27']),(19.42,21.9,'¿DUDAS? HAZ PRIMERO EL TEST GRATIS',['TEST'])]),
 5: dict(name='Anuncio5_Decision', acc=CORAL, cta=19.92, segs=[('conf',0,4.27,0),('laptop',4.27,10.1,1),('typing',10.1,16.8,0),('watch',16.8,19.92,0)],
-  cta_lines=[('WORKSHOP',1),('en vivo · Sáb 26 dic',0),('Zoom · hora de Colombia',2)], btn=CTA_BTN,
+  cta_lines=[('WORKSHOP',1),('en vivo · Sáb 2 ene',0),('Zoom · hora de Colombia',2)], btn=CTA_BTN,
   caps=[(0.22,2.05,'EL SÁBADO 26 DE DICIEMBRE',['26']),(2.08,4.25,'WORKSHOP EN VIVO',['WORKSHOP','VIVO']),(4.27,6.1,'POR ZOOM, HORA DE COLOMBIA',['ZOOM,']),
   (6.08,10.1,'10 A 12 DE LA MAÑANA Y DE 1 A 2 DE LA TARDE',['10','12']),(10.16,13.6,'ES PRÁCTICO: TRABAJAMOS TU PRODUCTO EN CLASE',['PRÁCTICO:']),
   (13.6,16.8,'ENTRADA INCLUIDA CON LA GUÍA DE USD 27',['INCLUIDA','27']),(16.8,19.92,'AL COMPRAR, RECIBES ACCESO AL GRUPO DE WHATSAPP',['WHATSAPP'])]),

@@ -4,5 +4,5 @@
 - Nunca inventar testimonios, garantías, cifras ni promesas de ingresos.
 - Nunca pedir ni guardar tokens o claves en el chat ni en archivos públicos; no subir archivos del usuario a servicios externos sin que lo pida; entregar archivos por el chat.
 - Pixel de Meta: ID `1246849171074771` (público). Hotmart: `https://pay.hotmart.com/D108789514E?checkoutMode=10`, precio USD 27.
-- Workshop: sáb 26 dic 2026, Zoom, hora de Colombia (10–12, receso, 1–2 p. m.). Después del 27 dic quitar menciones del Workshop/Bono 6 de la venta, el test y los emails.
+- Workshop: sáb 2 ene 2027 (corrido desde el 26 dic), Zoom, hora de Colombia (10–12, receso, 1–2 p. m.). Después del 3 ene quitar menciones del Workshop/Bono 6 de la venta, el test y los emails.
 - Sitio en producción: https://tuprimerproductodigital.com (test en la raíz, venta en /guia/, /videos).

@@ -183,7 +183,7 @@ V[4] = dict(id='n4_producto', name='Anuncio4_Producto', acc=GOLD, voz=HERE + '/v
     dict(k='stat', s=4.8,   big='61', lab='páginas con la ruta en *5 pasos*'),
     dict(k='stat', s=7.84,  big='6', lab='videos *explicativos*'),
     dict(k='stat', s=9.68,  big='30', lab='días: un plan para saber *qué hacer cada semana*'),
-    dict(k='text', s=13.24, ic='star', t='Entrada al *Workshop en vivo* del 26 de diciembre.'),
+    dict(k='text', s=13.24, ic='star', t='Entrada al *Workshop en vivo* del 2 de enero.'),
     dict(k='stat', s=16.6,  big='USD 27', lab='*Todo* en un solo pago'),
     dict(k='cta',  s=18.7,  t='¿Dudas? Haz primero el *test gratis.*', btn=URL, sub='Enlace en mi perfil')])
 V[5] = dict(id='n5_decision', name='Anuncio5_Decision', acc=CORAL, voz=HERE + '/voz/n5.mp3', dur=20.27, beats=[
