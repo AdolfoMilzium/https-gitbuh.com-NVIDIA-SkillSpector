@@ -34,23 +34,25 @@ SPECS = {
   (7.44,9.1,'TE DA ALGO GENÉRICO',['GENÉRICO']),(9.2,11.4,'FUNCIONA CUANDO SIGUES UN ORDEN',['ORDEN']),(11.44,13.6,'UNO: ELIGE EL PROBLEMA',['UNO:']),(13.72,16.4,'DOS: CREA EL CONTENIDO CON IA',['DOS:']),
   (16.43,18.6,'TRES: DISEÑA LA PORTADA',['TRES:']),(18.64,21.7,'CUATRO: PUBLICA Y HAZ TU COMPRA DE PRUEBA',['CUATRO:']),(21.76,24.3,'CINCO: GRÁBATE TU PRIMER REEL',['CINCO:']),
   (24.32,28.4,'LA IA ACELERA CADA PASO, PERO EL ORDEN LO PONES TÚ',['ORDEN','TÚ']),(28.44,31.55,'HAZ EL TEST GRATIS Y DESCUBRE EN CUÁL PASO ESTÁS',['TEST'])]),
-4: dict(name='Anuncio4_Producto', acc=GOLD, cta=21.9, segs=[('sketch',0,4.9,0),('laptopnotes',4.9,10,2),('homeoffice',10,17.05,0),('laptop',17.05,21.9,1)],
+4: dict(name='Anuncio4_Producto', acc=GOLD, cta=20.85, segs=[('sketch',0,4.66,0),('laptopnotes',4.66,9.75,2),('homeoffice',9.75,16.4,0),('laptop',16.4,20.85,1)],
   cta_lines=[('TEST GRATIS',1),('Y luego decides',0),('la guía · USD 27',2)], btn=CTA_BTN,
-  caps=[(0.3,2.2,'ESTO ES LO QUE RECIBES CON LA GUÍA',['GUÍA']),(2.24,4.9,'TU PRIMER PRODUCTO DIGITAL CON IA',['IA']),(4.93,8.1,'61 PÁGINAS CON LA RUTA EN 5 PASOS',['61','5']),
-  (8.16,10.0,'6 VIDEOS EXPLICATIVOS',['6']),(10.04,13.7,'PLAN DE 30 DÍAS PARA SABER QUÉ HACER CADA SEMANA',['30']),(13.72,17.05,'ENTRADA AL WORKSHOP EN VIVO DEL 26 DE DICIEMBRE',['WORKSHOP','26']),
-  (17.16,19.4,'TODO POR USD 27',['USD','27']),(19.42,21.9,'¿DUDAS? HAZ PRIMERO EL TEST GRATIS',['TEST'])]),
-5: dict(name='Anuncio5_Decision', acc=CORAL, cta=19.92, segs=[('conf',0,4.27,0),('laptop',4.27,10.1,1),('typing',10.1,16.8,0),('watch',16.8,19.92,0)],
+  caps=[(0.3,1.85,'ESTO ES LO QUE RECIBES CON LA GUÍA',['GUÍA']),(1.9,4.66,'TU PRIMER PRODUCTO DIGITAL CON IA',['IA']),(4.69,7.9,'61 PÁGINAS CON LA RUTA EN 5 PASOS',['61','5']),
+  (7.92,9.72,'6 VIDEOS EXPLICATIVOS',['6']),(9.8,13.25,'PLAN DE 30 DÍAS PARA SABER QUÉ HACER CADA SEMANA',['30']),(13.3,16.35,'ENTRADA AL WORKSHOP EN VIVO DEL SÁBADO 2 DE ENERO',['WORKSHOP','2']),
+  (16.4,18.42,'TODO POR USD 27',['USD','27']),(18.43,20.85,'¿DUDAS? HAZ PRIMERO EL TEST GRATIS',['TEST'])],
+  clic=dict(cta=19.4, tail=(18.43,19.35,'¿DUDAS?',[]))),
+5: dict(name='Anuncio5_Decision', acc=CORAL, cta=17.5, segs=[('conf',0,4.6,0),('laptop',4.6,8.45,1),('typing',8.45,14.55,0),('watch',14.55,17.5,0)],
   cta_lines=[('WORKSHOP',1),('en vivo · Sáb 2 ene',0),('Zoom · hora de Colombia',2)], btn=CTA_BTN,
-  caps=[(0.22,2.05,'EL SÁBADO 26 DE DICIEMBRE',['26']),(2.08,4.25,'WORKSHOP EN VIVO',['WORKSHOP','VIVO']),(4.27,6.1,'POR ZOOM, HORA DE COLOMBIA',['ZOOM,']),
-  (6.08,10.1,'10 A 12 DE LA MAÑANA Y DE 1 A 2 DE LA TARDE',['10','12']),(10.16,13.6,'ES PRÁCTICO: TRABAJAMOS TU PRODUCTO EN CLASE',['PRÁCTICO:']),
-  (13.6,16.8,'ENTRADA INCLUIDA CON LA GUÍA DE USD 27',['INCLUIDA','27']),(16.8,19.92,'AL COMPRAR, RECIBES ACCESO AL GRUPO DE WHATSAPP',['WHATSAPP'])]),
+  caps=[(0.1,1.75,'EL SÁBADO 2 DE ENERO',['2','ENERO']),(1.8,2.78,'WORKSHOP EN VIVO',['WORKSHOP','VIVO']),(2.8,4.6,'POR ZOOM, HORA DE COLOMBIA',['ZOOM,']),
+  (4.7,8.4,'10 A 12 DE LA MAÑANA Y DE 1 A 2 DE LA TARDE',['10','12']),(8.45,11.5,'ES PRÁCTICO: TRABAJAMOS TU PRODUCTO EN CLASE',['PRÁCTICO:']),
+  (11.55,14.55,'ENTRADA INCLUIDA CON LA GUÍA DE USD 27',['INCLUIDA','27']),(14.56,17.5,'AL COMPRAR, RECIBES ACCESO AL GRUPO DE WHATSAPP',['WHATSAPP'])]),
 }
 S = SPECS[N]; ACC = S['acc']; CAPS = S['caps']; SEGS = S['segs']; CTA_AT = S['cta']
 CLIC = N > 1 and not os.environ.get('NOCLIC')
 VOICE = HERE + '/voz/a%d%s.mp3' % (N, 'c' if CLIC else '')
+if CLIC and 'clic' in S: CAPS = CAPS[:-1] + [S['clic']['tail']]; CTA_AT = S['clic']['cta']; S['segs'][-1] = S['segs'][-1]
 if CLIC: S['btn'] = 'Haz clic ahora' if N == 5 else 'Haz el test ahora'
 DUR = float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',VOICE]))
-TAIL = 0.9; TOTAL = LEAD + DUR + TAIL
+TAIL = 0.9 + (2.4 if (N in (4, 5) and not CLIC) else 0); TOTAL = LEAD + DUR + TAIL
 CF = F('Lato-Black.ttf', 118); CFS = F('Caladea-Bold.ttf', 88)
 OUTLINE = 9
 def build_bg():
