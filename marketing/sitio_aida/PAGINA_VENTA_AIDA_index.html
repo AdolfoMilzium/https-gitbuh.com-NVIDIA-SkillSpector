@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lato:wght@400;700;900&display=swap">
 <style>
-/* Estilo 3 · Claro, tipo "papel" con tarjetas-sticker y estructura AIDA (Atención · Interés · Deseo · Acción) */
+/* Estilo 3 · Claro, tipo "papel" con tarjetas-sticker y estructura de venta por etapas */
 :root{--paper:#f5f0e6;--paper2:#ebe3d3;--ink:#12101a;--ink2:#2a2638;--blue:#2b4bff;--blue2:#1a35d6;--lime:#d4ff24;--coral:#ff5d47;--mute:#6a6578;--line:rgba(18,16,26,.16);
 --display:'Bricolage Grotesque','Lato',system-ui,sans-serif;--body:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}[hidden]{display:none !important}
@@ -169,14 +169,11 @@ function mtrack(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
 <body>
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="w"><span class="brand">MILZIUM<i>ACADEMY</i></span>
-<nav class="rail" aria-label="Secciones"><a href="#atencion" data-s="atencion">A</a><a href="#interes" data-s="interes">I</a><a href="#deseo" data-s="deseo">D</a><a href="#accion" data-s="accion">A</a></nav>
 <a class="btn sm" href="#accion" data-buy>Quiero mi lugar</a></div></header>
 
 <main>
-<!-- A · ATENCIÓN -->
 <section class="hero" id="atencion"><div class="w">
   <div>
-    <div class="stage"><b>A</b>Atención</div>
     <div class="date"><span>En vivo · Zoom</span><span id="eb">Sáb 2 ene · 10:00 a. m. (Colombia)</span></div>
     <h1 data-hsplit>De <em>0</em> a tu primer producto digital, <span class="hl">en una sola clase en vivo</span></h1>
     <p class="lead">Un workshop práctico donde empiezas desde cero y terminas con tu primer producto digital listo para publicar. Con la IA haciendo el trabajo pesado y tú poniendo la experiencia. <b>Y llevas de bono súper especial la guía de 61 páginas.</b></p>
@@ -204,9 +201,7 @@ function mtrack(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
   <p class="vcta"><a class="btn" href="#accion" data-buy>Quiero mi lugar en el workshop</a></p>
 </div></section>
 
-<!-- I · INTERÉS -->
 <section class="interes" id="interes"><div class="w">
-  <div class="stage"><b>I</b>Interés</div>
   <h2 data-split>Sabes cosas valiosas. Lo que falta es un <span class="hl">primer paso</span> claro</h2>
   <p class="lead" style="margin-top:16px">Si alguna de estas frases es tuya, esta clase está pensada para ti.</p>
   <div class="painsg" id="pains"></div>
@@ -219,9 +214,7 @@ function mtrack(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
     <div class="st"><div><span class="n">1</span><b>Elige el problema</b><p>Qué sabes resolver y cómo validarlo.</p></div><div><span class="n">2</span><b>Crea con IA</b><p>Del brief al contenido, con tu voz.</p></div><div><span class="n">3</span><b>Diseña la portada</b><p>Portada e interior legibles.</p></div><div><span class="n">4</span><b>Publica y vende</b><p>Plataforma, pagos, precio y compra de prueba.</p></div><div><span class="n">5</span><b>Muéstralo</b><p>Contenido y rutina semanal.</p></div></div></div>
 </div></section>
 
-<!-- D · DESEO -->
 <section class="deseo" id="deseo"><div class="w">
-  <div class="stage"><b>D</b>Deseo</div>
   <h2 data-split>Imagina empezar el año con tu propio producto en marcha</h2>
   <p class="lead" style="margin-top:16px">Esto es lo que cambia cuando pasas de saber cosas a tener algo tuyo.</p>
   <div class="shift">
@@ -261,9 +254,7 @@ function mtrack(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
   <div class="nums"><div data-r><b><span class="cnt" data-to="61">61</span></b>páginas de método</div><div data-r><b><span class="cnt" data-to="5">5</span></b>pasos con checklist</div><div data-r><b><span class="cnt" data-to="6">6</span></b>videos de apoyo</div><div data-r><b><span class="cnt" data-to="30">30</span></b>días de plan</div></div>
 </div></section>
 
-<!-- A · ACCIÓN -->
 <section class="accion" id="accion"><div class="w">
-  <div class="stage"><b>A</b>Acción</div>
   <h2 data-split>Reserva tu lugar en el workshop y recibe la guía como bono</h2>
   <div class="offer" id="offer" data-r>
     <ul class="stk">
